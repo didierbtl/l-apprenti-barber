@@ -873,5 +873,208 @@ $("bks").onclick=async e=>{
 };
 loadSettings();loadTaken();loadReviews();refreshPromo();
 </script>
+<!-- ===== DESIGN LUXE ===== -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style id="luxe-css">
+:root{--bg:#0b0b0c;--bg2:#111113;--card:#161618;--line:rgba(214,184,124,.2);--tx:#f5f0e6;--mut:#aaa397;--gold:#c8a96a;--gold2:#e6d2a4;--ivory:#f3eee4;--ink:#12110f;--ink2:#625c50}
+body{font-family:Jost,system-ui,sans-serif;font-weight:300}
+body h1,body h2,body h3{font-family:'Cormorant Garamond',serif;font-weight:500}
+h2{font-size:clamp(40px,8vw,60px);line-height:1}
+h2 em{display:block}
+.eyebrow{font-weight:400;font-size:11px;letter-spacing:.42em}
+header{background:rgba(11,11,12,.88)}
+.nav{height:72px}
+.brand span{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:17px;letter-spacing:.14em}
+body .btn{border-radius:0;font-family:Jost,sans-serif;font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;box-shadow:none}
+body .btn:not(.o):not(.o2):not(.rm){background:linear-gradient(120deg,#b8955a,#ead7a9 50%,#b8955a);color:#12110f}
+.btn.sm{padding:10px 14px;font-size:11px}
+/* Accueil : centré, logo dans une arche */
+.hero{text-align:center;padding:44px 0 72px;background:radial-gradient(500px 420px at 50% 18%,rgba(200,169,106,.16),transparent 70%),#0b0b0c}
+.hero::after{display:none}
+.hero .wrap{grid-template-columns:1fr!important;gap:38px;max-width:760px}
+.emblem{order:-1}
+.emblem .ring{width:min(270px,70vw);aspect-ratio:4/5;border-radius:999px 999px 0 0;background:linear-gradient(180deg,#1c1b19,#0e0e0f);border:1px solid var(--gold);box-shadow:0 0 0 8px #0b0b0c,0 0 0 9px rgba(200,169,106,.35),0 40px 90px -30px rgba(200,169,106,.35)}
+.emblem .ring::before{border:1px solid rgba(200,169,106,.3);border-radius:999px 999px 0 0;inset:12px}
+.emblem svg{width:90%;height:90%}
+.hero h1{font-size:clamp(58px,15vw,104px);line-height:.92}
+.hero h1 em{background:linear-gradient(120deg,#b8955a,#f0dfb4,#b8955a);-webkit-background-clip:text;background-clip:text}
+.hero p.lead{margin-inline:auto}
+.cta{flex-direction:column;max-width:340px;margin-inline:auto}
+.badges{justify-content:center;flex-wrap:nowrap;gap:0;border-block:1px solid var(--line);margin-top:44px}
+body .badges span{flex:1;border:0;border-radius:0;background:none;padding:16px 6px;font-size:12px}
+.badges span+span{border-left:1px solid var(--line)!important}
+.badges b{display:block;font-family:'Cormorant Garamond',serif;font-size:30px}
+.strip b{font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:500}
+.strip small{letter-spacing:.06em}
+section.s,.promo{padding:96px 0}
+section.s .head{text-align:center}
+section.s .head .lead{margin-inline:auto}
+.eyebrow::after{content:"";display:inline-block;width:28px;height:1px;background:var(--gold);vertical-align:middle;margin-left:12px}
+#reserver .eyebrow::after{background:#8c6d34}
+/* Prestations : carte façon salon de prestige */
+#list{grid-template-columns:1fr!important;gap:0;max-width:720px;margin:0 auto;border:1px solid var(--gold);padding:8px 22px;outline:1px solid var(--line);outline-offset:7px}
+#list .row{display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:center;padding:28px 0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+#list .row:last-child{border-bottom:0}
+#list .row:hover{transform:none}
+#list .row .n,#list .row .go{display:none}
+#list .row b{grid-column:1;font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:600;line-height:1.15;margin:0}
+#list .row small,#list .row .dur{grid-column:1}
+#list .row .dur{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+#list .price{grid-column:2;grid-row:1/span 3;margin:0;padding:0;border:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:46px}
+/* Zone, horaires, fidélité */
+.zone .wrap>div:first-child{text-align:center}
+.chips{justify-content:center}
+.chips span,body .msg,.hours,.rv{border-radius:0}
+.hours{background:none;border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:7px}
+.hours h3{text-align:center;font-size:34px}
+.promo .box{grid-template-columns:1fr!important;text-align:center;border-radius:0;background:linear-gradient(160deg,#1d1b17,#101011);border:1px solid var(--gold)}
+.promo .lead{margin-inline:auto}
+.promo .dots{display:grid;grid-template-columns:repeat(5,34px);justify-content:center!important;gap:14px!important}
+.promo .dot{width:34px;height:34px;display:grid;place-items:center;background:none;border:1px solid var(--gold)}
+.promo .dot::after{content:"✂\FE0E";color:var(--gold2);font-size:16px}
+.rv{background:none;text-align:center}
+.rv p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px}
+/* Formulaires */
+body .form{border-radius:0;background:#fffdf8;border:1px solid #c8a96a;box-shadow:0 0 0 7px var(--ivory),0 0 0 8px rgba(140,109,52,.3),0 40px 80px -40px rgba(0,0,0,.5);color:var(--ink)}
+#avis .form{box-shadow:0 0 0 7px #0b0b0c,0 0 0 8px var(--line)}
+label{font-weight:500;font-size:11px;letter-spacing:.18em}
+body .form input,body .form select,body .form textarea{border-radius:0;background-color:transparent;border-width:0 0 1px;border-color:#bfb49c;padding-left:2px;font-weight:400}
+.slot{border-radius:0;background:transparent}
+body .form .btn:not(.o2):not(.rm){background:#12110f;color:#e6d2a4}
+#reserver h2 em{color:#8c6d34}
+#reserver .eyebrow{color:#8c6d34}
+@media(min-width:860px){#reserver>.wrap{display:grid;grid-template-columns:.75fr 1.25fr;gap:56px;align-items:start}#reserver .head{position:sticky;top:120px}}
+footer{background:#060607;padding-top:64px}
+footer .fb{font-family:'Cormorant Garamond',serif;font-size:27px;letter-spacing:.2em;color:var(--gold2)}
+.brand span{white-space:nowrap;font-size:14px}
+.nav{gap:8px}
+footer .fb{font-size:21px}
+#reserver .msg b{color:#7a5c25;font-weight:600}
+body #ofx{background:#141310;border-bottom:1px solid #c8a96a;padding:20px 16px}
+body #ofx .p span{background:transparent;border:1px solid rgba(200,169,106,.4);border-radius:0}
+</style>
+<!-- ===== FIN DU DESIGN LUXE ===== -->
+<!-- ===== THÈME DE NOËL : actif du 1er au 31 décembre (heure de La Réunion), retiré tout seul le 1er janvier ===== -->
+<style id="noel-css">
+html.noel{--bg:#0b1d17;--bg2:#10281f;--card:#163428;--gold:#d9b45f;--gold2:#f3d999}
+html.noel:not(#_) header{background:rgba(11,29,23,.9)}
+html.noel:not(#_) .hero{background:radial-gradient(700px 400px at 85% -10%,rgba(200,16,46,.35),transparent 60%),radial-gradient(600px 400px at -10% 110%,rgba(217,180,95,.18),transparent 60%),var(--bg)}
+html.noel:not(#_) .row{background:linear-gradient(180deg,var(--card),#0f271e);border-top:3px solid #c8102e}
+html.noel:not(#_) .promo .box{background:linear-gradient(135deg,#7d0c1f,#3d0a14)}
+html.noel:not(#_) .rv{background:linear-gradient(180deg,var(--card),#0f271e)}
+html.noel:not(#_) footer{background:#06120e}
+html.noel:not(#_) .btn:not(.o):not(.o2):not(.rm){background:linear-gradient(135deg,#e0213f,#a80d26);color:#fff;box-shadow:0 10px 30px -10px rgba(224,33,63,.7)}
+
+/* ===== NOUVELLE MISE EN PAGE DE DÉCEMBRE ===== */
+html.noel:not(#_) .hero{text-align:center;padding:40px 0 96px}
+html.noel:not(#_) .hero::after{display:none}
+html.noel:not(#_) .hero .wrap{grid-template-columns:1fr;gap:26px;max-width:720px}
+html.noel:not(#_) .emblem{order:-1;padding-top:58px}
+html.noel:not(#_) .emblem .ring{width:min(270px,68vw);background:radial-gradient(circle at 32% 28%,#e8324f,#8e0b20 55%,#4a0611);border:3px solid var(--gold);box-shadow:0 30px 70px -20px rgba(200,16,46,.65),inset -18px -22px 40px rgba(0,0,0,.35)}
+html.noel:not(#_) .emblem .ring::before{border-color:rgba(243,217,153,.75)}
+html.noel:not(#_) .emblem .ring::after{content:"";position:absolute;left:50%;bottom:calc(100% - 2px);width:56px;height:24px;transform:translateX(-50%);border-radius:7px 7px 2px 2px;background:repeating-linear-gradient(90deg,#f3d999 0 6px,#b8923f 6px 10px);box-shadow:0 -34px 0 -22px #d9b45f}
+html.noel:not(#_) .emblem .ring svg.noel-hat{display:none}
+html.noel:not(#_) .noel-wish{font-size:24px}
+html.noel:not(#_) .hero p.lead{margin-inline:auto}
+html.noel:not(#_) .cta{flex-direction:column;max-width:340px;margin:30px auto 0}
+html.noel:not(#_) .badges{justify-content:center}
+html.noel:not(#_) .noel-hill{position:absolute;left:0;bottom:-1px;width:100%;height:56px;z-index:1;fill:#f6f1e7}
+html.noel:not(#_) .strip{background:#f6f1e7;border:0;padding:6px 0 38px}
+html.noel:not(#_) .strip .wrap{gap:12px}
+html.noel:not(#_) .strip div.i{background:#fff;border:2px dashed #c8102e;border-radius:18px;box-shadow:0 12px 26px -16px rgba(74,6,17,.5)}
+html.noel:not(#_) .strip b{color:#a80d26}
+html.noel:not(#_) .strip small{color:#3d5248}
+html.noel:not(#_) section.s .head,html.noel:not(#_) .zone .wrap>div:first-child{text-align:center}
+html.noel:not(#_) section.s .head .lead{margin-inline:auto}
+html.noel:not(#_) section.s .eyebrow::before,html.noel:not(#_) .promo .eyebrow::before{content:"❄\FE0E";width:auto;height:auto;background:none;color:inherit;letter-spacing:0}
+/* Prestations en paquets cadeaux */
+html.noel:not(#_) #list{gap:42px;padding-top:18px}
+html.noel:not(#_) .row{overflow:visible;align-items:center;text-align:center;padding:48px 24px 24px;border:2px solid var(--gold);border-radius:26px;background:linear-gradient(180deg,#a90f29,#650818)}
+html.noel:not(#_) .row::before{content:"🎀";position:absolute;top:-31px;left:50%;transform:translateX(-50%);font-size:48px;line-height:1}
+html.noel:not(#_) .row .n{display:none}
+html.noel:not(#_) .row small,html.noel:not(#_) .row .dur{color:#fbe9e9}
+html.noel:not(#_) .price{display:grid;place-content:center;grid-auto-flow:column;width:104px;height:104px;margin-top:14px;padding:0;border:3px double #b8923f;border-radius:50%;background:#fff8e8;color:#8e0b20;align-items:center}
+html.noel:not(#_) .row .go{position:static;opacity:1;margin-top:14px;padding:10px 24px;border-radius:999px;background:#f3d999;color:#4a0611;font-weight:700}
+/* Zone, horaires, fidélité */
+html.noel:not(#_) .zone{background:#10281f;border:0}
+html.noel:not(#_) .chips{justify-content:center}
+html.noel:not(#_) .hours{border:8px solid transparent;background:linear-gradient(#163428,#163428) padding-box,repeating-linear-gradient(45deg,#c8102e 0 12px,#fff 12px 24px) border-box}
+html.noel:not(#_) .hours h3{text-align:center}
+html.noel:not(#_) .promo .box{grid-template-columns:1fr;text-align:center;border:2px dashed #f3d999}
+html.noel:not(#_) .promo .lead{margin-inline:auto}
+html.noel:not(#_) .promo .dot{width:32px;height:32px;border:0;position:relative;background:radial-gradient(circle at 32% 28%,#fff3cc,#d9b45f 50%,#8a6a24)}
+html.noel:not(#_) .promo .dot::before{content:"";position:absolute;left:12px;top:-5px;width:8px;height:6px;border-radius:2px;background:#f3d999}
+html.noel:not(#_) .rv{text-align:center;border-top:4px solid var(--gold)}
+/* Réservation et pied de page */
+html.noel:not(#_) #reserver{background:radial-gradient(circle at 50% 0,#b5122e,#5c0716 75%);color:#fff}
+html.noel:not(#_) #reserver .lead{color:#fbe0e0}
+html.noel:not(#_) #reserver .eyebrow,html.noel:not(#_) #reserver h2 em{color:#f3d999}
+html.noel:not(#_) #reserver .form,html.noel:not(#_) #avis .form{color:#0a1322;border:10px solid transparent;background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(45deg,#c8102e 0 14px,#fff 14px 28px,#1f6b47 28px 42px,#fff 42px 56px) border-box}
+html.noel:not(#_) footer::before{content:"🎄 🎁 ⛄ 🎁 🎄";display:block;font-size:30px;margin-bottom:20px}
+html.noel:not(#_) #reserver .msg b{color:#a80d26}
+/* Bandeau offre en carte */
+html.noel:not(#_) #ofx{margin:34px 14px 0;border:2px dashed #f3d999;border-radius:22px}
+/* Compatibilité avec le design luxe */
+html.noel:not(#_) .emblem .ring{aspect-ratio:1;border-radius:50%}
+html.noel:not(#_) .emblem .ring::before{border-radius:50%}
+html.noel:not(#_) #list{border:0;outline:0;padding:18px 0 0;gap:42px}
+html.noel:not(#_) #list .row{display:flex;flex-direction:column;align-items:center;padding:48px 24px 24px;border:2px solid var(--gold);border-radius:26px;background:linear-gradient(180deg,#a90f29,#650818)}
+html.noel:not(#_) #list .row .go{display:block}
+html.noel:not(#_) #list .price{width:104px;height:104px;margin-top:14px;border:3px double #b8923f}
+html.noel:not(#_) .badges span{flex:1}
+html.noel:not(#_) .promo .dot::after{content:none}
+html.noel:not(#_) .promo .box{background:linear-gradient(135deg,#7d0c1f,#3d0a14);border:2px dashed #f3d999;border-radius:26px}
+html.noel:not(#_) .rv{background:linear-gradient(180deg,var(--card),#0f271e);border-top:4px solid var(--gold)}
+html.noel:not(#_) #reserver .form .btn:not(.o2):not(.rm),html.noel:not(#_) #avis .form .btn{background:linear-gradient(135deg,#e0213f,#a80d26);color:#fff}
+html.noel:not(#_) #ofx{background:linear-gradient(90deg,#8e0b20,#c8102e)}
+.noel-el{display:none}
+html.noel:not(#_) .noel-el{display:block}
+/* Guirlande sous l'en-tête */
+.noel-lights{position:absolute;left:0;right:0;top:100%;height:20px;overflow:hidden;pointer-events:none;border-top:1px solid #3c6b52}
+html.noel:not(#_) .noel-lights{display:flex;justify-content:space-around}
+.noel-lights i{width:8px;height:12px;margin-top:2px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:noel-blink 1.8s ease-in-out infinite}
+.noel-lights i:nth-child(4n+1){--c:#ff3b4e}
+.noel-lights i:nth-child(4n+2){--c:#ffd35c;animation-delay:.45s}
+.noel-lights i:nth-child(4n+3){--c:#3ddc84;animation-delay:.9s}
+.noel-lights i:nth-child(4n){--c:#5cb8ff;animation-delay:1.35s}
+@keyframes noel-blink{50%{opacity:.35}}
+/* Bonnet sur le logo */
+html.noel:not(#_) .brand,html.noel:not(#_) .emblem .ring{position:relative}
+.noel-hat{position:absolute;pointer-events:none;z-index:2}
+.brand .noel-hat{width:28px;left:-8px;top:-10px;transform:rotate(-22deg)}
+.brand svg.noel-hat{height:auto}
+.emblem .ring svg.noel-hat{width:36%;height:auto;left:0;top:-5%;transform:rotate(-24deg)}
+/* Message de fêtes */
+.noel-wish{margin:0 0 18px;font-family:'Playfair Display',serif;font-style:italic;font-size:20px;color:#f3d999}
+/* Flocons */
+.noel-snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:55}
+.noel-snow i{position:absolute;top:-20px;font-style:normal;color:#fff;animation:noel-fall linear infinite}
+@keyframes noel-fall{to{transform:translate3d(30px,110vh,0) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.noel-snow{display:none!important}.noel-lights i{animation:none}}
+</style>
+<script id="noel-js">
+(function(){
+  const root=document.documentElement;
+  const test=new URLSearchParams(location.search).get("noel"); /* ?noel=1 pour tester, ?noel=0 pour couper */
+  const month=()=>new Intl.DateTimeFormat("en-US",{timeZone:"Indian/Reunion",month:"numeric"}).format(new Date());
+  const active=()=>test==="1"||(test!=="0"&&month()==="12");
+  const add=(parent,html,first)=>{if(parent)parent.insertAdjacentHTML(first?"afterbegin":"beforeend",html)};
+  const hat='<svg class="noel-el noel-hat" viewBox="0 0 100 80" aria-hidden="true"><path d="M12 62C18 25 48 4 70 14C84 21 90 36 90 48L74 40L78 62Z" fill="#d1122f"/><rect x="6" y="58" width="78" height="17" rx="8.5" fill="#fff"/><circle cx="90" cy="50" r="10" fill="#fff"/></svg>';
+  add(document.querySelector("header"),'<div class="noel-el noel-lights" aria-hidden="true">'+"<i></i>".repeat(14)+'</div>');
+  add(document.querySelector(".brand"),hat);
+  add(document.querySelector(".emblem .ring"),hat);
+  add(document.querySelector(".hero .wrap > div"),'<p class="noel-el noel-wish">🎄 Joyeuses fêtes !</p>',true);
+  let flakes="";
+  for(let i=0;i<28;i++)flakes+=`<i style="left:${Math.random()*100}%;font-size:${8+Math.random()*10}px;opacity:${.3+Math.random()*.5};animation-duration:${8+Math.random()*10}s;animation-delay:-${Math.random()*18}s">❄</i>`;
+  add(document.body,'<div class="noel-el noel-snow" aria-hidden="true">'+flakes+'</div>');
+  add(document.querySelector(".hero"),'<svg class="noel-el noel-hill" viewBox="0 0 400 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C60 0 120 8 190 28S330 52 400 14V56H0Z"/></svg>');
+  const apply=()=>{
+    const on=active();root.classList.toggle("noel",on);
+    const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=on?"#0b1d17":"#0a1322";
+  };
+  apply();setInterval(apply,60000);
+})();
+</script>
+<!-- ===== FIN DU THÈME DE NOËL ===== -->
 </body>
 </html>
