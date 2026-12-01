@@ -272,14 +272,17 @@ footer #adm{color:#5d6c85;font-size:12px;text-decoration:none}
 #ofx small{display:block;font-size:12px;opacity:.9}
 </style>
 <div id="ofx">
-  <div class="t">🎄 Offre fêtes du 15 déc. au 1<sup>er</sup> janv. <a href="#reserver">Réserver</a></div>
+  <details>
+  <summary><span>🎄 Offre fêtes du 15 déc. au 1<sup>er</sup> janv. · <u>Voir les prix</u></span></summary>
   <div class="p">
-    <span>1 coupe <b>7 €</b><s>8 €</s></span>
-    <span>2 coupes <b>13 €</b><s>16 €</s></span>
-    <span>3 coupes <b>19 €</b><s>24 €</s></span>
-    <span>Pack complet <b>11 €</b><s>13 €</s></span>
+    <span>1 coupe classique <b>7 €</b><s>8 €</s></span>
+    <span>2 coupes classiques <b>13 €</b><s>16 €</s></span>
+    <span>3 coupes classiques <b>19 €</b><s>24 €</s></span>
+    <span>Pack classique complet <b>11 €</b><s>13 €</s></span>
   </div>
   <small>Coiffage et cire inclus · déplacement gratuit à Saint-Benoît · 6 à 10 € hors secteur</small>
+  <a href="#reserver">Réserver</a>
+  </details>
 </div>
 <script>if(new Date()>=new Date("2027-01-02T00:00:00")){var o=document.getElementById("ofx");if(o)o.remove()}</script>
 
@@ -315,7 +318,7 @@ footer #adm{color:#5d6c85;font-size:12px;text-decoration:none}
 <div class="strip">
   <div class="wrap">
     <div class="i"><b data-t="st1">À domicile</b><small data-t="st1s">Je viens chez vous</small></div>
-    <div class="i"><b data-t="st2">8 – 13 €</b><small data-t="st2s">Tarifs clairs</small></div>
+    <div class="i"><b data-t="st2">8 – 15 €</b><small data-t="st2s">Tarifs clairs</small></div>
     <div class="i"><b data-t="st3">7j / 7</b><small data-t="st3s">Du lundi au dimanche</small></div>
     <div class="i"><b data-t="st4">En ligne</b><small data-t="st4s">Réservation instantanée</small></div>
   </div>
@@ -326,7 +329,7 @@ footer #adm{color:#5d6c85;font-size:12px;text-decoration:none}
     <div class="head">
       <span class="eyebrow" data-t="pres_eb">Nos prestations</span>
       <h2>Le style qui <em>vous ressemble</em></h2>
-      <p class="lead" data-t="pres_lead">Des formules claires, des finitions nettes. Touchez une carte pour la sélectionner et réserver.</p>
+      <p class="lead" data-t="pres_lead">Des formules claires, des finitions nettes. Touchez une prestation pour la sélectionner et réserver.</p>
     </div>
     <div id="list"></div>
   </div>
@@ -396,7 +399,7 @@ footer #adm{color:#5d6c85;font-size:12px;text-decoration:none}
     </div>
     <div class="form">
       <div class="grid2">
-        <div><label for="svc">Personne 1 · Prestation</label><select id="svc"></select></div>
+        <div class="svc-pick"><label>Personne 1 · Votre coupe</label><div id="styles"></div><label>Votre formule</label><div id="formulas"></div><select id="svc" class="hide" aria-hidden="true"></select></div>
         <div><label for="com">Commune</label><select id="com"></select></div>
       </div>
       <div id="more"></div>
@@ -424,11 +427,11 @@ footer #adm{color:#5d6c85;font-size:12px;text-decoration:none}
     <div id="panel" class="hide">
       <p style="margin:0 0 20px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn o sm" id="lo">Déconnexion</button> <button class="btn o sm" id="rf">Actualiser</button></p>
 
-      <details class="set" id="manage"><summary>⚙️ Gérer le site</summary>
-      <details class="set"><summary>⚙️ Planning &amp; offres</summary>
+      <details class="set" id="manage"><summary><span>⚙️ Gérer le site</span></summary>
+      <details class="set"><summary><span>⚙️ Planning &amp; offres</span></summary>
         <label>Prestations (une par ligne)</label>
         <textarea id="s-svc" rows="5"></textarea>
-        <p class="hint">Format : nom | description | prix | minutes. Exemple : Coupe seule | Coupe propre | 8 | 30</p>
+        <p class="hint">Format : nom | description | prix | minutes. Exemple : Coupe classique | Coupe propre | 8 | 30</p>
         <label>Communes (une par ligne)</label>
         <textarea id="s-com" rows="5"></textarea>
         <label>Créneaux du lundi (séparés par des virgules)</label>
@@ -444,7 +447,7 @@ footer #adm{color:#5d6c85;font-size:12px;text-decoration:none}
         <div class="msg hide" id="s-msg"></div>
       </details>
 
-      <details class="set"><summary>📊 Statistiques</summary>
+      <details class="set"><summary><span>📊 Statistiques</span></summary>
         <div id="st-body" style="margin-top:10px"></div>
       </details>
 
@@ -452,7 +455,7 @@ footer #adm{color:#5d6c85;font-size:12px;text-decoration:none}
         <div id="rv-admin" style="margin-top:10px"></div>
       </details>
 
-      <details class="set"><summary>✏️ Textes du site</summary>
+      <details class="set"><summary><span>✏️ Textes du site</span></summary>
         <p class="hint">Modifie le texte voulu puis touche Enregistrer. Si tu vides une case, le texte d’origine revient.</p>
         <div id="s-texts"></div>
         <p><button class="btn sm" id="t-save">Enregistrer</button></p>
@@ -484,7 +487,10 @@ footer #adm{color:#5d6c85;font-size:12px;text-decoration:none}
 <script>
 const CONFIG={whatsapp:"262693946880",mon:["08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00"],other:["08:00","09:00","10:00","11:00","12:00","13:00","14:00"],closed:[]};
 const sb=supabase.createClient("https://qhnekdidxanugehrcvim.supabase.co","sb_publishable_0KbtD8bo-k15AZ50LcduCQ_8QFHyLXX");
-const SERVICES=[["Coupe seule","Coupe propre et finitions nettes",8,30],["Coupe + barbe","Coupe et taille de barbe",12,45],["Coupe + barbe + sourcils","Le combo complet",13,50]];
+const SERVICES=[["Coupe classique","Coupe propre et finitions nettes",8,30],["Coupe classique + barbe","Coupe et taille de barbe",12,45],["Coupe classique + barbe + sourcils","Le combo complet",13,50],["Dégradé à blanc","Dégradé à blanc et finitions nettes",10,40],["Dégradé à blanc + barbe","Dégradé et taille de barbe",14,55],["Dégradé à blanc + barbe + sourcils","Le combo complet dégradé",15,60]];
+const CATALOGUE=2; /* version de la grille : les anciennes prestations enregistrées dans l'admin sont ignorées */
+const isDeg=s=>s[0].startsWith("Dégradé");
+const GROUPES=()=>[["Coupe classique",false],["Dégradé à blanc",true]].map(([n,d])=>[n,SERVICES.map((s,i)=>[s,i]).filter(([s])=>isDeg(s)===d)]).filter(g=>g[1].length);
 const COMMUNES=["Saint-Benoît (sans frais)","Bras-Panon (6 €)","Sainte-Anne (7 €)","Saint-André (8 €)","Sainte-Suzanne (10 €)"];
 
 /* ===== FRAIS DE DÉPLACEMENT : modifie ici les tarifs par commune ===== */
@@ -507,8 +513,8 @@ const val=x=>x._n%11===0?feeOf(x.commune):(Number(x.price)||0); /* montant réel
 /* ===== OFFRE DES FÊTES : modifie uniquement ce bloc l'année prochaine ===== */
 const PROMO={
   from:"2026-12-15",to:"2027-01-01",       /* période du tarif spécial (selon la date du rendez-vous) */
-  bundle:[7,13,19],extra:7,                 /* 1, 2, 3 coupes seules ; au-delà : 7 € la coupe */
-  pack:11,                                  /* Coupe + barbe + sourcils */
+  bundle:[7,13,19],extra:7,                 /* 1, 2, 3 coupes classiques ; au-delà : 7 € la coupe */
+  pack:11,                                  /* Coupe classique + barbe + sourcils */
   wide:["2026-12-18","2027-01-01"],         /* jours en 8h–17h */
   short:["2026-12-19","2026-12-31"]         /* du … au … en 8h–14h */
 };
@@ -527,12 +533,12 @@ function applyTexts(){document.querySelectorAll("[data-t]").forEach(e=>{const k=
 const isPromo=ds=>ds>=PROMO.from&&ds<=PROMO.to;
 const mins=L=>L.reduce((t,s)=>t+s[3],0);
 const addH=(h,k)=>String(Number(h.slice(0,2))+k).padStart(2,"0")+":"+h.slice(3);
-const opts=()=>SERVICES.map((s,i)=>`<option value="${i}">${esc(s[0])} – ${s[2]}€</option>`).join("");
+const opts=()=>GROUPES().map(([n,l])=>`<optgroup label="${n}">`+l.map(([s,i])=>`<option value="${i}">${esc(s[0])} – ${s[2]}€</option>`).join("")+"</optgroup>").join("");
 const picks=()=>[SERVICES[$("svc").value]].concat([...document.querySelectorAll("#more .psv")].map(x=>SERVICES[x.value])).filter(Boolean);
 function totalFor(L,ds){
   if(!isPromo(ds))return L.reduce((t,s)=>t+s[2],0);
   let solo=0,t=0;
-  L.forEach(s=>{if(s[0]==="Coupe seule")solo++;else if(s[0]==="Coupe + barbe + sourcils")t+=PROMO.pack;else t+=s[2]});
+  L.forEach(s=>{if(s[0]==="Coupe classique")solo++;else if(s[0]==="Coupe classique + barbe + sourcils")t+=PROMO.pack;else t+=s[2]});
   return t+(solo?(solo<=3?PROMO.bundle[solo-1]:PROMO.bundle[2]+PROMO.extra*(solo-3)):0);
 }
 function refreshPromo(){
@@ -540,7 +546,7 @@ function refreshPromo(){
   m.innerHTML=(promo?"🎄 Tarif spécial fêtes : <b>"+t+" €</b> <s>"+norm+" €</s>":"Total : <b>"+t+" €</b>")+(fee?" (dont déplacement "+fee+" €)":" (déplacement offert)")+" · durée environ "+mins(L)+" min";
   m.classList.remove("hide");
 }
-function upd(){refreshPromo();draw()}
+function upd(){paintSvc();refreshPromo();draw()}
 function addPerson(){
   const n=$("more").children.length+2;if(n>MAXP)return;
   const w=document.createElement("div");
@@ -559,13 +565,24 @@ function fillCom(){
 /* Affichage public : prestations, liste déroulante, communes */
 function renderPublic(){
   const keep=$("svc").value,keepC=$("com").value;
-  $("list").innerHTML=SERVICES.map((s,i)=>`<div class="row" data-i="${i}"><span class="n">0${i+1}</span><b>${esc(s[0])}</b><small>${esc(s[1])}</small><span class="dur">⏱ ${s[3]} min</span><div class="price">${s[2]}<sup>€</sup></div><span class="go">Réserver →</span></div>`).join("");
+  $("list").innerHTML=GROUPES().map(([n,l])=>`<h3 class="cat">${n}</h3>`+l.map(([s,i])=>`<div class="row" data-i="${i}" role="button" tabindex="0"><b>${esc(s[0])}</b><small>${esc(s[1])}</small><span class="dur">⏱ ${s[3]} min</span><div class="price">${s[2]}<sup>€</sup></div><span class="go">Réserver →</span></div>`).join("")).join("");
   $("svc").innerHTML=opts();
   fillCom();
   if(keep&&SERVICES[keep])$("svc").value=keep;
   if(keepC)selectCom(keepC);
   document.querySelectorAll("#more .psv").forEach(s=>{const v=s.value;s.innerHTML=opts();if(SERVICES[v])s.value=v});
+  paintSvc();
 }
+/* Choix de la personne 1 : coupe puis formule (le menu #svc, masqué, garde la valeur) */
+function paintSvc(){
+  const i=Number($("svc").value)||0,cur=SERVICES[i];if(!cur)return;
+  const G=GROUPES(),g=G.find(x=>x[1].some(y=>y[1]===i));
+  $("styles").innerHTML=G.map(x=>`<button type="button" data-i="${(x[1].find(y=>y[0][0].replace(x[0],"")===cur[0].replace(g[0],""))||x[1][0])[1]}" aria-pressed="${x===g}">${x[0]}</button>`).join("");
+  $("formulas").innerHTML=g[1].map(([s,k])=>{const r=s[0].replace(g[0],"");return `<button type="button" data-i="${k}" aria-pressed="${k===i}"><span>${esc(!r?"Seule":r.startsWith(" + ")?"Avec "+r.slice(3).replace(" + "," et "):s[0])}<small>${s[3]} min</small></span><b>${s[2]} €</b></button>`}).join("");
+  document.querySelectorAll("#list .row").forEach(r=>r.classList.toggle("sel",Number(r.dataset.i)===i));
+}
+$("styles").onclick=$("formulas").onclick=e=>{const b=e.target.closest("button");if(b){$("svc").value=b.dataset.i;upd()}};
+$("list").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.target.click()}};
 $("list").onclick=e=>{const r=e.target.closest(".row");if(r){$("svc").value=r.dataset.i;upd();$("reserver").scrollIntoView({behavior:"smooth"})}};
 renderPublic();
 $("wa").href="https://wa.me/"+CONFIG.whatsapp;
@@ -667,7 +684,7 @@ async function loadSettings(){
     const r=await sb.from("settings").select("data").eq("id",1).single();
     const s=r.data&&r.data.data;
     if(s){
-      if(s.services&&s.services.length)SERVICES.splice(0,SERVICES.length,...s.services);
+      if(s.catalogue===CATALOGUE&&s.services&&s.services.length)SERVICES.splice(0,SERVICES.length,...s.services);
       if(s.communes&&s.communes.length)COMMUNES.splice(0,COMMUNES.length,...s.communes);
       if(s.mon&&s.mon.length)CONFIG.mon=s.mon;
       if(s.other&&s.other.length)CONFIG.other=s.other;
@@ -698,7 +715,7 @@ async function saveSettings(m){
   const communes=$("s-com").value.split("\n").map(x=>x.trim()).filter(Boolean);
   const texts={};
   $("s-texts").querySelectorAll("textarea").forEach(a=>{const v=a.value.trim(),k=a.dataset.k;if(v&&v!==TXDEF[k])texts[k]=v});
-  const data={services,communes,mon:toList($("s-mon").value),other:toList($("s-other").value),closed:DRAFT.slice().sort(),texts};
+  const data={catalogue:CATALOGUE,services,communes,mon:toList($("s-mon").value),other:toList($("s-other").value),closed:DRAFT.slice().sort(),texts};
   m.classList.remove("hide");
   if(!services.length||!communes.length||!data.mon.length||!data.other.length){m.textContent="Vérifiez : prestations, communes et créneaux ne doivent pas être vides.";return}
   const r=await sb.from("settings").update({data}).eq("id",1).select();
@@ -736,7 +753,8 @@ function timeOpts(ds,cur){
 }
 function editForm(x){
   const cur=hhmm(x.slot_time);
-  const sv=SERVICES.map((s,i)=>opt(i,s[0]+" – "+s[2]+"€",s[0]===x.service)).join("");
+  const connu=SERVICES.some(s=>s[0]===x.service);
+  const sv=(connu?"":opt("garder",x.service+" – "+x.price+"€ (inchangé)",true))+SERVICES.map((s,i)=>opt(i,s[0]+" – "+s[2]+"€",s[0]===x.service)).join("");
   const labels=COMMUNES.map(c=>comLabel(c,x.slot_date));
   const cmList=labels.includes(x.commune)?labels:[x.commune].concat(labels);
   const cm=cmList.map(c=>opt(c,c,c===x.commune)).join("");
@@ -841,7 +859,7 @@ async function saveEdit(id,box){
   if(c.error)return say2("Vérification impossible, réessayez.");
   if((c.data||[]).some(x=>String(x.id)!==String(id)))return say2("Ce créneau est déjà pris par un autre rendez-vous.");
   const grp=old&&String(old.service).startsWith("👥");
-  const upd2=grp?{slot_date:date,slot_time:time,name,tel,commune,addr}:{slot_date:date,slot_time:time,name,tel,commune,addr,service:s[0],price:(old&&old.service===s[0])?old.price:s[2]+feeOf(commune)};
+  const upd2=(grp||!s)?{slot_date:date,slot_time:time,name,tel,commune,addr}:{slot_date:date,slot_time:time,name,tel,commune,addr,service:s[0],price:(old&&old.service===s[0])?old.price:s[2]+feeOf(commune)};
   const r=await sb.from("bookings").update(upd2).eq("id",id).select();
   if(r.error)return say2("Erreur : "+r.error.message);
   if(!r.data||!r.data.length)return say2("Modification refusée : il manque l’autorisation « update » dans Supabase.");
@@ -974,6 +992,38 @@ body #ofx .p span{background:transparent;border:1px solid rgba(200,169,106,.4);b
 <!-- ===== FIN DU DESIGN LUXE ===== -->
 <!-- ===== THÈME NOUVEL AN : du 31 décembre 00h00 au 1er janvier 23h59 (heure de La Réunion), retiré tout seul le 2 janvier ===== -->
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
+<style id="tarifs-css">
+#list .cat{margin:0;padding:22px 0 4px;text-align:center;font-size:30px;color:var(--gold2)}
+#list .row.sel b{color:var(--gold2)}
+.svc-pick{grid-column:1/-1}
+#styles{display:grid;grid-template-columns:1fr 1fr;border:1px solid #12110f}
+#styles button,#formulas button{font-family:inherit;color:#12110f;background:transparent;cursor:pointer}
+#styles button{min-height:52px;border:0;font-size:15px}
+#styles button[aria-pressed="true"]{background:#12110f;color:#e6d2a4}
+#formulas{display:grid;gap:8px}
+#formulas button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:62px;padding:10px 14px;border:1px solid #ddd3bd;text-align:left;font-size:16px}
+#formulas button[aria-pressed="true"]{border-color:#8c6d34;background:#f4ead3;box-shadow:inset 0 0 0 1px #8c6d34}
+#formulas small{display:block;font-size:12px;color:#625c50}
+#formulas b{font:600 24px 'Cormorant Garamond',serif;white-space:nowrap}
+/* Grille compacte */
+#list .cat{padding:18px 0 2px}
+#list .row{padding:14px 0;gap:2px 14px;min-height:68px}
+#list .row b{font-size:21px}
+#list .row small{display:none}
+#list .price{grid-row:1/span 2;font-size:34px;white-space:nowrap}
+#list .row.sel{background:rgba(200,169,106,.12)}
+#list .row:focus-visible{outline:2px solid var(--gold2)}
+/* Bandeau des fêtes discret */
+body #ofx,html.noel:not(#_) #ofx{margin:0;padding:0 12px;background:#141310;border:0;border-bottom:1px solid rgba(200,169,106,.3);border-radius:0;font-size:12px}
+#ofx summary{min-height:44px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;cursor:pointer;list-style:none;color:#e6d2a4}
+#ofx summary::-webkit-details-marker{display:none}
+html.noel:not(#_) body #ofx{padding-top:18px}
+#ofx details[open]{padding-bottom:12px}
+#ofx details>a{display:inline-block;margin-top:8px;color:#e6d2a4;font-size:13px}
+body #ofx .p b{font-size:13px}
+body #ofx .p span{font-size:12px;padding:3px 10px}
+</style>
+
 <style id="nye-css">
 html.nye{--bg:#05061a;--bg2:#090b26;--card:#10123a;--gold:#e9c46a;--gold2:#ffe9ad;--line:rgba(255,224,150,.22);--mut:#b9b8d6}
 html.nye:not(#_) body{background:#05061a}
@@ -1117,74 +1167,9 @@ html.nye:not(#_) footer::before{content:"✦  ✧  ✦  ✧  ✦";display:block;
 html.noel{--bg:#0b1d17;--bg2:#10281f;--card:#163428;--gold:#d9b45f;--gold2:#f3d999}
 html.noel:not(#_) header{background:rgba(11,29,23,.9)}
 html.noel:not(#_) .hero{background:radial-gradient(700px 400px at 85% -10%,rgba(200,16,46,.35),transparent 60%),radial-gradient(600px 400px at -10% 110%,rgba(217,180,95,.18),transparent 60%),var(--bg)}
-html.noel:not(#_) .row{background:linear-gradient(180deg,var(--card),#0f271e);border-top:3px solid #c8102e}
-html.noel:not(#_) .promo .box{background:linear-gradient(135deg,#7d0c1f,#3d0a14)}
-html.noel:not(#_) .rv{background:linear-gradient(180deg,var(--card),#0f271e)}
 html.noel:not(#_) footer{background:#06120e}
 html.noel:not(#_) .btn:not(.o):not(.o2):not(.rm){background:linear-gradient(135deg,#e0213f,#a80d26);color:#fff;box-shadow:0 10px 30px -10px rgba(224,33,63,.7)}
 
-/* ===== NOUVELLE MISE EN PAGE DE DÉCEMBRE ===== */
-html.noel:not(#_) .hero{text-align:center;padding:40px 0 96px}
-html.noel:not(#_) .hero::after{display:none}
-html.noel:not(#_) .hero .wrap{grid-template-columns:1fr;gap:26px;max-width:720px}
-html.noel:not(#_) .emblem{order:-1;padding-top:58px}
-html.noel:not(#_) .emblem .ring{width:min(270px,68vw);background:radial-gradient(circle at 32% 28%,#e8324f,#8e0b20 55%,#4a0611);border:3px solid var(--gold);box-shadow:0 30px 70px -20px rgba(200,16,46,.65),inset -18px -22px 40px rgba(0,0,0,.35)}
-html.noel:not(#_) .emblem .ring::before{border-color:rgba(243,217,153,.75)}
-html.noel:not(#_) .emblem .ring::after{content:"";position:absolute;left:50%;bottom:calc(100% - 2px);width:56px;height:24px;transform:translateX(-50%);border-radius:7px 7px 2px 2px;background:repeating-linear-gradient(90deg,#f3d999 0 6px,#b8923f 6px 10px);box-shadow:0 -34px 0 -22px #d9b45f}
-html.noel:not(#_) .emblem .ring svg.noel-hat{display:none}
-html.noel:not(#_) .noel-wish{font-size:24px}
-html.noel:not(#_) .hero p.lead{margin-inline:auto}
-html.noel:not(#_) .cta{flex-direction:column;max-width:340px;margin:30px auto 0}
-html.noel:not(#_) .badges{justify-content:center}
-html.noel:not(#_) .noel-hill{position:absolute;left:0;bottom:-1px;width:100%;height:56px;z-index:1;fill:#f6f1e7}
-html.noel:not(#_) .strip{background:#f6f1e7;border:0;padding:6px 0 38px}
-html.noel:not(#_) .strip .wrap{gap:12px}
-html.noel:not(#_) .strip div.i{background:#fff;border:2px dashed #c8102e;border-radius:18px;box-shadow:0 12px 26px -16px rgba(74,6,17,.5)}
-html.noel:not(#_) .strip b{color:#a80d26}
-html.noel:not(#_) .strip small{color:#3d5248}
-html.noel:not(#_) section.s .head,html.noel:not(#_) .zone .wrap>div:first-child{text-align:center}
-html.noel:not(#_) section.s .head .lead{margin-inline:auto}
-html.noel:not(#_) section.s .eyebrow::before,html.noel:not(#_) .promo .eyebrow::before{content:"❄\FE0E";width:auto;height:auto;background:none;color:inherit;letter-spacing:0}
-/* Prestations en paquets cadeaux */
-html.noel:not(#_) #list{gap:42px;padding-top:18px}
-html.noel:not(#_) .row{overflow:visible;align-items:center;text-align:center;padding:48px 24px 24px;border:2px solid var(--gold);border-radius:26px;background:linear-gradient(180deg,#a90f29,#650818)}
-html.noel:not(#_) .row::before{content:"🎀";position:absolute;top:-31px;left:50%;transform:translateX(-50%);font-size:48px;line-height:1}
-html.noel:not(#_) .row .n{display:none}
-html.noel:not(#_) .row small,html.noel:not(#_) .row .dur{color:#fbe9e9}
-html.noel:not(#_) .price{display:grid;place-content:center;grid-auto-flow:column;width:104px;height:104px;margin-top:14px;padding:0;border:3px double #b8923f;border-radius:50%;background:#fff8e8;color:#8e0b20;align-items:center}
-html.noel:not(#_) .row .go{position:static;opacity:1;margin-top:14px;padding:10px 24px;border-radius:999px;background:#f3d999;color:#4a0611;font-weight:700}
-/* Zone, horaires, fidélité */
-html.noel:not(#_) .zone{background:#10281f;border:0}
-html.noel:not(#_) .chips{justify-content:center}
-html.noel:not(#_) .hours{border:8px solid transparent;background:linear-gradient(#163428,#163428) padding-box,repeating-linear-gradient(45deg,#c8102e 0 12px,#fff 12px 24px) border-box}
-html.noel:not(#_) .hours h3{text-align:center}
-html.noel:not(#_) .promo .box{grid-template-columns:1fr;text-align:center;border:2px dashed #f3d999}
-html.noel:not(#_) .promo .lead{margin-inline:auto}
-html.noel:not(#_) .promo .dot{width:32px;height:32px;border:0;position:relative;background:radial-gradient(circle at 32% 28%,#fff3cc,#d9b45f 50%,#8a6a24)}
-html.noel:not(#_) .promo .dot::before{content:"";position:absolute;left:12px;top:-5px;width:8px;height:6px;border-radius:2px;background:#f3d999}
-html.noel:not(#_) .rv{text-align:center;border-top:4px solid var(--gold)}
-/* Réservation et pied de page */
-html.noel:not(#_) #reserver{background:radial-gradient(circle at 50% 0,#b5122e,#5c0716 75%);color:#fff}
-html.noel:not(#_) #reserver .lead{color:#fbe0e0}
-html.noel:not(#_) #reserver .eyebrow,html.noel:not(#_) #reserver h2 em{color:#f3d999}
-html.noel:not(#_) #reserver .form,html.noel:not(#_) #avis .form{color:#0a1322;border:10px solid transparent;background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(45deg,#c8102e 0 14px,#fff 14px 28px,#1f6b47 28px 42px,#fff 42px 56px) border-box}
-html.noel:not(#_) footer::before{content:"🎄 🎁 ⛄ 🎁 🎄";display:block;font-size:30px;margin-bottom:20px}
-html.noel:not(#_) #reserver .msg b{color:#a80d26}
-/* Bandeau offre en carte */
-html.noel:not(#_) #ofx{margin:34px 14px 0;border:2px dashed #f3d999;border-radius:22px}
-/* Compatibilité avec le design luxe */
-html.noel:not(#_) .emblem .ring{aspect-ratio:1;border-radius:50%}
-html.noel:not(#_) .emblem .ring::before{border-radius:50%}
-html.noel:not(#_) #list{border:0;outline:0;padding:18px 0 0;gap:42px}
-html.noel:not(#_) #list .row{display:flex;flex-direction:column;align-items:center;padding:48px 24px 24px;border:2px solid var(--gold);border-radius:26px;background:linear-gradient(180deg,#a90f29,#650818)}
-html.noel:not(#_) #list .row .go{display:block}
-html.noel:not(#_) #list .price{width:104px;height:104px;margin-top:14px;border:3px double #b8923f}
-html.noel:not(#_) .badges span{flex:1}
-html.noel:not(#_) .promo .dot::after{content:none}
-html.noel:not(#_) .promo .box{background:linear-gradient(135deg,#7d0c1f,#3d0a14);border:2px dashed #f3d999;border-radius:26px}
-html.noel:not(#_) .rv{background:linear-gradient(180deg,var(--card),#0f271e);border-top:4px solid var(--gold)}
-html.noel:not(#_) #reserver .form .btn:not(.o2):not(.rm),html.noel:not(#_) #avis .form .btn{background:linear-gradient(135deg,#e0213f,#a80d26);color:#fff}
-html.noel:not(#_) #ofx{background:linear-gradient(90deg,#8e0b20,#c8102e)}
 .noel-el{display:none}
 html.noel:not(#_) .noel-el{display:block}
 /* Guirlande sous l'en-tête */
@@ -1217,15 +1202,11 @@ html.noel:not(#_) .brand,html.noel:not(#_) .emblem .ring{position:relative}
   const month=()=>new Intl.DateTimeFormat("en-US",{timeZone:"Indian/Reunion",month:"numeric"}).format(new Date());
   const active=()=>!(window.nyeOn&&window.nyeOn())&&(test==="1"||(test!=="0"&&month()==="12")); /* le thème Nouvel An est prioritaire */
   const add=(parent,html,first)=>{if(parent)parent.insertAdjacentHTML(first?"afterbegin":"beforeend",html)};
-  const hat='<svg class="noel-el noel-hat" viewBox="0 0 100 80" aria-hidden="true"><path d="M12 62C18 25 48 4 70 14C84 21 90 36 90 48L74 40L78 62Z" fill="#d1122f"/><rect x="6" y="58" width="78" height="17" rx="8.5" fill="#fff"/><circle cx="90" cy="50" r="10" fill="#fff"/></svg>';
   add(document.querySelector("header"),'<div class="noel-el noel-lights" aria-hidden="true">'+"<i></i>".repeat(14)+'</div>');
-  add(document.querySelector(".brand"),hat);
-  add(document.querySelector(".emblem .ring"),hat);
   add(document.querySelector(".hero .wrap > div"),'<p class="noel-el noel-wish">🎄 Joyeuses fêtes !</p>',true);
   let flakes="";
-  for(let i=0;i<28;i++)flakes+=`<i style="left:${Math.random()*100}%;font-size:${8+Math.random()*10}px;opacity:${.3+Math.random()*.5};animation-duration:${8+Math.random()*10}s;animation-delay:-${Math.random()*18}s">❄</i>`;
+  for(let i=0;i<10;i++)flakes+=`<i style="left:${Math.random()*100}%;font-size:${8+Math.random()*10}px;opacity:${.3+Math.random()*.5};animation-duration:${8+Math.random()*10}s;animation-delay:-${Math.random()*18}s">❄</i>`;
   add(document.body,'<div class="noel-el noel-snow" aria-hidden="true">'+flakes+'</div>');
-  add(document.querySelector(".hero"),'<svg class="noel-el noel-hill" viewBox="0 0 400 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C60 0 120 8 190 28S330 52 400 14V56H0Z"/></svg>');
   const apply=()=>{
     const on=active();root.classList.toggle("noel",on);
     const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=on?"#0b1d17":"#0a1322";
