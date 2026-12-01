@@ -972,6 +972,146 @@ body #ofx{background:#141310;border-bottom:1px solid #c8a96a;padding:20px 16px}
 body #ofx .p span{background:transparent;border:1px solid rgba(200,169,106,.4);border-radius:0}
 </style>
 <!-- ===== FIN DU DESIGN LUXE ===== -->
+<!-- ===== THÈME NOUVEL AN : du 31 décembre 00h00 au 1er janvier 23h59 (heure de La Réunion), retiré tout seul le 2 janvier ===== -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
+<style id="nye-css">
+html.nye{--bg:#05061a;--bg2:#090b26;--card:#10123a;--gold:#e9c46a;--gold2:#ffe9ad;--line:rgba(255,224,150,.22);--mut:#b9b8d6}
+html.nye:not(#_) body{background:#05061a}
+html.nye:not(#_) header{background:rgba(5,6,26,.86);border-bottom:1px solid rgba(255,224,150,.35)}
+/* Accueil : ciel de minuit */
+html.nye:not(#_) .hero{position:relative;overflow:hidden;padding:34px 0 64px;background:radial-gradient(520px 520px at 50% 34%,rgba(120,70,220,.38),transparent 70%),radial-gradient(600px 380px at 100% 100%,rgba(233,196,106,.2),transparent 70%),linear-gradient(180deg,#03031100,#0b0d33 70%,#05061a),#03030f}
+html.nye:not(#_) .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 120px,#ffe9ad,transparent),radial-gradient(1px 1px at 150px 60px,#fff,transparent),radial-gradient(2px 2px at 210px 170px,#cdd6ff,transparent);background-size:240px 210px;animation:nye-twinkle 3.5s ease-in-out infinite}
+html.nye:not(#_) .hero::after{display:none}
+html.nye:not(#_) .hero .wrap{position:relative;z-index:1;gap:24px}
+/* Logo transformé en horloge de minuit */
+html.nye:not(#_) .emblem .ring{position:relative;width:min(250px,64vw);aspect-ratio:1;border-radius:50%;margin:20px auto;background:radial-gradient(circle at 50% 35%,#1d1f55,#07081f 70%);border:2px solid #ffe9ad;box-shadow:0 0 0 7px #07081f,0 0 0 8px rgba(255,233,173,.45),0 0 60px 8px rgba(233,196,106,.4),0 0 150px 30px rgba(130,80,230,.35)}
+html.nye:not(#_) .emblem .ring::before{inset:-22px;border-radius:50%;border:0;background:repeating-conic-gradient(from -.6deg,#ffe9ad 0 1.2deg,transparent 1.2deg 30deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 10px),#000 calc(100% - 9px));mask:radial-gradient(farthest-side,transparent calc(100% - 10px),#000 calc(100% - 9px));animation:nye-spin 60s linear infinite}
+.nye-el{display:none}
+html.nye:not(#_) .nye-el{display:block}
+/* Bloc central */
+.nye-top{text-align:center;margin:0 auto}
+.nye-kicker{margin:0;font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:#ffe9ad}
+.nye-year{font-family:'Cinzel Decorative',serif;font-weight:900;font-size:clamp(76px,23vw,150px);line-height:1.1;margin:0;white-space:nowrap;background:linear-gradient(110deg,#9c7424 0%,#e9c46a 25%,#fffbe8 42%,#e9c46a 58%,#9c7424 78%,#ffe9ad 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(233,196,106,.55));animation:nye-shine 4s linear infinite}
+.nye-msg{margin:0 0 14px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:23px;line-height:1.35;color:#fff}
+.nye-count{display:flex;justify-content:center;gap:12px;margin:0 0 6px}
+.nye-count[hidden]{display:none}
+.nye-count div{width:88px;padding:12px 0 8px;border:1px solid rgba(255,233,173,.55);border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.02));box-shadow:0 12px 30px -12px #000,inset 0 1px 0 rgba(255,255,255,.2)}
+.nye-count b{display:block;font-family:'Cinzel Decorative',serif;font-size:34px;line-height:1.1;color:#ffe9ad;font-variant-numeric:tabular-nums}
+.nye-count small{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#b9b8d6}
+.nye-fire{margin:12px auto 0;padding:10px 22px;border:1px solid #ffe9ad;border-radius:999px;background:rgba(255,233,173,.08);color:#ffe9ad;font:500 13px Jost,sans-serif;letter-spacing:.12em;cursor:pointer}
+html.nye:not(#_) .hero h1{font-size:clamp(46px,12vw,84px)}
+html.nye:not(#_) .btn:not(.o):not(.o2):not(.rm){border-radius:999px;background:linear-gradient(110deg,#c99a3c,#fff0bd 50%,#c99a3c);background-size:200% 100%;color:#12102c;box-shadow:0 0 26px -4px rgba(233,196,106,.75);animation:nye-shine 3s linear infinite}
+html.nye:not(#_) .btn.o{border-radius:999px}
+/* Reste de la page */
+html.nye:not(#_) .strip{background:linear-gradient(90deg,#0b0d33,#1a1150,#0b0d33);border-block:1px solid rgba(255,224,150,.3)}
+html.nye:not(#_) .zone,html.nye:not(#_) #avis{background:#090b26}
+html.nye:not(#_) #prestations{background:radial-gradient(600px 400px at 50% 0,rgba(120,70,220,.22),transparent 70%),#05061a}
+html.nye:not(#_) #list{border-color:#ffe9ad;border-radius:24px;outline:0;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01));box-shadow:0 0 50px -12px rgba(233,196,106,.45)}
+html.nye:not(#_) #list .price{color:#ffe9ad;text-shadow:0 0 18px rgba(233,196,106,.7)}
+html.nye:not(#_) .hours{border-radius:20px;outline:0;box-shadow:0 0 40px -14px rgba(233,196,106,.55)}
+html.nye:not(#_) .promo .box{border-radius:24px;background:radial-gradient(circle at 50% 0,#2c1b72,#0b0b2b 75%)}
+html.nye:not(#_) #reserver{background:radial-gradient(circle at 50% 0,#33207f,#0b0c2d 70%);color:#fff}
+html.nye:not(#_) #reserver .lead{color:#dcd8ff}
+html.nye:not(#_) #reserver .eyebrow,html.nye:not(#_) #reserver h2 em{color:#ffe9ad}
+html.nye:not(#_) #reserver .form{color:#12110f;border-radius:24px}
+html.nye:not(#_) #avis .form{border-radius:24px}
+html.nye:not(#_) footer{background:#02020c}
+html.nye:not(#_) #ofx{background:#0d0f35;border-bottom:1px solid #e9c46a}
+html.nye:not(#_) footer::before{content:"✦  ✧  ✦  ✧  ✦";display:block;white-space:pre;color:#ffe9ad;font-size:22px;margin-bottom:18px}
+/* Feux d'artifice, bulles de champagne */
+.nye-sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:54}
+.nye-bubbles{opacity:.5;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:53}
+.nye-bubbles i{position:absolute;bottom:-20px;border-radius:50%;border:1px solid rgba(255,233,173,.75);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.85),rgba(255,233,173,.08) 55%);animation:nye-rise linear infinite}
+@keyframes nye-rise{to{transform:translate3d(18px,-108vh,0)}}
+@keyframes nye-shine{to{background-position:-250% 0}}
+@keyframes nye-spin{to{transform:rotate(360deg)}}
+@keyframes nye-twinkle{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.nye-sky,.nye-bubbles{display:none!important}html.nye *,html.nye *::before{animation:none!important}}
+</style>
+<script id="nye-js">
+(function(){
+  const root=document.documentElement;
+  /* Pour tester : ?an=1 (compte à rebours) · ?an=minuit (minuit dans 10 s) · ?an=bonne (1er janvier) · ?an=0 (coupé) */
+  const test=new URLSearchParams(location.search).get("an");
+  const fakeEnd=Date.now()+10000;
+  const now=()=>{
+    const p={};new Intl.DateTimeFormat("en-CA",{timeZone:"Indian/Reunion",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
+    return {y:+p.year,md:p.month+"-"+p.day};
+  };
+  /* État : null = normal, sinon année fêtée + millisecondes avant minuit */
+  const state=()=>{
+    if(test==="0")return null;
+    const n=now(),next=n.md>"06-30"?n.y+1:n.y;
+    if(test==="1")return {year:next,left:Math.max(0,fakeEnd+12335000-Date.now())};
+    if(test==="minuit")return {year:next,left:Math.max(0,fakeEnd-Date.now())};
+    if(test==="bonne")return {year:next,left:0};
+    if(n.md==="12-31")return {year:n.y+1,left:Math.max(0,Date.UTC(n.y,11,31,20)-Date.now())}; /* 20h UTC = minuit à La Réunion */
+    if(n.md==="01-01")return {year:n.y,left:0};
+    return null;
+  };
+  window.nyeOn=()=>!!state();
+
+  const hero=document.querySelector(".hero .wrap");
+  if(hero)hero.insertAdjacentHTML("afterbegin",'<div class="nye-el nye-top"><p class="nye-kicker"></p><p class="nye-year"></p><p class="nye-msg"></p><div class="nye-count"><div><b>00</b><small>Heures</small></div><div><b>00</b><small>Min</small></div><div><b>00</b><small>Sec</small></div></div><button type="button" class="nye-fire">✨ Lancer un feu d’artifice</button></div>');
+  let bub="";
+  for(let i=0;i<22;i++){const s=3+Math.random()*6;bub+=`<i style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${9+Math.random()*12}s;animation-delay:-${Math.random()*20}s"></i>`}
+  document.body.insertAdjacentHTML("beforeend",'<div class="nye-el nye-bubbles" aria-hidden="true">'+bub+'</div><canvas class="nye-el nye-sky" aria-hidden="true"></canvas>');
+
+  /* --- Feux d'artifice --- */
+  const cv=document.querySelector(".nye-sky"),cx=cv.getContext("2d");
+  const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const COL=["#ffe9ad","#e9c46a","#ff6fae","#7ee8ff","#b794ff","#ffffff","#ff9d5c"];
+  let parts=[],raf=0,W=0,H=0;
+  const size=()=>{const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)};
+  size();addEventListener("resize",size);
+  function boom(x,y,n){
+    if(calm||document.hidden||parts.length>700)return;
+    x=x??W*(.12+Math.random()*.76);y=y??H*(.1+Math.random()*.35);n=n||70;
+    const c=COL[Math.random()*COL.length|0],c2=COL[Math.random()*COL.length|0];
+    for(let i=0;i<n;i++){const a=i/n*Math.PI*2,v=(i%2?1.6:3.4)+Math.random()*1.2;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:.011+Math.random()*.012,c:i%2?c2:c})}
+    if(!raf)raf=requestAnimationFrame(draw);
+  }
+  function draw(){
+    cx.globalCompositeOperation="destination-out";cx.fillStyle="rgba(0,0,0,.22)";cx.fillRect(0,0,W,H);
+    cx.globalCompositeOperation="lighter";
+    parts=parts.filter(p=>p.l>0);
+    for(const p of parts){p.vx*=.972;p.vy=p.vy*.972+.035;p.x+=p.vx;p.y+=p.vy;p.l-=p.d;cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,2,0,7);cx.fill()}
+    cx.globalAlpha=1;
+    if(parts.length)raf=requestAnimationFrame(draw);else{raf=0;cx.clearRect(0,0,W,H)}
+  }
+  const finale=()=>{for(let i=0;i<14;i++)setTimeout(()=>boom(null,null,90),i*330)};
+  const btn=document.querySelector(".nye-fire");
+  if(btn)btn.onclick=()=>{for(let i=0;i<4;i++)setTimeout(boom,i*220)};
+
+  /* --- Affichage --- */
+  const $q=s=>document.querySelector(s);
+  const set=(s,t)=>{const e=$q(s);if(e&&e.textContent!==t)e.textContent=t};
+  let wasOn=false,before=null,tick=0;
+  function update(){
+    const s=state(),on=!!s;
+    root.classList.toggle("nye",on);
+    const m=$q('meta[name="theme-color"]');
+    if(on){root.classList.remove("noel");if(m)m.content="#05061a"}
+    else{if(wasOn&&m)m.content="#0a1322";wasOn=false;return}
+    const counting=s.left>0;
+    set(".nye-year",String(s.year));
+    set(".nye-kicker",counting?"Réveillon du 31 décembre":"✦ Bonne année ✦");
+    set(".nye-msg",counting?"Le compte à rebours est lancé…":"L’Apprenti Barber vous souhaite santé, bonheur et style !");
+    const box=$q(".nye-count");if(box)box.hidden=!counting;
+    if(counting){
+      const t=Math.ceil(s.left/1000),v=[t/3600|0,(t/60|0)%60,t%60];
+      document.querySelectorAll(".nye-count b").forEach((e,i)=>e.textContent=String(v[i]).padStart(2,"0"));
+    }
+    if(!wasOn){boom();setTimeout(boom,500)}
+    else if(before===true&&!counting)finale(); /* minuit pile : grand bouquet */
+    tick++;
+    if(tick%(counting?7:4)===0)boom();
+    before=counting;wasOn=true;
+  }
+  update();setInterval(update,1000);
+})();
+</script>
+<!-- ===== FIN DU THÈME NOUVEL AN ===== -->
 <!-- ===== THÈME DE NOËL : actif du 1er au 31 décembre (heure de La Réunion), retiré tout seul le 1er janvier ===== -->
 <style id="noel-css">
 html.noel{--bg:#0b1d17;--bg2:#10281f;--card:#163428;--gold:#d9b45f;--gold2:#f3d999}
@@ -1075,7 +1215,7 @@ html.noel:not(#_) .brand,html.noel:not(#_) .emblem .ring{position:relative}
   const root=document.documentElement;
   const test=new URLSearchParams(location.search).get("noel"); /* ?noel=1 pour tester, ?noel=0 pour couper */
   const month=()=>new Intl.DateTimeFormat("en-US",{timeZone:"Indian/Reunion",month:"numeric"}).format(new Date());
-  const active=()=>test==="1"||(test!=="0"&&month()==="12");
+  const active=()=>!(window.nyeOn&&window.nyeOn())&&(test==="1"||(test!=="0"&&month()==="12")); /* le thème Nouvel An est prioritaire */
   const add=(parent,html,first)=>{if(parent)parent.insertAdjacentHTML(first?"afterbegin":"beforeend",html)};
   const hat='<svg class="noel-el noel-hat" viewBox="0 0 100 80" aria-hidden="true"><path d="M12 62C18 25 48 4 70 14C84 21 90 36 90 48L74 40L78 62Z" fill="#d1122f"/><rect x="6" y="58" width="78" height="17" rx="8.5" fill="#fff"/><circle cx="90" cy="50" r="10" fill="#fff"/></svg>';
   add(document.querySelector("header"),'<div class="noel-el noel-lights" aria-hidden="true">'+"<i></i>".repeat(14)+'</div>');
