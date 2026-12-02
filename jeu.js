@@ -1,3 +1,16 @@
+/* Design fêtes discret : annule le vert/rouge de Noël, garde guirlande + flocons */
+(function(){const s=document.createElement("style");s.textContent=`html.noel.noel{--bg:#0b0b0c;--bg2:#111113;--card:#161618;--gold:#c8a96a;--gold2:#e6d2a4}
+html.noel.noel:not(#_) header{background:rgba(11,11,12,.88)}
+html.noel.noel:not(#_) .hero{background:radial-gradient(500px 420px at 50% 18%,rgba(200,169,106,.16),transparent 70%),#0b0b0c}
+html.noel.noel:not(#_) footer{background:#060607}
+html.noel.noel:not(#_) .btn:not(.o):not(.o2):not(.rm){background:linear-gradient(120deg,#b8955a,#ead7a9 50%,#b8955a);color:#12110f;box-shadow:none}
+html.noel.noel:not(#_) .form .btn:not(.o):not(.o2):not(.rm){background:#12110f;color:#e6d2a4}
+html.noel.noel:not(#_) .noel-lights{border-top:1px solid rgba(200,169,106,.35)}
+html.noel.noel:not(#_) .noel-lights i:nth-child(4n+1){--c:#e6d2a4}
+html.noel.noel:not(#_) .noel-lights i:nth-child(4n+2){--c:#f5f0e6}
+html.noel.noel:not(#_) .noel-lights i:nth-child(4n+3){--c:#e0525f}
+html.noel.noel:not(#_) .noel-lights i:nth-child(4n){--c:#c8a96a}
+html.noel.noel:not(#_) .noel-wish{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;color:#e6d2a4}`;document.head.appendChild(s)})();
 /* Jeu de la réduction - L'Apprenti Barber (chargé par index.html avec defer) */
 (function(){const s=document.createElement("style");s.textContent=`
 #jeu{margin-top:22px;padding:24px 16px;border:1px solid #c8a96a;background:#0b0b0c;color:#f5f0e6;text-align:center}
