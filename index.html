@@ -871,7 +871,7 @@ async function refreshAuth(){
   const {data}=await sb.auth.getSession();
   const on=!!data.session;
   $("login").classList.toggle("hide",on);$("panel").classList.toggle("hide",!on);
-  if(on){showBookings();showReviews()}
+  if(on){showBookings();showReviews();startLive()}
 }
 function openAdmin(){$("admin").classList.remove("hide");$("admin").scrollIntoView();refreshAuth()}
 $("adm").onclick=e=>{e.preventDefault();openAdmin()};
@@ -908,6 +908,26 @@ $("bks").onclick=async e=>{
     await sb.from("bookings").delete().eq("id",b.dataset.del);editId=null;showBookings();loadTaken();
   }
 };
+
+/* Rafraîchissement automatique de l'admin (temps réel Supabase + filet de sécurité toutes les 60 s) */
+var LIVE=null,liveT=0,liveBusy=false;
+async function autoRefresh(){
+  if($("panel").classList.contains("hide")||document.hidden||editId||liveBusy)return;
+  liveBusy=true;
+  try{await showBookings();await showReviews()}catch(e){}
+  liveBusy=false;
+}
+function startLive(){
+  if(LIVE)return;
+  const later=()=>{clearTimeout(liveT);liveT=setTimeout(autoRefresh,800)};
+  LIVE=sb.channel("admin-live")
+    .on("postgres_changes",{event:"*",schema:"public",table:"bookings"},later)
+    .on("postgres_changes",{event:"*",schema:"public",table:"reviews"},later)
+    .subscribe();
+  setInterval(autoRefresh,60000);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)autoRefresh()});
+}
+
 loadSettings();loadTaken();loadReviews();refreshPromo();
 </script>
 <!-- ===== DESIGN LUXE ===== -->
