@@ -1236,5 +1236,27 @@ html.noel:not(#_) .brand,html.noel:not(#_) .emblem .ring{position:relative}
 })();
 </script>
 <!-- ===== FIN DU THÈME DE NOËL ===== -->
+  <script>
+(function(){
+  const SUB="Taper · Espagnole · Coupe technique",KEY="Dégradé à blanc";
+  const s=document.createElement("style");
+  s.textContent="#styles button small{display:block;font-size:11px;letter-spacing:.04em;opacity:.7;margin-top:3px}#list .cat small{display:block;font-family:Jost,system-ui,sans-serif;font-size:13px;font-weight:300;letter-spacing:.1em;color:var(--mut);margin-top:4px}";
+  document.head.appendChild(s);
+  function tag(){
+    document.querySelectorAll("#styles button").forEach(b=>{
+      if(b.textContent.trim().startsWith(KEY)&&!b.querySelector("small"))b.insertAdjacentHTML("beforeend","<small>"+SUB+"</small>");
+    });
+    document.querySelectorAll("#list .cat").forEach(h=>{
+      if(h.textContent.trim().startsWith(KEY)&&!h.querySelector("small"))h.insertAdjacentHTML("beforeend","<small>"+SUB+"</small>");
+    });
+    document.querySelectorAll("optgroup").forEach(o=>{
+      if((o.getAttribute("label")||"")===KEY)o.setAttribute("label",KEY+" · "+SUB);
+    });
+  }
+  tag();
+  const mo=new MutationObserver(tag);
+  ["styles","list","svc","more"].forEach(id=>{const e=document.getElementById(id);if(e)mo.observe(e,{childList:true,subtree:true})});
+})();
+</script>
 </body>
 </html>
