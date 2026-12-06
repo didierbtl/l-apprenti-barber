@@ -451,7 +451,7 @@ footer #adm{color:#5d6c85;font-size:12px;text-decoration:none}
       </details>
 
       <details class="set"><summary><span>🏷️ Offres promotionnelles</span></summary>
-        <p class="hint">Une offre = un jour, un prix unique par personne. Le site affiche le bandeau, le prix, les communes et les créneaux de l’offre ce jour-là. Pense à Enregistrer.</p>
+        <p class="hint">Une offre = un jour, un prix pour les coupes classiques et un pour les dégradés à blanc (barbe et sourcils inclus). Le site affiche le bandeau, le prix, les communes et les créneaux de l’offre ce jour-là. Pense à Enregistrer.</p>
         <div id="o-list"></div>
         <p><button class="btn o sm" id="o-add" type="button">+ Nouvelle offre</button> <button class="btn sm" id="o-save" type="button">Enregistrer</button></p>
         <div class="msg hide" id="o-msg"></div>
@@ -529,12 +529,15 @@ const PROMO={
   short:["2026-12-19","2026-12-31"]         /* du … au … en 8h–14h */
 };
 /* ===== OFFRES PROMOTIONNELLES : modifiables dans l'admin (Gérer le site > Offres promotionnelles) ===== */
-let OFFRES=[{id:"flash21",nom:"Offre flash",date:"2026-12-21",prix:5,sb:true,chez:true,max:8,debut:"08:00",fin:"17:00",actif:true}];
+let OFFRES=[{id:"flash21",nom:"Offre flash",date:"2026-12-21",prix:5,prixDeg:10,sb:true,chez:true,max:8,debut:"08:00",fin:"17:00",actif:true}];
 const CHEZ="Venir chez le barber";
+const pd=o=>o.prixDeg==null||o.prixDeg===""?o.prix:Number(o.prixDeg);
+const pf=(o,s)=>isDeg(s)?pd(o):o.prix; /* prix de l'offre selon coupe classique ou dégradé */
+const ofTxt=o=>pd(o)!==o.prix?"classique "+o.prix+" € · dégradé à blanc "+pd(o)+" €":"tout à "+o.prix+" €";
 const offerOf=ds=>OFFRES.find(o=>o.actif&&o.date===ds);
 const isFlash=ds=>!!offerOf(ds);
 const offHours=o=>{const a=Number(o.debut.slice(0,2)),b=Number(o.fin.slice(0,2)),r=[];for(let h=a;h<=b;h++)r.push(String(h).padStart(2,"0")+":00");return r};
-const fp=s=>{try{const o=offerOf(d.value);return o?o.prix:s[2]}catch(e){return s[2]}}; /* prix affiché */
+const fp=s=>{try{const o=offerOf(d.value);return o?pf(o,s):s[2]}catch(e){return s[2]}}; /* prix affiché */
 const chezOn=()=>{const o=offerOf(d.value);return !!(o&&o.chez&&$("com").value===CHEZ)};
 const frDate=ds=>new Date(ds+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
 function renderBan(){
@@ -542,7 +545,7 @@ function renderBan(){
   const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Indian/Reunion"}).format(new Date());
   const o=OFFRES.filter(x=>x.actif&&x.date>=today).sort((a,b)=>a.date<b.date?-1:1)[0];
   if(!o){el.style.display="none";return}
-  el.textContent="⚡ "+o.nom+" · "+frDate(o.date)+" : tout à "+o.prix+" €"+(o.sb?" · Saint-Benoît":"")+" · places limitées";
+  el.textContent="⚡ "+o.nom+" · "+frDate(o.date)+" : "+ofTxt(o)+(o.sb?" · Saint-Benoît":"")+" · places limitées";
   el.style.display="block";
 }
 const MAXP=4; /* nombre maximum de personnes par réservation */
@@ -563,7 +566,7 @@ const addH=(h,k)=>String(Number(h.slice(0,2))+k).padStart(2,"0")+":"+h.slice(3);
 const opts=()=>GROUPES().map(([n,l])=>`<optgroup label="${n}">`+l.map(([s,i])=>`<option value="${i}">${esc(s[0])} – ${fp(s)}€</option>`).join("")+"</optgroup>").join("");
 const picks=()=>[SERVICES[$("svc").value]].concat([...document.querySelectorAll("#more .psv")].map(x=>SERVICES[x.value])).filter(Boolean);
 function totalFor(L,ds){
-  {const o=offerOf(ds);if(o)return L.length*o.prix}
+  {const o=offerOf(ds);if(o)return L.reduce((t,s)=>t+pf(o,s),0)}
   if(!isPromo(ds))return L.reduce((t,s)=>t+s[2],0);
   let solo=0,t=0;
   L.forEach(s=>{if(s[0]==="Coupe classique")solo++;else if(s[0]==="Coupe classique + barbe + sourcils")t+=PROMO.pack;else t+=s[2]});
@@ -573,7 +576,7 @@ function refreshPromo(){
   const L=picks(),fee=feeOf($("com").value),t=totalFor(L,d.value)+fee,norm=L.reduce((a,s)=>a+s[2],0)+fee,promo=isPromo(d.value)&&t<norm,m=$("promoMsg");
   const o=offerOf(d.value),fl=!!o,chez=chezOn();
   $("addr").style.display=$("addr").previousElementSibling.style.display=chez?"none":"";
-  m.innerHTML=(fl?"⚡ "+esc(o.nom)+" : tout à "+o.prix+" € · <b>"+t+" €</b> <s>"+norm+" €</s>":promo?"🎄 Tarif spécial fêtes : <b>"+t+" €</b> <s>"+norm+" €</s>":"Total : <b>"+t+" €</b>")+(fee?" (dont déplacement "+fee+" €)":" (déplacement offert)")+" · durée environ "+mins(L)+" min"+(fl?"<br>"+(o.sb?"Saint-Benoît uniquement · ":"")+(o.chez?"chez vous ou chez moi · ":"")+"places limitées":"");
+  m.innerHTML=(fl?"⚡ "+esc(o.nom)+" : "+ofTxt(o)+" · <b>"+t+" €</b>"+(norm>t?" <s>"+norm+" €</s>":""):promo?"🎄 Tarif spécial fêtes : <b>"+t+" €</b> <s>"+norm+" €</s>":"Total : <b>"+t+" €</b>")+(fee?" (dont déplacement "+fee+" €)":" (déplacement offert)")+" · durée environ "+mins(L)+" min"+(fl?"<br>"+(o.sb?"Saint-Benoît uniquement · ":"")+(o.chez?"chez vous ou chez moi · ":"")+"places limitées":"");
   m.classList.remove("hide");
 }
 function upd(){paintSvc();refreshPromo();draw()}
@@ -743,7 +746,8 @@ let DRAFT=[];
 const ofRow=o=>`<div class="bk" data-oid="${esc(o.id)}" style="display:block"><div class="grid2">
   <div><label>Nom de l’offre</label><input class="o-nom" value="${esc(o.nom)}"></div>
   <div><label>Date</label><input type="date" class="o-date" value="${esc(o.date)}"></div>
-  <div><label>Prix unique par personne (€)</label><input type="number" min="0" class="o-prix" value="${esc(o.prix)}"></div>
+  <div><label>Prix coupes classiques (€)</label><input type="number" min="0" class="o-prix" value="${esc(o.prix)}"></div>
+  <div><label>Prix dégradés à blanc (€)</label><input type="number" min="0" class="o-pdeg" value="${esc(pd(o))}"></div>
   <div><label>Places max (créneaux d’1 h)</label><input type="number" min="1" class="o-max" value="${esc(o.max)}"></div>
   <div><label>Premier rendez-vous</label><input class="o-debut" value="${esc(o.debut)}" placeholder="08:00"></div>
   <div><label>Dernier rendez-vous</label><input class="o-fin" value="${esc(o.fin)}" placeholder="17:00"></div></div>
@@ -754,9 +758,9 @@ const ofRow=o=>`<div class="bk" data-oid="${esc(o.id)}" style="display:block"><d
 function renderOffres(){$("o-list").innerHTML=OFFRES.length?OFFRES.map(ofRow).join(""):'<p style="color:var(--mut)">Aucune offre pour le moment.</p>'}
 function readOffres(){
   return [...document.querySelectorAll("#o-list [data-oid]")].map(r=>{const q=c=>r.querySelector(c),hh=v=>/^\d{1,2}:\d{2}$/.test(v.trim())?v.trim().padStart(5,"0"):"";
-    return {id:r.dataset.oid,nom:q(".o-nom").value.trim()||"Offre",date:q(".o-date").value,prix:Math.max(0,Number(q(".o-prix").value)||0),max:Math.max(1,Number(q(".o-max").value)||1),debut:hh(q(".o-debut").value)||"08:00",fin:hh(q(".o-fin").value)||"17:00",sb:q(".o-sb").checked,chez:q(".o-chez").checked,actif:q(".o-actif").checked}}).filter(o=>o.date);
+    return {id:r.dataset.oid,nom:q(".o-nom").value.trim()||"Offre",date:q(".o-date").value,prix:Math.max(0,Number(q(".o-prix").value)||0),prixDeg:Math.max(0,Number(q(".o-pdeg").value)||0),max:Math.max(1,Number(q(".o-max").value)||1),debut:hh(q(".o-debut").value)||"08:00",fin:hh(q(".o-fin").value)||"17:00",sb:q(".o-sb").checked,chez:q(".o-chez").checked,actif:q(".o-actif").checked}}).filter(o=>o.date);
 }
-$("o-add").onclick=()=>{OFFRES=readOffres().concat([{id:"o"+Date.now(),nom:"Offre flash",date:"",prix:5,sb:true,chez:false,max:8,debut:"08:00",fin:"17:00",actif:true}]);$("o-list").innerHTML=OFFRES.map(ofRow).join("")};
+$("o-add").onclick=()=>{OFFRES=readOffres().concat([{id:"o"+Date.now(),nom:"Offre flash",date:"",prix:5,prixDeg:5,sb:true,chez:false,max:8,debut:"08:00",fin:"17:00",actif:true}]);$("o-list").innerHTML=OFFRES.map(ofRow).join("")};
 $("o-list").onclick=e=>{const b=e.target.closest("[data-odel]");if(b&&confirm("Supprimer cette offre ?")){b.closest("[data-oid]").remove()}};
 $("o-save").onclick=()=>saveSettings($("o-msg"));
 function renderOff(){
