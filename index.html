@@ -426,6 +426,7 @@ footer #adm{color:#5d6c85;font-size:12px;text-decoration:none}
   <div class="wrap">
     <span class="eyebrow">Réservé au barber</span>
     <h2>Espace <em>admin</em></h2>
+    <p style="margin:0 0 18px"><button class="btn o sm" id="adm-close" type="button">✕ Fermer l’espace admin</button></p>
     <div id="login"><label>Email</label><input id="em" type="email" autocomplete="email"><label>Mot de passe</label><input id="pw" type="password" autocomplete="current-password"><p><button class="btn" id="li">Connexion</button></p></div>
     <div id="panel" class="hide">
       <p style="margin:0 0 20px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn o sm" id="lo">Déconnexion</button> <button class="btn o sm" id="rf">Actualiser</button></p>
@@ -932,7 +933,9 @@ async function refreshAuth(){
   if(on){showBookings();showReviews();startLive()}
 }
 function openAdmin(){$("admin").classList.remove("hide");$("admin").scrollIntoView();refreshAuth()}
-$("adm").onclick=e=>{e.preventDefault();openAdmin()};
+function closeAdmin(){$("admin").classList.add("hide");if(location.hash==="#admin")history.replaceState(null,"",location.pathname+location.search);window.scrollTo({top:0,behavior:"smooth"})}
+$("adm").onclick=e=>{e.preventDefault();$("admin").classList.contains("hide")?openAdmin():closeAdmin()};
+$("adm-close").onclick=closeAdmin;
 window.addEventListener("hashchange",()=>{if(location.hash==="#admin")openAdmin()});
 if(location.hash==="#admin")openAdmin();
 sb.auth.onAuthStateChange((event,session)=>{$("adm").classList.toggle("hide",!session)});
