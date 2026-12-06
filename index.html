@@ -451,6 +451,17 @@ footer #adm{color:#5d6c85;font-size:12px;text-decoration:none}
         <div class="msg hide" id="s-msg"></div>
       </details>
 
+      <details class="set"><summary><span>🎨 Designs du site</span></summary>
+        <p class="hint">Touche un design pour le voir tout de suite (aperçu), puis Enregistrer pour le garder. « Automatique » = Noël en décembre et Nouvel An le 31 décembre et le 1er janvier.</p>
+        <div id="th-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px"></div>
+        <label>Du (facultatif)</label><input type="date" id="th-from">
+        <label>Au (facultatif, inclus)</label><input type="date" id="th-to">
+        <p class="hint">Hors de ces dates, le site revient tout seul en mode automatique.</p>
+        <label>Message du design Anniversaire</label><input id="th-msg" placeholder="🎂 Joyeux anniversaire à L’Apprenti Barber !">
+        <p><button class="btn sm" id="th-save" type="button">Enregistrer</button></p>
+        <div class="msg hide" id="th-ms"></div>
+      </details>
+
       <details class="set"><summary><span>🏷️ Offres promotionnelles</span></summary>
         <p class="hint">Une offre = un jour, un prix pour les coupes classiques et un pour les dégradés à blanc (barbe et sourcils inclus). Le site affiche le bandeau, le prix, les communes et les créneaux de l’offre ce jour-là. Pense à Enregistrer.</p>
         <div id="o-list"></div>
@@ -730,6 +741,7 @@ async function loadSettings(){
       if(Array.isArray(s.closed))CONFIG.closed=s.closed;
       if(s.texts&&typeof s.texts==='object')TEXTS=s.texts;
       if(Array.isArray(s.offres))OFFRES=s.offres;
+      {const th=s.theme&&typeof s.theme==='object'?s.theme:{key:'auto'};if(window.themeSet)themeSet(th,true);else window._pendingTheme=th}
     }
   }catch(e){}
   applyTexts();renderPublic();renderBan();fillCom();fillEditor();upd();
@@ -739,11 +751,22 @@ function fillEditor(){
   $("s-com").value=COMMUNES.join("\n");
   $("s-mon").value=CONFIG.mon.join(",");
   $("s-other").value=CONFIG.other.join(",");
-  DRAFT=CONFIG.closed.slice();renderOff();renderOffres();
+  DRAFT=CONFIG.closed.slice();renderOff();renderOffres();renderThemes();
   $("s-texts").innerHTML=TX.map(a=>`<label>${esc(a[1])}</label><textarea data-k="${a[0]}" rows="2"></textarea>`).join("");
   $("s-texts").querySelectorAll("textarea").forEach(a=>{a.value=TEXTS[a.dataset.k]||TXDEF[a.dataset.k]||""});
 }
 let DRAFT=[];
+const THEMES=[["auto","Automatique","Noël en décembre, Nouvel An 31/12–1/01","#c9a45c","#0a1322"],["classic","Classique","Noir et or, sans fête","#c9a45c","#0a1322"],["noel","Noël","Vert, lumières, neige","#d9b45f","#0b1d17"],["nye","Jour de l’an","Étoiles, feux d’artifice","#e9c46a","#05061a"],["anniv","Anniversaire","Confettis, rose et violet","#ff7eb6","#1a0b24"],["barber","Barber rouge et bleu","Couleurs de l’enseigne","#e0293a","#0c1630"],["emeraude","Émeraude","Vert profond et or","#d6b46a","#0b2a22"],["bordeaux","Bordeaux","Rouge sombre et or doux","#d9a35f","#1c0a10"],["minuit","Minuit violet","Violet et lilas","#b58cff","#120a24"],["argent","Noir et argent","Sobre et moderne","#aeb6c4","#101113"],["orange","Orange coucher de soleil","Chaud et énergique","#ff8a2b","#1b0f08"]];
+let THSEL="auto";
+const readTheme=()=>({key:THSEL,from:$("th-from").value,to:$("th-to").value,msg:$("th-msg").value.trim()});
+function renderThemes(){
+  const c=window.SITE_THEME||{};THSEL=c.key||"auto";
+  $("th-from").value=c.from||"";$("th-to").value=c.to||"";$("th-msg").value=c.msg||"";
+  $("th-grid").innerHTML=THEMES.map(t=>`<button type="button" data-th="${t[0]}" aria-pressed="${t[0]===THSEL}" style="text-align:left;padding:12px;border-radius:14px;cursor:pointer;font-family:inherit;color:#fff;background:${t[4]};border:2px solid ${t[0]===THSEL?t[3]:"rgba(255,255,255,.18)"}"><span style="display:block;width:100%;height:8px;border-radius:4px;background:${t[3]};margin-bottom:8px"></span><b style="display:block;font-size:14px;color:${t[3]}">${esc(t[1])}${t[0]===THSEL?" ✓":""}</b><small style="display:block;font-size:12px;opacity:.75;margin-top:3px">${esc(t[2])}</small></button>`).join("");
+}
+$("th-grid").onclick=e=>{const b=e.target.closest("[data-th]");if(!b)return;THSEL=b.dataset.th;themeSet(readTheme(),false);document.querySelectorAll("#th-grid [data-th]").forEach(x=>{const t=THEMES.find(y=>y[0]===x.dataset.th),on=x.dataset.th===THSEL;x.style.borderColor=on?t[3]:"rgba(255,255,255,.18)";x.querySelector("b").textContent=t[1]+(on?" ✓":"")})};
+$("th-from").onchange=$("th-to").onchange=$("th-msg").oninput=()=>themeSet(readTheme(),false);
+$("th-save").onclick=()=>saveSettings($("th-ms"));
 const ofRow=o=>`<div class="bk" data-oid="${esc(o.id)}" style="display:block"><div class="grid2">
   <div><label>Nom de l’offre</label><input class="o-nom" value="${esc(o.nom)}"></div>
   <div><label>Date</label><input type="date" class="o-date" value="${esc(o.date)}"></div>
@@ -775,7 +798,7 @@ async function saveSettings(m){
   const communes=$("s-com").value.split("\n").map(x=>x.trim()).filter(Boolean);
   const texts={};
   $("s-texts").querySelectorAll("textarea").forEach(a=>{const v=a.value.trim(),k=a.dataset.k;if(v&&v!==TXDEF[k])texts[k]=v});
-  const data={catalogue:CATALOGUE,services,communes,mon:toList($("s-mon").value),other:toList($("s-other").value),closed:DRAFT.slice().sort(),texts,offres:readOffres()};
+  const data={catalogue:CATALOGUE,services,communes,mon:toList($("s-mon").value),other:toList($("s-other").value),closed:DRAFT.slice().sort(),texts,offres:readOffres(),theme:readTheme()};
   m.classList.remove("hide");
   if(!services.length||!communes.length||!data.mon.length||!data.other.length){m.textContent="Vérifiez : prestations, communes et créneaux ne doivent pas être vides.";return}
   const r=await sb.from("settings").update({data}).eq("id",1).select();
@@ -1106,6 +1129,76 @@ body #ofx .p b{font-size:13px}
 body #ofx .p span{font-size:12px;padding:3px 10px}
 </style>
 
+<!-- ===== DESIGNS DU SITE : choisis dans l'admin (Gérer le site > Designs du site) ===== -->
+<style id="themes-css">
+html.th-barber{--bg:#0c1630;--bg2:#101d3c;--card:#15264d;--gold:#e0293a;--gold2:#ff7683;--line:rgba(255,255,255,.12);--mut:#a9b8d6;--accd:#a8141f;--btx:#ffffff}
+html.th-emeraude{--bg:#0b2a22;--bg2:#0f3329;--card:#143d31;--gold:#d6b46a;--gold2:#f0d9a0;--mut:#a8c4b8;--accd:#2f6f58;--btx:#0b2a22}
+html.th-bordeaux{--bg:#1c0a10;--bg2:#2a0f18;--card:#35131f;--gold:#d9a35f;--gold2:#f2cf96;--mut:#c9a6ad;--accd:#8c4a1e;--btx:#1c0a10}
+html.th-minuit{--bg:#120a24;--bg2:#1b0f35;--card:#25154a;--gold:#b58cff;--gold2:#dcc6ff;--mut:#b9a9d9;--accd:#6b3fc0;--btx:#120a24}
+html.th-argent{--bg:#101113;--bg2:#17191c;--card:#202328;--gold:#aeb6c4;--gold2:#e6eaf0;--mut:#9aa0ab;--accd:#5b6472;--btx:#101113}
+html.th-orange{--bg:#1b0f08;--bg2:#271509;--card:#33190b;--gold:#ff8a2b;--gold2:#ffc27a;--mut:#d1b39c;--accd:#b55200;--btx:#1b0f08}
+html.th-anniv{--bg:#1a0b24;--bg2:#24102f;--card:#2e1640;--gold:#ff7eb6;--gold2:#ffc2dc;--line:rgba(255,200,230,.16);--mut:#d6b3cf;--accd:#c2306f;--btx:#1a0b24}
+
+/* Les designs ci-dessus remplacent les couleurs fixes du style luxe */
+html[class*="th-"]:not(#_) body{background:var(--bg)}
+html[class*="th-"]:not(#_) header{background:color-mix(in srgb,var(--bg) 88%,transparent)}
+html[class*="th-"]:not(#_) .hero{background:radial-gradient(500px 420px at 50% 18%,color-mix(in srgb,var(--gold) 18%,transparent),transparent 70%),var(--bg)}
+html[class*="th-"]:not(#_) body .btn:not(.o):not(.o2):not(.rm){background:linear-gradient(120deg,var(--gold),var(--gold2) 50%,var(--gold));color:var(--btx)}
+html[class*="th-"]:not(#_) .emblem .ring{background:linear-gradient(180deg,var(--card),var(--bg));box-shadow:0 0 0 8px var(--bg),0 0 0 9px color-mix(in srgb,var(--gold) 35%,transparent),0 40px 90px -30px color-mix(in srgb,var(--gold) 35%,transparent)}
+html[class*="th-"]:not(#_) .emblem .ring::before{border-color:color-mix(in srgb,var(--gold) 30%,transparent)}
+html[class*="th-"]:not(#_) .hero h1 em{background:linear-gradient(120deg,var(--gold),var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text}
+html[class*="th-"]:not(#_) .promo .box{background:linear-gradient(160deg,var(--card),var(--bg))}
+html[class*="th-"]:not(#_) body .form{border-color:var(--gold)}
+html[class*="th-"]:not(#_) #avis .form{box-shadow:0 0 0 7px var(--bg),0 0 0 8px var(--line)}
+html[class*="th-"]:not(#_) body .form .btn:not(.o2):not(.rm){background:var(--bg);color:var(--gold2)}
+html[class*="th-"]:not(#_) #reserver h2 em,html[class*="th-"]:not(#_) #reserver .eyebrow,html[class*="th-"]:not(#_) #reserver .msg b{color:var(--accd)}
+html[class*="th-"]:not(#_) #reserver .eyebrow::after{background:var(--accd)}
+html[class*="th-"]:not(#_) body #ofx{background:var(--bg2);border-bottom-color:var(--gold)}
+html[class*="th-"]:not(#_) #styles button[aria-pressed="true"]{background:var(--bg);color:var(--gold2)}
+html[class*="th-"]:not(#_) #formulas button[aria-pressed="true"]{border-color:var(--accd);box-shadow:inset 0 0 0 1px var(--accd)}
+html[class*="th-"]:not(#_) #list .row.sel{background:color-mix(in srgb,var(--gold) 12%,transparent)}
+html[class*="th-"]:not(#_) footer{background:color-mix(in srgb,var(--bg) 65%,#000)}
+html[class*="th-"]:not(#_) svg [fill="#e8cd8f"]{fill:var(--gold2)}
+html[class*="th-"]:not(#_) svg [fill="#c9a45c"]{fill:var(--gold)}
+html[class*="th-"]:not(#_) svg [fill="#0f1b30"]{fill:var(--bg2)}
+html[class*="th-"]:not(#_) svg [stroke="#e8cd8f"]{stroke:var(--gold2)}
+html[class*="th-"]:not(#_) svg [stroke="#c9a45c"]{stroke:var(--gold)}
+html[class*="th-"]:not(#_) #flashBan{background:var(--gold)!important;color:var(--btx)!important}
+.th-el{display:none}
+html.th-anniv .th-el{display:block}
+.th-wish{margin:0 0 18px;font-family:'Playfair Display',serif;font-style:italic;font-size:21px;color:#ffc2dc}
+.th-confetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:55}
+.th-confetti i{position:absolute;top:-24px;width:8px;height:14px;border-radius:2px;animation:th-fall linear infinite}
+@keyframes th-fall{to{transform:translate3d(40px,112vh,0) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){.th-confetti{display:none!important}}
+</style>
+<script id="themes-js">
+(function(){
+  const root=document.documentElement,KEYS=["barber","emeraude","bordeaux","minuit","argent","orange","anniv"];
+  let cfg={key:"auto",from:"",to:"",msg:""};
+  try{const c=JSON.parse(localStorage.getItem("ab-theme")||"null");if(c&&c.key)cfg=c}catch(e){}
+  window.SITE_THEME=cfg;
+  const today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Indian/Reunion"}).format(new Date());
+  /* Design affiché : "auto" (Noël en décembre, Nouvel An le 31/12-1/01), "classic", "noel", "nye" ou l'un des KEYS */
+  window.themeKey=()=>{const c=window.SITE_THEME||{},t=today();let k=c.key||"auto";if((c.from&&t<c.from)||(c.to&&t>c.to))k="auto";return k};
+  const hero=document.querySelector(".hero .wrap > div");
+  if(hero)hero.insertAdjacentHTML("afterbegin",'<p class="th-el th-wish"></p>');
+  const cols=["#ff7eb6","#ffd35c","#5cb8ff","#3ddc84","#ffffff","#c79bff"];let cf="";
+  for(let i=0;i<22;i++)cf+=`<i style="left:${Math.random()*100}%;background:${cols[i%cols.length]};animation-duration:${6+Math.random()*7}s;animation-delay:-${Math.random()*12}s;opacity:${.55+Math.random()*.4}"></i>`;
+  document.body.insertAdjacentHTML("beforeend",'<div class="th-el th-confetti" aria-hidden="true">'+cf+'</div>');
+  const apply=()=>{
+    const k=window.themeKey();KEYS.forEach(x=>root.classList.toggle("th-"+x,k===x));
+    const w=document.querySelector(".th-wish");if(w)w.textContent=(window.SITE_THEME.msg||"🎂 Joyeux anniversaire à L’Apprenti Barber !");
+  };
+  window.themeSet=(c,save)=>{
+    window.SITE_THEME=Object.assign({key:"auto",from:"",to:"",msg:""},c);
+    if(save)try{localStorage.setItem("ab-theme",JSON.stringify(window.SITE_THEME))}catch(e){}
+    apply();window.dispatchEvent(new Event("themechange"));
+  };
+  apply();setInterval(apply,60000);
+  if(window._pendingTheme){window.themeSet(window._pendingTheme,true);window._pendingTheme=null;if(window.renderThemes)window.renderThemes()}
+})();
+</script>
 <style id="nye-css">
 html.nye{--bg:#05061a;--bg2:#090b26;--card:#10123a;--gold:#e9c46a;--gold2:#ffe9ad;--line:rgba(255,224,150,.22);--mut:#b9b8d6}
 html.nye:not(#_) body{background:#05061a}
@@ -1173,6 +1266,9 @@ html.nye:not(#_) footer::before{content:"✦  ✧  ✦  ✧  ✦";display:block;
   /* État : null = normal, sinon année fêtée + millisecondes avant minuit */
   const state=()=>{
     if(test==="0")return null;
+    const tk=window.themeKey?window.themeKey():"auto";
+    if(tk==="nye"){const n0=now();return {year:n0.md>"06-30"?n0.y+1:n0.y,left:0}}
+    if(tk!=="auto")return null;
     const n=now(),next=n.md>"06-30"?n.y+1:n.y;
     if(test==="1")return {year:next,left:Math.max(0,fakeEnd+12335000-Date.now())};
     if(test==="minuit")return {year:next,left:Math.max(0,fakeEnd-Date.now())};
@@ -1240,7 +1336,7 @@ html.nye:not(#_) footer::before{content:"✦  ✧  ✦  ✧  ✦";display:block;
     if(tick%(counting?7:4)===0)boom();
     before=counting;wasOn=true;
   }
-  update();setInterval(update,1000);
+  update();setInterval(update,1000);window.addEventListener("themechange",update);
 })();
 </script>
 <!-- ===== FIN DU THÈME NOUVEL AN ===== -->
@@ -1282,7 +1378,7 @@ html.noel:not(#_) .brand,html.noel:not(#_) .emblem .ring{position:relative}
   const root=document.documentElement;
   const test=new URLSearchParams(location.search).get("noel"); /* ?noel=1 pour tester, ?noel=0 pour couper */
   const month=()=>new Intl.DateTimeFormat("en-US",{timeZone:"Indian/Reunion",month:"numeric"}).format(new Date());
-  const active=()=>!(window.nyeOn&&window.nyeOn())&&(test==="1"||(test!=="0"&&month()==="12")); /* le thème Nouvel An est prioritaire */
+  const active=()=>{const k=window.themeKey?window.themeKey():"auto";if(k==="noel")return true;if(k!=="auto")return false;return !(window.nyeOn&&window.nyeOn())&&(test==="1"||(test!=="0"&&month()==="12"))}; /* le thème Nouvel An est prioritaire */
   const add=(parent,html,first)=>{if(parent)parent.insertAdjacentHTML(first?"afterbegin":"beforeend",html)};
   add(document.querySelector("header"),'<div class="noel-el noel-lights" aria-hidden="true">'+"<i></i>".repeat(14)+'</div>');
   add(document.querySelector(".hero .wrap > div"),'<p class="noel-el noel-wish">🎄 Joyeuses fêtes !</p>',true);
@@ -1293,7 +1389,7 @@ html.noel:not(#_) .brand,html.noel:not(#_) .emblem .ring{position:relative}
     const on=active();root.classList.toggle("noel",on);
     const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=on?"#0b1d17":"#0a1322";
   };
-  apply();setInterval(apply,60000);
+  apply();setInterval(apply,60000);window.addEventListener("themechange",apply);
 })();
 </script>
 <!-- ===== FIN DU THÈME DE NOËL ===== -->
