@@ -287,6 +287,8 @@ footer #adm{color:#5d6c85;font-size:12px;text-decoration:none}
 </div>
 <script>if(new Date()>=new Date("2027-01-02T00:00:00")){var o=document.getElementById("ofx");if(o)o.remove()}</script>
 
+<a id="flashBan" href="#reserver" style="display:none;text-align:center;padding:8px 12px;background:#c9a45c;color:#101011;font-weight:700;font-size:13px;text-decoration:none;line-height:1.3"></a>
+
 <section class="hero" id="top">
   <div class="wrap">
     <div>
@@ -448,6 +450,13 @@ footer #adm{color:#5d6c85;font-size:12px;text-decoration:none}
         <div class="msg hide" id="s-msg"></div>
       </details>
 
+      <details class="set"><summary><span>🏷️ Offres promotionnelles</span></summary>
+        <p class="hint">Une offre = un jour, un prix unique par personne. Le site affiche le bandeau, le prix, les communes et les créneaux de l’offre ce jour-là. Pense à Enregistrer.</p>
+        <div id="o-list"></div>
+        <p><button class="btn o sm" id="o-add" type="button">+ Nouvelle offre</button> <button class="btn sm" id="o-save" type="button">Enregistrer</button></p>
+        <div class="msg hide" id="o-msg"></div>
+      </details>
+
       <details class="set"><summary><span>📊 Statistiques</span></summary>
         <div id="st-body" style="margin-top:10px"></div>
       </details>
@@ -519,6 +528,23 @@ const PROMO={
   wide:["2026-12-18","2027-01-01"],         /* jours en 8h–17h */
   short:["2026-12-19","2026-12-31"]         /* du … au … en 8h–14h */
 };
+/* ===== OFFRES PROMOTIONNELLES : modifiables dans l'admin (Gérer le site > Offres promotionnelles) ===== */
+let OFFRES=[{id:"flash21",nom:"Offre flash",date:"2026-12-21",prix:5,sb:true,chez:true,max:8,debut:"08:00",fin:"17:00",actif:true}];
+const CHEZ="Venir chez le barber";
+const offerOf=ds=>OFFRES.find(o=>o.actif&&o.date===ds);
+const isFlash=ds=>!!offerOf(ds);
+const offHours=o=>{const a=Number(o.debut.slice(0,2)),b=Number(o.fin.slice(0,2)),r=[];for(let h=a;h<=b;h++)r.push(String(h).padStart(2,"0")+":00");return r};
+const fp=s=>{try{const o=offerOf(d.value);return o?o.prix:s[2]}catch(e){return s[2]}}; /* prix affiché */
+const chezOn=()=>{const o=offerOf(d.value);return !!(o&&o.chez&&$("com").value===CHEZ)};
+const frDate=ds=>new Date(ds+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+function renderBan(){
+  const el=document.getElementById("flashBan");if(!el)return;
+  const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Indian/Reunion"}).format(new Date());
+  const o=OFFRES.filter(x=>x.actif&&x.date>=today).sort((a,b)=>a.date<b.date?-1:1)[0];
+  if(!o){el.style.display="none";return}
+  el.textContent="⚡ "+o.nom+" · "+frDate(o.date)+" : tout à "+o.prix+" €"+(o.sb?" · Saint-Benoît":"")+" · places limitées";
+  el.style.display="block";
+}
 const MAXP=4; /* nombre maximum de personnes par réservation */
 /* ======================================================================= */
 
@@ -534,9 +560,10 @@ function applyTexts(){document.querySelectorAll("[data-t]").forEach(e=>{const k=
 const isPromo=ds=>ds>=PROMO.from&&ds<=PROMO.to;
 const mins=L=>L.reduce((t,s)=>t+s[3],0);
 const addH=(h,k)=>String(Number(h.slice(0,2))+k).padStart(2,"0")+":"+h.slice(3);
-const opts=()=>GROUPES().map(([n,l])=>`<optgroup label="${n}">`+l.map(([s,i])=>`<option value="${i}">${esc(s[0])} – ${s[2]}€</option>`).join("")+"</optgroup>").join("");
+const opts=()=>GROUPES().map(([n,l])=>`<optgroup label="${n}">`+l.map(([s,i])=>`<option value="${i}">${esc(s[0])} – ${fp(s)}€</option>`).join("")+"</optgroup>").join("");
 const picks=()=>[SERVICES[$("svc").value]].concat([...document.querySelectorAll("#more .psv")].map(x=>SERVICES[x.value])).filter(Boolean);
 function totalFor(L,ds){
+  {const o=offerOf(ds);if(o)return L.length*o.prix}
   if(!isPromo(ds))return L.reduce((t,s)=>t+s[2],0);
   let solo=0,t=0;
   L.forEach(s=>{if(s[0]==="Coupe classique")solo++;else if(s[0]==="Coupe classique + barbe + sourcils")t+=PROMO.pack;else t+=s[2]});
@@ -544,7 +571,9 @@ function totalFor(L,ds){
 }
 function refreshPromo(){
   const L=picks(),fee=feeOf($("com").value),t=totalFor(L,d.value)+fee,norm=L.reduce((a,s)=>a+s[2],0)+fee,promo=isPromo(d.value)&&t<norm,m=$("promoMsg");
-  m.innerHTML=(promo?"🎄 Tarif spécial fêtes : <b>"+t+" €</b> <s>"+norm+" €</s>":"Total : <b>"+t+" €</b>")+(fee?" (dont déplacement "+fee+" €)":" (déplacement offert)")+" · durée environ "+mins(L)+" min";
+  const o=offerOf(d.value),fl=!!o,chez=chezOn();
+  $("addr").style.display=$("addr").previousElementSibling.style.display=chez?"none":"";
+  m.innerHTML=(fl?"⚡ "+esc(o.nom)+" : tout à "+o.prix+" € · <b>"+t+" €</b> <s>"+norm+" €</s>":promo?"🎄 Tarif spécial fêtes : <b>"+t+" €</b> <s>"+norm+" €</s>":"Total : <b>"+t+" €</b>")+(fee?" (dont déplacement "+fee+" €)":" (déplacement offert)")+" · durée environ "+mins(L)+" min"+(fl?"<br>"+(o.sb?"Saint-Benoît uniquement · ":"")+(o.chez?"chez vous ou chez moi · ":"")+"places limitées":"");
   m.classList.remove("hide");
 }
 function upd(){paintSvc();refreshPromo();draw()}
@@ -559,7 +588,9 @@ function addPerson(){
 function selectCom(v){const o=[...$("com").options].find(o=>townOf(o.value)===townOf(v));if(o)$("com").value=o.value}
 function fillCom(){
   const ds=($("date")&&$("date").value)||"",keep=$("com").value;
-  $("com").innerHTML=COMMUNES.map(c=>`<option>${esc(comLabel(c,ds))}</option>`).join("");
+  {const o=offerOf(ds),L=(o&&o.sb?COMMUNES.filter(c=>feeKey(c)==="SAINTBENOIT"):COMMUNES).map(c=>comLabel(c,ds));
+    if(o&&o.chez)L.push(CHEZ);
+    $("com").innerHTML=L.map(c=>`<option>${esc(c)}</option>`).join("");}
   if(keep)selectCom(keep);
 }
 
@@ -579,7 +610,7 @@ function paintSvc(){
   const i=Number($("svc").value)||0,cur=SERVICES[i];if(!cur)return;
   const G=GROUPES(),g=G.find(x=>x[1].some(y=>y[1]===i));
   $("styles").innerHTML=G.map(x=>`<button type="button" data-i="${(x[1].find(y=>y[0][0].replace(x[0],"")===cur[0].replace(g[0],""))||x[1][0])[1]}" aria-pressed="${x===g}">${x[0]}</button>`).join("");
-  $("formulas").innerHTML=g[1].map(([s,k])=>{const r=s[0].replace(g[0],"");return `<button type="button" data-i="${k}" aria-pressed="${k===i}"><span>${esc(!r?"Seule":r.startsWith(" + ")?"Avec "+r.slice(3).replace(" + "," et "):s[0])}<small>${s[3]} min</small></span><b>${s[2]} €</b></button>`}).join("");
+  $("formulas").innerHTML=g[1].map(([s,k])=>{const r=s[0].replace(g[0],"");return `<button type="button" data-i="${k}" aria-pressed="${k===i}"><span>${esc(!r?"Seule":r.startsWith(" + ")?"Avec "+r.slice(3).replace(" + "," et "):s[0])}<small>${s[3]} min</small></span><b>${fp(s)} €</b></button>`}).join("");
   document.querySelectorAll("#list .row").forEach(r=>r.classList.toggle("sel",Number(r.dataset.i)===i));
 }
 $("styles").onclick=$("formulas").onclick=e=>{const b=e.target.closest("button");if(b){$("svc").value=b.dataset.i;upd()}};
@@ -603,23 +634,26 @@ function draw(){
   $("hoursMsg").classList.add("hide");
   if(CONFIG.closed.includes(ds)){chosen=null;$("slots").innerHTML='<div class="closed">Fermé ce jour-là. Choisissez une autre date.</div>';return}
   const wide=PROMO.wide.includes(ds),short=(ds>=PROMO.short[0]&&ds<=PROMO.short[1]);
-  const hrs=wide?CONFIG.mon:short?CONFIG.other:(day===1?CONFIG.mon:CONFIG.other);
+  const OF=offerOf(ds),hrs=OF?offHours(OF):wide?CONFIG.mon:short?CONFIG.other:(day===1?CONFIG.mon:CONFIG.other);
   const hm=$("hoursMsg"),hh=h=>Number(h.slice(0,2))+"h";
-  if(wide||short){hm.innerHTML="🎄 Horaires spéciaux fêtes ce jour-là : <b>"+hh(hrs[0])+" – "+hh(addH(hrs[hrs.length-1],1))+"</b>";hm.classList.remove("hide")}
+  if(OF){hm.innerHTML="⚡ "+esc(OF.nom)+" : rendez-vous <b>"+hh(OF.debut)+" – "+hh(addH(OF.fin,1))+"</b>";hm.classList.remove("hide")}
+  else if(wide||short){hm.innerHTML="🎄 Horaires spéciaux fêtes ce jour-là : <b>"+hh(hrs[0])+" – "+hh(addH(hrs[hrs.length-1],1))+"</b>";hm.classList.remove("hide")}
   const need=picks().length;
-  const free=h=>{for(let i=0;i<need;i++){const x=addH(h,i);if(!hrs.includes(x)||taken.includes(x))return false}return true};
+  const full=!!OF&&taken.length+need>OF.max;
+  if(full){hm.innerHTML="⚡ "+esc(OF.nom)+" : <b>complet</b>, merci de choisir un autre jour";hm.classList.remove("hide")}
+  const free=h=>{if(full)return false;for(let i=0;i<need;i++){const x=addH(h,i);if(!hrs.includes(x)||taken.includes(x))return false}return true};
   if(chosen&&!free(chosen))chosen=null;
   $("slots").innerHTML=hrs.map(h=>`<button type="button" class="slot ${chosen===h?"sel":""}" data-h="${h}" ${free(h)?"":"disabled"}>${h}</button>`).join("");
 }
 $("slots").onclick=e=>{const h=e.target.dataset.h;if(h){chosen=h;draw()}};
-d.onchange=()=>{chosen=null;fillCom();loadTaken();refreshPromo()};
+d.onchange=()=>{chosen=null;fillCom();document.querySelectorAll("#more .psv").forEach(x=>{const v=x.value;x.innerHTML=opts();x.value=v});loadTaken();upd()};
 $("svc").onchange=upd;
 $("com").onchange=upd;
 $("addP").onclick=addPerson;
 $("more").onchange=upd;
 $("more").onclick=e=>{const b=e.target.closest(".rm");if(b){b.closest("#more > div").remove();[...$("more").children].forEach((w,i)=>w.querySelector("label").textContent="Personne "+(i+2)+" · Prestation");upd()}};
 $("go").onclick=async()=>{
-  const name=$("name").value.trim(),tel=$("tel").value.trim(),addr=$("addr").value.trim(),commune=$("com").value;
+  const name=$("name").value.trim(),tel=$("tel").value.trim(),commune=$("com").value,addr=chezOn()?"Chez le barber (adresse envoyée à la confirmation)":$("addr").value.trim();
   if(!chosen||!name||!tel||!addr)return say("Choisissez une heure et remplissez nom, téléphone et adresse.");
   const L=picks(),price=totalFor(L,d.value)+feeOf(commune),need=L.length;
   const label=L.length>1?"👥 "+L.length+" pers. : "+L.map(s=>s[0]).join(" & "):L[0][0];
@@ -691,20 +725,40 @@ async function loadSettings(){
       if(s.other&&s.other.length)CONFIG.other=s.other;
       if(Array.isArray(s.closed))CONFIG.closed=s.closed;
       if(s.texts&&typeof s.texts==='object')TEXTS=s.texts;
+      if(Array.isArray(s.offres))OFFRES=s.offres;
     }
   }catch(e){}
-  applyTexts();renderPublic();fillEditor();upd();
+  applyTexts();renderPublic();renderBan();fillCom();fillEditor();upd();
 }
 function fillEditor(){
   $("s-svc").value=SERVICES.map(s=>s.join(" | ")).join("\n");
   $("s-com").value=COMMUNES.join("\n");
   $("s-mon").value=CONFIG.mon.join(",");
   $("s-other").value=CONFIG.other.join(",");
-  DRAFT=CONFIG.closed.slice();renderOff();
+  DRAFT=CONFIG.closed.slice();renderOff();renderOffres();
   $("s-texts").innerHTML=TX.map(a=>`<label>${esc(a[1])}</label><textarea data-k="${a[0]}" rows="2"></textarea>`).join("");
   $("s-texts").querySelectorAll("textarea").forEach(a=>{a.value=TEXTS[a.dataset.k]||TXDEF[a.dataset.k]||""});
 }
 let DRAFT=[];
+const ofRow=o=>`<div class="bk" data-oid="${esc(o.id)}" style="display:block"><div class="grid2">
+  <div><label>Nom de l’offre</label><input class="o-nom" value="${esc(o.nom)}"></div>
+  <div><label>Date</label><input type="date" class="o-date" value="${esc(o.date)}"></div>
+  <div><label>Prix unique par personne (€)</label><input type="number" min="0" class="o-prix" value="${esc(o.prix)}"></div>
+  <div><label>Places max (créneaux d’1 h)</label><input type="number" min="1" class="o-max" value="${esc(o.max)}"></div>
+  <div><label>Premier rendez-vous</label><input class="o-debut" value="${esc(o.debut)}" placeholder="08:00"></div>
+  <div><label>Dernier rendez-vous</label><input class="o-fin" value="${esc(o.fin)}" placeholder="17:00"></div></div>
+  <p style="margin:12px 0 0"><label style="display:inline"><input type="checkbox" class="o-sb" ${o.sb?"checked":""}> Saint-Benoît uniquement</label><br>
+  <label style="display:inline"><input type="checkbox" class="o-chez" ${o.chez?"checked":""}> Je reçois chez moi (option pour le client)</label><br>
+  <label style="display:inline"><input type="checkbox" class="o-actif" ${o.actif?"checked":""}> Offre active</label></p>
+  <p style="margin:12px 0 0"><button class="btn o sm del" type="button" data-odel="1">Supprimer cette offre</button></p></div>`;
+function renderOffres(){$("o-list").innerHTML=OFFRES.length?OFFRES.map(ofRow).join(""):'<p style="color:var(--mut)">Aucune offre pour le moment.</p>'}
+function readOffres(){
+  return [...document.querySelectorAll("#o-list [data-oid]")].map(r=>{const q=c=>r.querySelector(c),hh=v=>/^\d{1,2}:\d{2}$/.test(v.trim())?v.trim().padStart(5,"0"):"";
+    return {id:r.dataset.oid,nom:q(".o-nom").value.trim()||"Offre",date:q(".o-date").value,prix:Math.max(0,Number(q(".o-prix").value)||0),max:Math.max(1,Number(q(".o-max").value)||1),debut:hh(q(".o-debut").value)||"08:00",fin:hh(q(".o-fin").value)||"17:00",sb:q(".o-sb").checked,chez:q(".o-chez").checked,actif:q(".o-actif").checked}}).filter(o=>o.date);
+}
+$("o-add").onclick=()=>{OFFRES=readOffres().concat([{id:"o"+Date.now(),nom:"Offre flash",date:"",prix:5,sb:true,chez:false,max:8,debut:"08:00",fin:"17:00",actif:true}]);$("o-list").innerHTML=OFFRES.map(ofRow).join("")};
+$("o-list").onclick=e=>{const b=e.target.closest("[data-odel]");if(b&&confirm("Supprimer cette offre ?")){b.closest("[data-oid]").remove()}};
+$("o-save").onclick=()=>saveSettings($("o-msg"));
 function renderOff(){
   $("s-offs").innerHTML=DRAFT.length?DRAFT.map(x=>`<span>${esc(x.split("-").reverse().join("/"))}<button type="button" data-rm="${esc(x)}">✕</button></span>`).join(""):'<span style="color:var(--mut)">Aucun jour off</span>';
 }
@@ -716,7 +770,7 @@ async function saveSettings(m){
   const communes=$("s-com").value.split("\n").map(x=>x.trim()).filter(Boolean);
   const texts={};
   $("s-texts").querySelectorAll("textarea").forEach(a=>{const v=a.value.trim(),k=a.dataset.k;if(v&&v!==TXDEF[k])texts[k]=v});
-  const data={catalogue:CATALOGUE,services,communes,mon:toList($("s-mon").value),other:toList($("s-other").value),closed:DRAFT.slice().sort(),texts};
+  const data={catalogue:CATALOGUE,services,communes,mon:toList($("s-mon").value),other:toList($("s-other").value),closed:DRAFT.slice().sort(),texts,offres:readOffres()};
   m.classList.remove("hide");
   if(!services.length||!communes.length||!data.mon.length||!data.other.length){m.textContent="Vérifiez : prestations, communes et créneaux ne doivent pas être vides.";return}
   const r=await sb.from("settings").update({data}).eq("id",1).select();
