@@ -2,10 +2,11 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script src="jeu.js?v=1" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a1322">
-<!-- ⚠️ COLLE ICI tes 2 lignes d'origine : <link rel="apple-touch-icon" ...> et <link rel="icon" type="image/png" ...> (icône PNG). En attendant, icône SVG de secours : -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230f1b30' stroke='%23c9a45c' stroke-width='3'/%3E%3Ctext x='50' y='64' text-anchor='middle' font-size='44' fill='%23e8cd8f'%3E%E2%9C%82%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="1024x1024" href="IMG_5370.png?v=2">
+<link rel="icon" type="image/png" href="IMG_5370.png?v=2">
 <meta name="apple-mobile-web-app-title" content="Apprenti Barber">
 <meta name="description" content="L’Apprenti Barber, barber à domicile à Saint-Benoît, Bras-Panon, Sainte-Anne, Saint-André et Sainte-Suzanne. Réservation en ligne.">
 <title>L’APPRENTI BARBER</title>
@@ -278,16 +279,21 @@ footer #adm{color:#5d6c85;font-size:12px;text-decoration:none}
 #ofx small{display:block;font-size:12px;opacity:.9}
 </style>
 <div id="ofx">
-  <div class="t">🎄 Offre fêtes du 15 déc. au 1<sup>er</sup> janv. <a href="#reserver">Réserver</a></div>
+  <details>
+  <summary><span>🎄 Offre fêtes du 15 déc. au 1<sup>er</sup> janv. · <u>Voir les prix</u></span></summary>
   <div class="p">
-    <span>1 coupe <b>7 €</b><s>8 €</s></span>
-    <span>2 coupes <b>13 €</b><s>16 €</s></span>
-    <span>3 coupes <b>19 €</b><s>24 €</s></span>
-    <span>Pack complet <b>11 €</b><s>13 €</s></span>
+    <span>1 coupe classique <b>7 €</b><s>8 €</s></span>
+    <span>2 coupes classiques <b>13 €</b><s>16 €</s></span>
+    <span>3 coupes classiques <b>19 €</b><s>24 €</s></span>
+    <span>Pack classique complet <b>11 €</b><s>13 €</s></span>
   </div>
-  <small>Coiffage et cire inclus · déplacement gratuit à Saint-Benoît · 6 à 10 € hors secteur</small>
+  <small>Coiffage et cire inclus · déplacement gratuit à Saint-Benoît · 7 à 10 € hors secteur</small>
+  <a href="#reserver">Réserver</a>
+  </details>
 </div>
 <script>if(new Date()>=new Date("2027-01-02T00:00:00")){var o=document.getElementById("ofx");if(o)o.remove()}</script>
+
+<a id="flashBan" href="#reserver" style="display:none;text-align:center;padding:8px 12px;background:#c9a45c;color:#101011;font-weight:700;font-size:13px;text-decoration:none;line-height:1.3"></a>
 
 <section class="hero" id="top">
   <div class="wrap">
@@ -321,7 +327,7 @@ footer #adm{color:#5d6c85;font-size:12px;text-decoration:none}
 <div class="strip">
   <div class="wrap">
     <div class="i"><b data-t="st1">À domicile</b><small data-t="st1s">Je viens chez vous</small></div>
-    <div class="i"><b data-t="st2">8 – 13 €</b><small data-t="st2s">Tarifs clairs</small></div>
+    <div class="i"><b data-t="st2">8 – 15 €</b><small data-t="st2s">Tarifs clairs</small></div>
     <div class="i"><b data-t="st3">7j / 7</b><small data-t="st3s">Du lundi au dimanche</small></div>
     <div class="i"><b data-t="st4">En ligne</b><small data-t="st4s">Réservation instantanée</small></div>
   </div>
@@ -332,7 +338,7 @@ footer #adm{color:#5d6c85;font-size:12px;text-decoration:none}
     <div class="head">
       <span class="eyebrow" data-t="pres_eb">Nos prestations</span>
       <h2>Le style qui <em>vous ressemble</em></h2>
-      <p class="lead" data-t="pres_lead">Des formules claires, des finitions nettes. Touchez une carte pour la sélectionner et réserver.</p>
+      <p class="lead" data-t="pres_lead">Des formules claires, des finitions nettes. Touchez une prestation pour la sélectionner et réserver.</p>
     </div>
     <div id="list"></div>
   </div>
@@ -346,7 +352,7 @@ footer #adm{color:#5d6c85;font-size:12px;text-decoration:none}
       <div class="chips">
         <span class="f">Saint-Benoît</span><span>Bras-Panon</span><span>Sainte-Anne</span><span>Saint-André</span><span>Sainte-Suzanne</span>
       </div>
-      <div class="msg"><b data-t="fee_b">Frais de déplacement</b> <span data-t="fee">Saint-Benoît : gratuit · Bras-Panon : 6 € · Sainte-Anne : 7 € · Saint-André : 8 € · Sainte-Suzanne : 10 €.</span></div>
+      <div class="msg"><b data-t="fee_b">Frais de déplacement</b> <span data-t="fee">Saint-Benoît : gratuit · Bras-Panon : 7 € · Sainte-Anne : 7 € · Saint-André : 8 € · Sainte-Suzanne : 10 €.</span></div>
     </div>
     <div class="hours">
       <h3>Horaires</h3>
@@ -402,7 +408,7 @@ footer #adm{color:#5d6c85;font-size:12px;text-decoration:none}
     </div>
     <div class="form">
       <div class="grid2">
-        <div><label for="svc">Personne 1 · Prestation</label><select id="svc"></select></div>
+        <div class="svc-pick"><label>Personne 1 · Votre coupe</label><div id="styles"></div><label>Votre formule</label><div id="formulas"></div><select id="svc" class="hide" aria-hidden="true"></select></div>
         <div><label for="com">Commune</label><select id="com"></select></div>
       </div>
       <div id="more"></div>
@@ -426,15 +432,16 @@ footer #adm{color:#5d6c85;font-size:12px;text-decoration:none}
   <div class="wrap">
     <span class="eyebrow">Réservé au barber</span>
     <h2>Espace <em>admin</em></h2>
+    <p style="margin:0 0 18px"><button class="btn o sm" id="adm-close" type="button">✕ Fermer l’espace admin</button></p>
     <div id="login"><label>Email</label><input id="em" type="email" autocomplete="email"><label>Mot de passe</label><input id="pw" type="password" autocomplete="current-password"><p><button class="btn" id="li">Connexion</button></p></div>
     <div id="panel" class="hide">
       <p style="margin:0 0 20px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn o sm" id="lo">Déconnexion</button> <button class="btn o sm" id="rf">Actualiser</button></p>
 
-      <details class="set" id="manage"><summary>⚙️ Gérer le site</summary>
-      <details class="set"><summary>⚙️ Planning &amp; offres</summary>
+      <details class="set" id="manage"><summary><span>⚙️ Gérer le site</span></summary>
+      <details class="set"><summary><span>⚙️ Planning &amp; offres</span></summary>
         <label>Prestations (une par ligne)</label>
         <textarea id="s-svc" rows="5"></textarea>
-        <p class="hint">Format : nom | description | prix | minutes. Exemple : Coupe seule | Coupe propre | 8 | 30</p>
+        <p class="hint">Format : nom | description | prix | minutes. Exemple : Coupe classique | Coupe propre | 8 | 30</p>
         <label>Communes (une par ligne)</label>
         <textarea id="s-com" rows="5"></textarea>
         <label>Créneaux du lundi (séparés par des virgules)</label>
@@ -450,7 +457,25 @@ footer #adm{color:#5d6c85;font-size:12px;text-decoration:none}
         <div class="msg hide" id="s-msg"></div>
       </details>
 
-      <details class="set"><summary>📊 Statistiques</summary>
+      <details class="set"><summary><span>🎨 Designs du site</span></summary>
+        <p class="hint">Touche un design pour le voir tout de suite (aperçu), puis Enregistrer pour le garder. « Automatique » = Noël en décembre et Nouvel An le 31 décembre et le 1er janvier.</p>
+        <div id="th-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px"></div>
+        <label>Du (facultatif)</label><input type="date" id="th-from">
+        <label>Au (facultatif, inclus)</label><input type="date" id="th-to">
+        <p class="hint">Hors de ces dates, le site revient tout seul en mode automatique.</p>
+        <label>Message du design Anniversaire</label><input id="th-msg" placeholder="🎂 Joyeux anniversaire à L’Apprenti Barber !">
+        <p><button class="btn sm" id="th-save" type="button">Enregistrer</button></p>
+        <div class="msg hide" id="th-ms"></div>
+      </details>
+
+      <details class="set"><summary><span>🏷️ Offres promotionnelles</span></summary>
+        <p class="hint">Une offre = un jour, un prix pour les coupes classiques et un pour les dégradés à blanc (barbe et sourcils inclus). Le site affiche le bandeau, le prix, les communes et les créneaux de l’offre ce jour-là. Pense à Enregistrer.</p>
+        <div id="o-list"></div>
+        <p><button class="btn o sm" id="o-add" type="button">+ Nouvelle offre</button> <button class="btn sm" id="o-save" type="button">Enregistrer</button></p>
+        <div class="msg hide" id="o-msg"></div>
+      </details>
+
+      <details class="set"><summary><span>📊 Statistiques</span></summary>
         <div id="st-body" style="margin-top:10px"></div>
       </details>
 
@@ -458,7 +483,7 @@ footer #adm{color:#5d6c85;font-size:12px;text-decoration:none}
         <div id="rv-admin" style="margin-top:10px"></div>
       </details>
 
-      <details class="set"><summary>✏️ Textes du site</summary>
+      <details class="set"><summary><span>✏️ Textes du site</span></summary>
         <p class="hint">Modifie le texte voulu puis touche Enregistrer. Si tu vides une case, le texte d’origine revient.</p>
         <div id="s-texts"></div>
         <p><button class="btn sm" id="t-save">Enregistrer</button></p>
@@ -482,7 +507,7 @@ footer #adm{color:#5d6c85;font-size:12px;text-decoration:none}
   <div class="fb">L’APPRENTI BARBER</div>
   <span data-t="foot">Barber à domicile · Lun 8h–17h · Mar–Dim 8h–14h</span><br>
   <a class="wa" id="wa" href="#" data-t="wa_t">Nous écrire sur WhatsApp</a><br>
-  <a href="#admin" id="adm">Admin</a>
+  <a href="#admin" id="adm" class="hide">Admin</a>
 </footer>
 
 <a class="btn fab" href="#reserver">Réserver</a>
@@ -491,25 +516,57 @@ footer #adm{color:#5d6c85;font-size:12px;text-decoration:none}
 <script>
 const CONFIG={whatsapp:"262693946880",mon:["08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00"],other:["08:00","09:00","10:00","11:00","12:00","13:00","14:00"],closed:[]};
 const sb=supabase.createClient("https://qhnekdidxanugehrcvim.supabase.co","sb_publishable_0KbtD8bo-k15AZ50LcduCQ_8QFHyLXX");
-const SERVICES=[["Coupe seule","Coupe propre et finitions nettes",8,30],["Coupe + barbe","Coupe et taille de barbe",12,45],["Coupe + barbe + sourcils","Le combo complet",13,50]];
-const COMMUNES=["Saint-Benoît (sans frais)","Bras-Panon (6 €)","Sainte-Anne (7 €)","Saint-André (8 €)","Sainte-Suzanne (10 €)"];
+const SERVICES=[["Coupe classique","Coupe propre et finitions nettes",8,30],["Coupe classique + barbe","Coupe et taille de barbe",12,45],["Coupe classique + barbe + sourcils","Le combo complet",13,50],["Dégradé à blanc","Dégradé au rasoir et finitions nettes",10,40],["Dégradé à blanc + barbe","Dégradé et taille de barbe",14,55],["Dégradé à blanc + barbe + sourcils","Le combo complet dégradé",15,60]];
+const CATALOGUE=2; /* version de la grille : les anciennes prestations enregistrées dans l'admin sont ignorées */
+const isDeg=s=>s[0].startsWith("Dégradé");
+const GROUPES=()=>[["Coupe classique",false],["Dégradé à blanc",true]].map(([n,d])=>[n,SERVICES.map((s,i)=>[s,i]).filter(([s])=>isDeg(s)===d)]).filter(g=>g[1].length);
+const COMMUNES=["Saint-Benoît (sans frais)","Bras-Panon (7 €)","Sainte-Anne (7 €)","Saint-André (8 €)","Sainte-Suzanne (10 €)"];
 
 /* ===== FRAIS DE DÉPLACEMENT : modifie ici les tarifs par commune ===== */
-const FEES={"Saint-Benoît":0,"Bras-Panon":6,"Sainte-Anne":7,"Saint-André":8,"Sainte-Suzanne":10};
+const FEES={"Saint-Benoît":0,"Bras-Panon":7,"Sainte-Anne":7,"Saint-André":8,"Sainte-Suzanne":10};
 const townOf=c=>String(c).replace(/\s*\(.*\)/,"").trim();
 const feeKey=c=>townOf(c).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z]/g,"").replace("SAINTE","SAINT");
 const feeOf=c=>{const p=(String(c).match(/\(([^)]*)\)/)||[])[1]||"";if(/sans frais|gratuit/i.test(p))return 0;const m=p.match(/^\s*\+?\s*(\d+(?:[.,]\d+)?)\s*€?\s*$/);if(m)return Number(m[1].replace(",","."));const k=Object.keys(FEES).find(n=>feeKey(n)===feeKey(c));return k?FEES[k]:0};
-const comLabel=c=>townOf(c)+(feeOf(c)?" (+"+feeOf(c)+" €)":" (sans frais)");
+/* ===== SAINT-BENOÎT : 5 € pour les rendez-vous à partir du 2 janvier 2027 ===== */
+const SB_DATE="2027-01-02",SB_PRIX=5;
+const comLabel=(c,ds)=>{let f=feeOf(c);if(!f&&ds>=SB_DATE&&feeKey(c)==="SAINTBENOIT")f=SB_PRIX;return townOf(c)+(f?" (+"+f+" €)":" (sans frais)")};
+function tarifTextes(){
+  const apres=new Intl.DateTimeFormat("en-CA",{timeZone:"Indian/Reunion",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())>=SB_DATE;
+  const txt=apres?SB_PRIX+" €":"gratuit ("+SB_PRIX+" € à partir du 2 janvier)";
+  document.querySelectorAll('[data-t="fee"]').forEach(e=>{e.textContent=e.textContent.replace(/(Saint-Benoît\s*:\s*)(gratuit(\s*\([^)]*\))?|\d+\s*€)/i,(m,p)=>p+txt)});
+}
+setTimeout(tarifTextes,0);
+/* ===== FIN DU CHANGEMENT DE TARIF ===== */
 const val=x=>x._n%11===0?feeOf(x.commune):(Number(x.price)||0); /* montant réellement encaissé (coupe offerte = déplacement seul) */
 
 /* ===== OFFRE DES FÊTES : modifie uniquement ce bloc l'année prochaine ===== */
 const PROMO={
   from:"2026-12-15",to:"2027-01-01",       /* période du tarif spécial (selon la date du rendez-vous) */
-  bundle:[7,13,19],extra:7,                 /* 1, 2, 3 coupes seules ; au-delà : 7 € la coupe */
-  pack:11,                                  /* Coupe + barbe + sourcils */
+  bundle:[7,13,19],extra:7,                 /* 1, 2, 3 coupes classiques ; au-delà : 7 € la coupe */
+  pack:11,                                  /* Coupe classique + barbe + sourcils */
   wide:["2026-12-18","2027-01-01"],         /* jours en 8h–17h */
   short:["2026-12-19","2026-12-31"]         /* du … au … en 8h–14h */
 };
+/* ===== OFFRES PROMOTIONNELLES : modifiables dans l'admin (Gérer le site > Offres promotionnelles) ===== */
+let OFFRES=[{id:"flash21",nom:"Offre flash",date:"2026-12-21",prix:5,prixDeg:10,sb:true,chez:true,max:8,debut:"08:00",fin:"17:00",actif:true}];
+const CHEZ="Venir chez le barber";
+const pd=o=>o.prixDeg==null||o.prixDeg===""?o.prix:Number(o.prixDeg);
+const pf=(o,s)=>isDeg(s)?pd(o):o.prix; /* prix de l'offre selon coupe classique ou dégradé */
+const ofTxt=o=>pd(o)!==o.prix?"classique "+o.prix+" € · dégradé à blanc "+pd(o)+" €":"tout à "+o.prix+" €";
+const offerOf=ds=>OFFRES.find(o=>o.actif&&o.date===ds);
+const isFlash=ds=>!!offerOf(ds);
+const offHours=o=>{const a=Number(o.debut.slice(0,2)),b=Number(o.fin.slice(0,2)),r=[];for(let h=a;h<=b;h++)r.push(String(h).padStart(2,"0")+":00");return r};
+const fp=s=>{try{const o=offerOf(d.value);return o?pf(o,s):s[2]}catch(e){return s[2]}}; /* prix affiché */
+const chezOn=()=>{const o=offerOf(d.value);return !!(o&&o.chez&&$("com").value===CHEZ)};
+const frDate=ds=>new Date(ds+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+function renderBan(){
+  const el=document.getElementById("flashBan");if(!el)return;
+  const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Indian/Reunion"}).format(new Date());
+  const o=OFFRES.filter(x=>x.actif&&x.date>=today).sort((a,b)=>a.date<b.date?-1:1)[0];
+  if(!o){el.style.display="none";return}
+  el.textContent="⚡ "+o.nom+" · "+frDate(o.date)+" : "+ofTxt(o)+(o.sb?" · Saint-Benoît":"")+" · places limitées";
+  el.style.display="block";
+}
 const MAXP=4; /* nombre maximum de personnes par réservation */
 /* ======================================================================= */
 
@@ -519,26 +576,29 @@ let chosen=null,taken=[],TEXTS={};
 const TX=[["hero_eyebrow","Accueil : accroche"],["hero_lead","Accueil : texte"],["st1","Bandeau 1 : titre"],["st1s","Bandeau 1 : sous-texte"],["st2","Bandeau 2 : titre"],["st2s","Bandeau 2 : sous-texte"],["st3","Bandeau 3 : titre"],["st3s","Bandeau 3 : sous-texte"],["st4","Bandeau 4 : titre"],["st4s","Bandeau 4 : sous-texte"],["pres_eb","Prestations : petit titre"],["pres_lead","Prestations : texte"],["fee_b","Frais : titre"],["fee","Frais : texte"],["h1l","Horaires ligne 1 : jour"],["h1v","Horaires ligne 1 : heures"],["h2l","Horaires ligne 2 : jour"],["h2v","Horaires ligne 2 : heures"],["h3l","Horaires ligne 3 : titre"],["h3v","Horaires ligne 3 : texte"],["loy_lead","Fidélité : texte"],["res_lead","Réservation : texte"],["wa_t","Lien WhatsApp"],["foot","Pied de page"]];
 const TXDEF={};
 document.querySelectorAll("[data-t]").forEach(e=>{TXDEF[e.dataset.t]=e.textContent});
-function applyTexts(){document.querySelectorAll("[data-t]").forEach(e=>{const k=e.dataset.t,v=TEXTS[k];e.textContent=(v!=null&&v!=="")?v:TXDEF[k]})}
+function applyTexts(){document.querySelectorAll("[data-t]").forEach(e=>{const k=e.dataset.t,v=TEXTS[k];e.textContent=(v!=null&&v!=="")?v:TXDEF[k]});tarifTextes()}
 
 /* Tarif spécial fêtes + réservation de groupe */
 const isPromo=ds=>ds>=PROMO.from&&ds<=PROMO.to;
 const mins=L=>L.reduce((t,s)=>t+s[3],0);
 const addH=(h,k)=>String(Number(h.slice(0,2))+k).padStart(2,"0")+":"+h.slice(3);
-const opts=()=>SERVICES.map((s,i)=>`<option value="${i}">${esc(s[0])} – ${s[2]}€</option>`).join("");
+const opts=()=>GROUPES().map(([n,l])=>`<optgroup label="${n}">`+l.map(([s,i])=>`<option value="${i}">${esc(s[0])} – ${fp(s)}€</option>`).join("")+"</optgroup>").join("");
 const picks=()=>[SERVICES[$("svc").value]].concat([...document.querySelectorAll("#more .psv")].map(x=>SERVICES[x.value])).filter(Boolean);
 function totalFor(L,ds){
+  {const o=offerOf(ds);if(o)return L.reduce((t,s)=>t+pf(o,s),0)}
   if(!isPromo(ds))return L.reduce((t,s)=>t+s[2],0);
   let solo=0,t=0;
-  L.forEach(s=>{if(s[0]==="Coupe seule")solo++;else if(s[0]==="Coupe + barbe + sourcils")t+=PROMO.pack;else t+=s[2]});
+  L.forEach(s=>{if(s[0]==="Coupe classique")solo++;else if(s[0]==="Coupe classique + barbe + sourcils")t+=PROMO.pack;else t+=s[2]});
   return t+(solo?(solo<=3?PROMO.bundle[solo-1]:PROMO.bundle[2]+PROMO.extra*(solo-3)):0);
 }
 function refreshPromo(){
   const L=picks(),fee=feeOf($("com").value),t=totalFor(L,d.value)+fee,norm=L.reduce((a,s)=>a+s[2],0)+fee,promo=isPromo(d.value)&&t<norm,m=$("promoMsg");
-  m.innerHTML=(promo?"🎄 Tarif spécial fêtes : <b>"+t+" €</b> <s>"+norm+" €</s>":"Total : <b>"+t+" €</b>")+(fee?" (dont déplacement "+fee+" €)":" (déplacement offert)")+" · durée environ "+mins(L)+" min";
+  const o=offerOf(d.value),fl=!!o,chez=chezOn();
+  $("addr").style.display=$("addr").previousElementSibling.style.display=chez?"none":"";
+  m.innerHTML=(fl?"⚡ "+esc(o.nom)+" : "+ofTxt(o)+" · <b>"+t+" €</b>"+(norm>t?" <s>"+norm+" €</s>":""):promo?"🎄 Tarif spécial fêtes : <b>"+t+" €</b> <s>"+norm+" €</s>":"Total : <b>"+t+" €</b>")+(fee?" (dont déplacement "+fee+" €)":" (déplacement offert)")+" · durée environ "+mins(L)+" min"+(fl?"<br>"+(o.sb?"Saint-Benoît uniquement · ":"")+(o.chez?"chez vous ou chez moi · ":"")+"places limitées":"");
   m.classList.remove("hide");
 }
-function upd(){refreshPromo();draw()}
+function upd(){paintSvc();refreshPromo();draw()}
 function addPerson(){
   const n=$("more").children.length+2;if(n>MAXP)return;
   const w=document.createElement("div");
@@ -546,22 +606,44 @@ function addPerson(){
   $("more").appendChild(w);upd();
 }
 
+/* Liste des communes : le tarif dépend de la date du rendez-vous */
+function selectCom(v){const o=[...$("com").options].find(o=>townOf(o.value)===townOf(v));if(o)$("com").value=o.value}
+function fillCom(){
+  const ds=($("date")&&$("date").value)||"",keep=$("com").value;
+  {const o=offerOf(ds),L=(o&&o.sb?COMMUNES.filter(c=>feeKey(c)==="SAINTBENOIT"):COMMUNES).map(c=>comLabel(c,ds));
+    if(o&&o.chez)L.push(CHEZ);
+    $("com").innerHTML=L.map(c=>`<option>${esc(c)}</option>`).join("");}
+  if(keep)selectCom(keep);
+}
+
 /* Affichage public : prestations, liste déroulante, communes */
 function renderPublic(){
   const keep=$("svc").value,keepC=$("com").value;
-  $("list").innerHTML=SERVICES.map((s,i)=>`<div class="row" data-i="${i}"><span class="n">0${i+1}</span><b>${esc(s[0])}</b><small>${esc(s[1])}</small><span class="dur">⏱ ${s[3]} min</span><div class="price">${s[2]}<sup>€</sup></div><span class="go">Réserver →</span></div>`).join("");
+  $("list").innerHTML=GROUPES().map(([n,l])=>`<h3 class="cat">${n}</h3>`+l.map(([s,i])=>`<div class="row" data-i="${i}" role="button" tabindex="0"><b>${esc(s[0])}</b><small>${esc(s[1])}</small><span class="dur">⏱ ${s[3]} min</span><div class="price">${s[2]}<sup>€</sup></div><span class="go">Réserver →</span></div>`).join("")).join("");
   $("svc").innerHTML=opts();
-  $("com").innerHTML=COMMUNES.map(c=>`<option>${esc(comLabel(c))}</option>`).join("");
+  fillCom();
   if(keep&&SERVICES[keep])$("svc").value=keep;
-  if(COMMUNES.map(comLabel).includes(keepC))$("com").value=keepC;
+  if(keepC)selectCom(keepC);
   document.querySelectorAll("#more .psv").forEach(s=>{const v=s.value;s.innerHTML=opts();if(SERVICES[v])s.value=v});
+  paintSvc();
 }
+/* Choix de la personne 1 : coupe puis formule (le menu #svc, masqué, garde la valeur) */
+function paintSvc(){
+  const i=Number($("svc").value)||0,cur=SERVICES[i];if(!cur)return;
+  const G=GROUPES(),g=G.find(x=>x[1].some(y=>y[1]===i));
+  $("styles").innerHTML=G.map(x=>`<button type="button" data-i="${(x[1].find(y=>y[0][0].replace(x[0],"")===cur[0].replace(g[0],""))||x[1][0])[1]}" aria-pressed="${x===g}">${x[0]}</button>`).join("");
+  $("formulas").innerHTML=g[1].map(([s,k])=>{const r=s[0].replace(g[0],"");return `<button type="button" data-i="${k}" aria-pressed="${k===i}"><span>${esc(!r?"Seule":r.startsWith(" + ")?"Avec "+r.slice(3).replace(" + "," et "):s[0])}<small>${s[3]} min</small></span><b>${fp(s)} €</b></button>`}).join("");
+  document.querySelectorAll("#list .row").forEach(r=>r.classList.toggle("sel",Number(r.dataset.i)===i));
+}
+$("styles").onclick=$("formulas").onclick=e=>{const b=e.target.closest("button");if(b){$("svc").value=b.dataset.i;upd()}};
+$("list").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.target.click()}};
 $("list").onclick=e=>{const r=e.target.closest(".row");if(r){$("svc").value=r.dataset.i;upd();$("reserver").scrollIntoView({behavior:"smooth"})}};
 renderPublic();
 $("wa").href="https://wa.me/"+CONFIG.whatsapp;
 const d=$("date"),t=new Date();
 const iso=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
 d.min=iso(t);d.value=iso(t);
+fillCom();
 function say(m){const e=$("msg");e.textContent=m;e.classList.remove("hide")}
 async function loadTaken(){
   taken=[];
@@ -574,23 +656,26 @@ function draw(){
   $("hoursMsg").classList.add("hide");
   if(CONFIG.closed.includes(ds)){chosen=null;$("slots").innerHTML='<div class="closed">Fermé ce jour-là. Choisissez une autre date.</div>';return}
   const wide=PROMO.wide.includes(ds),short=(ds>=PROMO.short[0]&&ds<=PROMO.short[1]);
-  const hrs=wide?CONFIG.mon:short?CONFIG.other:(day===1?CONFIG.mon:CONFIG.other);
+  const OF=offerOf(ds),hrs=OF?offHours(OF):wide?CONFIG.mon:short?CONFIG.other:(day===1?CONFIG.mon:CONFIG.other);
   const hm=$("hoursMsg"),hh=h=>Number(h.slice(0,2))+"h";
-  if(wide||short){hm.innerHTML="🎄 Horaires spéciaux fêtes ce jour-là : <b>"+hh(hrs[0])+" – "+hh(addH(hrs[hrs.length-1],1))+"</b>";hm.classList.remove("hide")}
+  if(OF){hm.innerHTML="⚡ "+esc(OF.nom)+" : rendez-vous <b>"+hh(OF.debut)+" – "+hh(addH(OF.fin,1))+"</b>";hm.classList.remove("hide")}
+  else if(wide||short){hm.innerHTML="🎄 Horaires spéciaux fêtes ce jour-là : <b>"+hh(hrs[0])+" – "+hh(addH(hrs[hrs.length-1],1))+"</b>";hm.classList.remove("hide")}
   const need=picks().length;
-  const free=h=>{for(let i=0;i<need;i++){const x=addH(h,i);if(!hrs.includes(x)||taken.includes(x))return false}return true};
+  const full=!!OF&&taken.length+need>OF.max;
+  if(full){hm.innerHTML="⚡ "+esc(OF.nom)+" : <b>complet</b>, merci de choisir un autre jour";hm.classList.remove("hide")}
+  const free=h=>{if(full)return false;for(let i=0;i<need;i++){const x=addH(h,i);if(!hrs.includes(x)||taken.includes(x))return false}return true};
   if(chosen&&!free(chosen))chosen=null;
   $("slots").innerHTML=hrs.map(h=>`<button type="button" class="slot ${chosen===h?"sel":""}" data-h="${h}" ${free(h)?"":"disabled"}>${h}</button>`).join("");
 }
 $("slots").onclick=e=>{const h=e.target.dataset.h;if(h){chosen=h;draw()}};
-d.onchange=()=>{chosen=null;loadTaken();refreshPromo()};
+d.onchange=()=>{chosen=null;fillCom();document.querySelectorAll("#more .psv").forEach(x=>{const v=x.value;x.innerHTML=opts();x.value=v});loadTaken();upd()};
 $("svc").onchange=upd;
 $("com").onchange=upd;
 $("addP").onclick=addPerson;
 $("more").onchange=upd;
 $("more").onclick=e=>{const b=e.target.closest(".rm");if(b){b.closest("#more > div").remove();[...$("more").children].forEach((w,i)=>w.querySelector("label").textContent="Personne "+(i+2)+" · Prestation");upd()}};
 $("go").onclick=async()=>{
-  const name=$("name").value.trim(),tel=$("tel").value.trim(),addr=$("addr").value.trim(),commune=$("com").value;
+  const name=$("name").value.trim(),tel=$("tel").value.trim(),commune=$("com").value,addr=chezOn()?"Chez le barber (adresse envoyée à la confirmation)":$("addr").value.trim();
   if(!chosen||!name||!tel||!addr)return say("Choisissez une heure et remplissez nom, téléphone et adresse.");
   const L=picks(),price=totalFor(L,d.value)+feeOf(commune),need=L.length;
   const label=L.length>1?"👥 "+L.length+" pers. : "+L.map(s=>s[0]).join(" & "):L[0][0];
@@ -656,26 +741,59 @@ async function loadSettings(){
     const r=await sb.from("settings").select("data").eq("id",1).single();
     const s=r.data&&r.data.data;
     if(s){
-      if(s.services&&s.services.length)SERVICES.splice(0,SERVICES.length,...s.services);
+      if(s.catalogue===CATALOGUE&&s.services&&s.services.length)SERVICES.splice(0,SERVICES.length,...s.services);
       if(s.communes&&s.communes.length)COMMUNES.splice(0,COMMUNES.length,...s.communes);
       if(s.mon&&s.mon.length)CONFIG.mon=s.mon;
       if(s.other&&s.other.length)CONFIG.other=s.other;
       if(Array.isArray(s.closed))CONFIG.closed=s.closed;
       if(s.texts&&typeof s.texts==='object')TEXTS=s.texts;
+      if(Array.isArray(s.offres))OFFRES=s.offres;
+      {const th=s.theme&&typeof s.theme==='object'?s.theme:{key:'auto'};if(window.themeSet)themeSet(th,true);else window._pendingTheme=th}
     }
   }catch(e){}
-  applyTexts();renderPublic();fillEditor();upd();
+  applyTexts();renderPublic();renderBan();fillCom();fillEditor();upd();
 }
 function fillEditor(){
   $("s-svc").value=SERVICES.map(s=>s.join(" | ")).join("\n");
   $("s-com").value=COMMUNES.join("\n");
   $("s-mon").value=CONFIG.mon.join(",");
   $("s-other").value=CONFIG.other.join(",");
-  DRAFT=CONFIG.closed.slice();renderOff();
+  DRAFT=CONFIG.closed.slice();renderOff();renderOffres();renderThemes();
   $("s-texts").innerHTML=TX.map(a=>`<label>${esc(a[1])}</label><textarea data-k="${a[0]}" rows="2"></textarea>`).join("");
   $("s-texts").querySelectorAll("textarea").forEach(a=>{a.value=TEXTS[a.dataset.k]||TXDEF[a.dataset.k]||""});
 }
 let DRAFT=[];
+const THEMES=[["auto","Automatique","Noël en décembre, Nouvel An 31/12–1/01","#c9a45c","#0a1322"],["classic","Classique","Noir et or, sans fête","#c9a45c","#0a1322"],["noel","Noël","Vert, lumières, neige","#d9b45f","#0b1d17"],["nye","Jour de l’an","Étoiles, feux d’artifice","#e9c46a","#05061a"],["anniv","Anniversaire","Confettis, rose et violet","#ff7eb6","#1a0b24"],["barber","Barber rouge et bleu","Couleurs de l’enseigne","#e0293a","#0c1630"],["emeraude","Émeraude","Vert profond et or","#d6b46a","#0b2a22"],["bordeaux","Bordeaux","Rouge sombre et or doux","#d9a35f","#1c0a10"],["minuit","Minuit violet","Violet et lilas","#b58cff","#120a24"],["argent","Noir et argent","Sobre et moderne","#aeb6c4","#101113"],["orange","Orange coucher de soleil","Chaud et énergique","#ff8a2b","#1b0f08"]];
+let THSEL="auto";
+const readTheme=()=>({key:THSEL,from:$("th-from").value,to:$("th-to").value,msg:$("th-msg").value.trim()});
+function renderThemes(){
+  const c=window.SITE_THEME||{};THSEL=c.key||"auto";
+  $("th-from").value=c.from||"";$("th-to").value=c.to||"";$("th-msg").value=c.msg||"";
+  $("th-grid").innerHTML=THEMES.map(t=>`<button type="button" data-th="${t[0]}" aria-pressed="${t[0]===THSEL}" style="text-align:left;padding:12px;border-radius:14px;cursor:pointer;font-family:inherit;color:#fff;background:${t[4]};border:2px solid ${t[0]===THSEL?t[3]:"rgba(255,255,255,.18)"}"><span style="display:block;width:100%;height:8px;border-radius:4px;background:${t[3]};margin-bottom:8px"></span><b style="display:block;font-size:14px;color:${t[3]}">${esc(t[1])}${t[0]===THSEL?" ✓":""}</b><small style="display:block;font-size:12px;opacity:.75;margin-top:3px">${esc(t[2])}</small></button>`).join("");
+}
+$("th-grid").onclick=e=>{const b=e.target.closest("[data-th]");if(!b)return;THSEL=b.dataset.th;themeSet(readTheme(),false);document.querySelectorAll("#th-grid [data-th]").forEach(x=>{const t=THEMES.find(y=>y[0]===x.dataset.th),on=x.dataset.th===THSEL;x.style.borderColor=on?t[3]:"rgba(255,255,255,.18)";x.querySelector("b").textContent=t[1]+(on?" ✓":"")})};
+$("th-from").onchange=$("th-to").onchange=$("th-msg").oninput=()=>themeSet(readTheme(),false);
+$("th-save").onclick=()=>saveSettings($("th-ms"));
+const ofRow=o=>`<div class="bk" data-oid="${esc(o.id)}" style="display:block"><div class="grid2">
+  <div><label>Nom de l’offre</label><input class="o-nom" value="${esc(o.nom)}"></div>
+  <div><label>Date</label><input type="date" class="o-date" value="${esc(o.date)}"></div>
+  <div><label>Prix coupes classiques (€)</label><input type="number" min="0" class="o-prix" value="${esc(o.prix)}"></div>
+  <div><label>Prix dégradés à blanc (€)</label><input type="number" min="0" class="o-pdeg" value="${esc(pd(o))}"></div>
+  <div><label>Places max (créneaux d’1 h)</label><input type="number" min="1" class="o-max" value="${esc(o.max)}"></div>
+  <div><label>Premier rendez-vous</label><input class="o-debut" value="${esc(o.debut)}" placeholder="08:00"></div>
+  <div><label>Dernier rendez-vous</label><input class="o-fin" value="${esc(o.fin)}" placeholder="17:00"></div></div>
+  <p style="margin:12px 0 0"><label style="display:inline"><input type="checkbox" class="o-sb" ${o.sb?"checked":""}> Saint-Benoît uniquement</label><br>
+  <label style="display:inline"><input type="checkbox" class="o-chez" ${o.chez?"checked":""}> Je reçois chez moi (option pour le client)</label><br>
+  <label style="display:inline"><input type="checkbox" class="o-actif" ${o.actif?"checked":""}> Offre active</label></p>
+  <p style="margin:12px 0 0"><button class="btn o sm del" type="button" data-odel="1">Supprimer cette offre</button></p></div>`;
+function renderOffres(){$("o-list").innerHTML=OFFRES.length?OFFRES.map(ofRow).join(""):'<p style="color:var(--mut)">Aucune offre pour le moment.</p>'}
+function readOffres(){
+  return [...document.querySelectorAll("#o-list [data-oid]")].map(r=>{const q=c=>r.querySelector(c),hh=v=>/^\d{1,2}:\d{2}$/.test(v.trim())?v.trim().padStart(5,"0"):"";
+    return {id:r.dataset.oid,nom:q(".o-nom").value.trim()||"Offre",date:q(".o-date").value,prix:Math.max(0,Number(q(".o-prix").value)||0),prixDeg:Math.max(0,Number(q(".o-pdeg").value)||0),max:Math.max(1,Number(q(".o-max").value)||1),debut:hh(q(".o-debut").value)||"08:00",fin:hh(q(".o-fin").value)||"17:00",sb:q(".o-sb").checked,chez:q(".o-chez").checked,actif:q(".o-actif").checked}}).filter(o=>o.date);
+}
+$("o-add").onclick=()=>{OFFRES=readOffres().concat([{id:"o"+Date.now(),nom:"Offre flash",date:"",prix:5,prixDeg:5,sb:true,chez:false,max:8,debut:"08:00",fin:"17:00",actif:true}]);$("o-list").innerHTML=OFFRES.map(ofRow).join("")};
+$("o-list").onclick=e=>{const b=e.target.closest("[data-odel]");if(b&&confirm("Supprimer cette offre ?")){b.closest("[data-oid]").remove()}};
+$("o-save").onclick=()=>saveSettings($("o-msg"));
 function renderOff(){
   $("s-offs").innerHTML=DRAFT.length?DRAFT.map(x=>`<span>${esc(x.split("-").reverse().join("/"))}<button type="button" data-rm="${esc(x)}">✕</button></span>`).join(""):'<span style="color:var(--mut)">Aucun jour off</span>';
 }
@@ -687,7 +805,7 @@ async function saveSettings(m){
   const communes=$("s-com").value.split("\n").map(x=>x.trim()).filter(Boolean);
   const texts={};
   $("s-texts").querySelectorAll("textarea").forEach(a=>{const v=a.value.trim(),k=a.dataset.k;if(v&&v!==TXDEF[k])texts[k]=v});
-  const data={services,communes,mon:toList($("s-mon").value),other:toList($("s-other").value),closed:DRAFT.slice().sort(),texts};
+  const data={catalogue:CATALOGUE,services,communes,mon:toList($("s-mon").value),other:toList($("s-other").value),closed:DRAFT.slice().sort(),texts,offres:readOffres(),theme:readTheme()};
   m.classList.remove("hide");
   if(!services.length||!communes.length||!data.mon.length||!data.other.length){m.textContent="Vérifiez : prestations, communes et créneaux ne doivent pas être vides.";return}
   const r=await sb.from("settings").update({data}).eq("id",1).select();
@@ -725,8 +843,9 @@ function timeOpts(ds,cur){
 }
 function editForm(x){
   const cur=hhmm(x.slot_time);
-  const sv=SERVICES.map((s,i)=>opt(i,s[0]+" – "+s[2]+"€",s[0]===x.service)).join("");
-  const labels=COMMUNES.map(comLabel);
+  const connu=SERVICES.some(s=>s[0]===x.service);
+  const sv=(connu?"":opt("garder",x.service+" – "+x.price+"€ (inchangé)",true))+SERVICES.map((s,i)=>opt(i,s[0]+" – "+s[2]+"€",s[0]===x.service)).join("");
+  const labels=COMMUNES.map(c=>comLabel(c,x.slot_date));
   const cmList=labels.includes(x.commune)?labels:[x.commune].concat(labels);
   const cm=cmList.map(c=>opt(c,c,c===x.commune)).join("");
   return `<div class="ed"><label>Date</label><input type="date" class="e-date" value="${esc(x.slot_date)}">
@@ -750,7 +869,7 @@ function dayLabel(ds){
 function bkCard(x){
   const ed=String(x.id)===String(editId);
   const sl=[hhmm(x.slot_time)].concat(BLK.filter(y=>y.tel===x.tel&&y.slot_date===x.slot_date).map(y=>hhmm(y.slot_time))).sort();
-  return `<div class="bk"><div><b>${x.slot_date} · ${hhmm(x.slot_time)}</b><br>${esc(x.name)} · ${esc(x.service)} (${x._n%11===0?"offerte · à payer "+val(x)+"€":x.price+"€"})<br>📍 ${esc(x.addr)}, ${esc(x.commune)}${sl.length>1?`<br>🕐 <b>${sl.length} créneaux réservés : ${sl.join(" · ")}</b>`:""}<br><a href="tel:${esc(x.tel)}">${esc(x.tel)}</a>${loyalty(x)}${ed?editForm(x):""}</div><div class="acts"><a class="rt" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(x.addr+", "+townOf(x.commune)+", La Réunion")}">🧭 Itinéraire</a><button class="${x.done?"on":""}" data-done="${esc(x.id)}">${x.done?"✓ Terminé":"Terminé ?"}</button><button class="${x.paid?"on":""}" data-paid="${esc(x.id)}">${x.paid?"✓ Payé":"Payé ?"}</button><button data-edit="${esc(x.id)}">${ed?"Modification…":"Modifier"}</button><button class="del" data-del="${esc(x.id)}">Annuler</button></div></div>`;
+  return `<div class="bk"><div><b>${x.slot_date} · ${hhmm(x.slot_time)}</b><br>${esc(x.name)} · ${esc(x.service)} (${x._n%11===0?"offerte · à payer "+val(x)+"€":x.price+"€"})<br>📍 ${esc(x.addr)}, ${esc(x.commune)}${sl.length>1?`<br>🕐 <b>${sl.length} créneaux réservés : ${sl.join(" · ")}</b>`:""}<br><a href="tel:${esc(x.tel)}">${esc(x.tel)}</a>${loyalty(x)}${ed?editForm(x):""}</div><div class="acts">${/^Chez le barber/i.test(x.addr)?"":`<a class="rt" target="_blank" rel="noopener" href="https://waze.com/ul?q=${encodeURIComponent(x.addr+", "+townOf(x.commune)+", La Réunion")}&navigate=yes">🧭 Itinéraire Waze</a>`}<button class="${x.done?"on":""}" data-done="${esc(x.id)}">${x.done?"✓ Terminé":"Terminé ?"}</button><button class="${x.paid?"on":""}" data-paid="${esc(x.id)}">${x.paid?"✓ Payé":"Payé ?"}</button><button data-edit="${esc(x.id)}">${ed?"Modification…":"Modifier"}</button><button class="del" data-del="${esc(x.id)}">Annuler</button></div></div>`;
 }
 function renderBookings(rows){
   const td=iso(new Date());
@@ -846,7 +965,7 @@ async function saveEdit(id,box){
   if(c.error)return say2("Vérification impossible, réessayez.");
   if((c.data||[]).some(x=>String(x.id)!==String(id)))return say2("Ce créneau est déjà pris par un autre rendez-vous.");
   const grp=old&&String(old.service).startsWith("👥");
-  const upd2=grp?{slot_date:date,slot_time:time,name,tel,commune,addr}:{slot_date:date,slot_time:time,name,tel,commune,addr,service:s[0],price:(old&&old.service===s[0])?old.price:s[2]+feeOf(commune)};
+  const upd2=(grp||!s)?{slot_date:date,slot_time:time,name,tel,commune,addr}:{slot_date:date,slot_time:time,name,tel,commune,addr,service:s[0],price:(old&&old.service===s[0])?old.price:s[2]+feeOf(commune)};
   const r=await sb.from("bookings").update(upd2).eq("id",id).select();
   if(r.error)return say2("Erreur : "+r.error.message);
   if(!r.data||!r.data.length)return say2("Modification refusée : il manque l’autorisation « update » dans Supabase.");
@@ -857,11 +976,15 @@ async function refreshAuth(){
   const {data}=await sb.auth.getSession();
   const on=!!data.session;
   $("login").classList.toggle("hide",on);$("panel").classList.toggle("hide",!on);
-  if(on){showBookings();showReviews()}
+  if(on){showBookings();showReviews();startLive()}
 }
 function openAdmin(){$("admin").classList.remove("hide");$("admin").scrollIntoView();refreshAuth()}
-$("adm").onclick=e=>{e.preventDefault();openAdmin()};
+function closeAdmin(){$("admin").classList.add("hide");if(location.hash==="#admin")history.replaceState(null,"",location.pathname+location.search);window.scrollTo({top:0,behavior:"smooth"})}
+$("adm").onclick=e=>{e.preventDefault();$("admin").classList.contains("hide")?openAdmin():closeAdmin()};
+$("adm-close").onclick=closeAdmin;
+window.addEventListener("hashchange",()=>{if(location.hash==="#admin")openAdmin()});
 if(location.hash==="#admin")openAdmin();
+sb.auth.onAuthStateChange((event,session)=>{$("adm").classList.toggle("hide",!session)});
 $("li").onclick=async()=>{
   const r=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
   if(r.error)alert("Email ou mot de passe incorrect.");else refreshAuth();
@@ -892,7 +1015,428 @@ $("bks").onclick=async e=>{
     await sb.from("bookings").delete().eq("id",b.dataset.del);editId=null;showBookings();loadTaken();
   }
 };
+
+/* Rafraîchissement automatique de l'admin (temps réel Supabase + filet de sécurité toutes les 60 s) */
+var LIVE=null,liveT=0,liveBusy=false;
+async function autoRefresh(){
+  if($("panel").classList.contains("hide")||document.hidden||editId||liveBusy)return;
+  liveBusy=true;
+  try{await showBookings();await showReviews()}catch(e){}
+  liveBusy=false;
+}
+function startLive(){
+  if(LIVE)return;
+  const later=()=>{clearTimeout(liveT);liveT=setTimeout(autoRefresh,800)};
+  LIVE=sb.channel("admin-live")
+    .on("postgres_changes",{event:"*",schema:"public",table:"bookings"},later)
+    .on("postgres_changes",{event:"*",schema:"public",table:"reviews"},later)
+    .subscribe();
+  setInterval(autoRefresh,60000);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)autoRefresh()});
+}
+
 loadSettings();loadTaken();loadReviews();refreshPromo();
+</script>
+<!-- ===== DESIGN LUXE ===== -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style id="luxe-css">
+:root{--bg:#0b0b0c;--bg2:#111113;--card:#161618;--line:rgba(214,184,124,.2);--tx:#f5f0e6;--mut:#aaa397;--gold:#c8a96a;--gold2:#e6d2a4;--ivory:#f3eee4;--ink:#12110f;--ink2:#625c50}
+body{font-family:Jost,system-ui,sans-serif;font-weight:300}
+body h1,body h2,body h3{font-family:'Cormorant Garamond',serif;font-weight:500}
+h2{font-size:clamp(40px,8vw,60px);line-height:1}
+h2 em{display:block}
+.eyebrow{font-weight:400;font-size:11px;letter-spacing:.42em}
+header{background:rgba(11,11,12,.88)}
+.nav{height:72px}
+.brand span{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:17px;letter-spacing:.14em}
+body .btn{border-radius:0;font-family:Jost,sans-serif;font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;box-shadow:none}
+body .btn:not(.o):not(.o2):not(.rm){background:linear-gradient(120deg,#b8955a,#ead7a9 50%,#b8955a);color:#12110f}
+.btn.sm{padding:10px 14px;font-size:11px}
+/* Accueil : centré, logo dans une arche */
+.hero{text-align:center;padding:44px 0 72px;background:radial-gradient(500px 420px at 50% 18%,rgba(200,169,106,.16),transparent 70%),#0b0b0c}
+.hero::after{display:none}
+.hero .wrap{grid-template-columns:1fr!important;gap:38px;max-width:760px}
+.emblem{order:-1}
+.emblem .ring{width:min(270px,70vw);aspect-ratio:4/5;border-radius:999px 999px 0 0;background:linear-gradient(180deg,#1c1b19,#0e0e0f);border:1px solid var(--gold);box-shadow:0 0 0 8px #0b0b0c,0 0 0 9px rgba(200,169,106,.35),0 40px 90px -30px rgba(200,169,106,.35)}
+.emblem .ring::before{border:1px solid rgba(200,169,106,.3);border-radius:999px 999px 0 0;inset:12px}
+.emblem svg{width:90%;height:90%}
+.hero h1{font-size:clamp(58px,15vw,104px);line-height:.92}
+.hero h1 em{background:linear-gradient(120deg,#b8955a,#f0dfb4,#b8955a);-webkit-background-clip:text;background-clip:text}
+.hero p.lead{margin-inline:auto}
+.cta{flex-direction:column;max-width:340px;margin-inline:auto}
+.badges{justify-content:center;flex-wrap:nowrap;gap:0;border-block:1px solid var(--line);margin-top:44px}
+body .badges span{flex:1;border:0;border-radius:0;background:none;padding:16px 6px;font-size:12px}
+.badges span+span{border-left:1px solid var(--line)!important}
+.badges b{display:block;font-family:'Cormorant Garamond',serif;font-size:30px}
+.strip b{font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:500}
+.strip small{letter-spacing:.06em}
+section.s,.promo{padding:96px 0}
+section.s .head{text-align:center}
+section.s .head .lead{margin-inline:auto}
+.eyebrow::after{content:"";display:inline-block;width:28px;height:1px;background:var(--gold);vertical-align:middle;margin-left:12px}
+#reserver .eyebrow::after{background:#8c6d34}
+/* Prestations : carte façon salon de prestige */
+#list{grid-template-columns:1fr!important;gap:0;max-width:720px;margin:0 auto;border:1px solid var(--gold);padding:8px 22px;outline:1px solid var(--line);outline-offset:7px}
+#list .row{display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:center;padding:28px 0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+#list .row:last-child{border-bottom:0}
+#list .row:hover{transform:none}
+#list .row .n,#list .row .go{display:none}
+#list .row b{grid-column:1;font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:600;line-height:1.15;margin:0}
+#list .row small,#list .row .dur{grid-column:1}
+#list .row .dur{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+#list .price{grid-column:2;grid-row:1/span 3;margin:0;padding:0;border:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:46px}
+/* Zone, horaires, fidélité */
+.zone .wrap>div:first-child{text-align:center}
+.chips{justify-content:center}
+.chips span,body .msg,.hours,.rv{border-radius:0}
+.hours{background:none;border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:7px}
+.hours h3{text-align:center;font-size:34px}
+.promo .box{grid-template-columns:1fr!important;text-align:center;border-radius:0;background:linear-gradient(160deg,#1d1b17,#101011);border:1px solid var(--gold)}
+.promo .lead{margin-inline:auto}
+.promo .dots{display:grid;grid-template-columns:repeat(5,34px);justify-content:center!important;gap:14px!important}
+.promo .dot{width:34px;height:34px;display:grid;place-items:center;background:none;border:1px solid var(--gold)}
+.promo .dot::after{content:"✂\FE0E";color:var(--gold2);font-size:16px}
+.rv{background:none;text-align:center}
+.rv p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px}
+/* Formulaires */
+body .form{border-radius:0;background:#fffdf8;border:1px solid #c8a96a;box-shadow:0 0 0 7px var(--ivory),0 0 0 8px rgba(140,109,52,.3),0 40px 80px -40px rgba(0,0,0,.5);color:var(--ink)}
+#avis .form{box-shadow:0 0 0 7px #0b0b0c,0 0 0 8px var(--line)}
+label{font-weight:500;font-size:11px;letter-spacing:.18em}
+body .form input,body .form select,body .form textarea{border-radius:0;background-color:transparent;border-width:0 0 1px;border-color:#bfb49c;padding-left:2px;font-weight:400}
+.slot{border-radius:0;background:transparent}
+body .form .btn:not(.o2):not(.rm){background:#12110f;color:#e6d2a4}
+#reserver h2 em{color:#8c6d34}
+#reserver .eyebrow{color:#8c6d34}
+@media(min-width:860px){#reserver>.wrap{display:grid;grid-template-columns:.75fr 1.25fr;gap:56px;align-items:start}#reserver .head{position:sticky;top:120px}}
+footer{background:#060607;padding-top:64px}
+footer .fb{font-family:'Cormorant Garamond',serif;font-size:27px;letter-spacing:.2em;color:var(--gold2)}
+.brand span{white-space:nowrap;font-size:14px}
+.nav{gap:8px}
+footer .fb{font-size:21px}
+#reserver .msg b{color:#7a5c25;font-weight:600}
+body #ofx{background:#141310;border-bottom:1px solid #c8a96a;padding:20px 16px}
+body #ofx .p span{background:transparent;border:1px solid rgba(200,169,106,.4);border-radius:0}
+</style>
+<!-- ===== FIN DU DESIGN LUXE ===== -->
+<!-- ===== THÈME NOUVEL AN : du 31 décembre 00h00 au 1er janvier 23h59 (heure de La Réunion), retiré tout seul le 2 janvier ===== -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
+<style id="tarifs-css">
+#list .cat{margin:0;padding:22px 0 4px;text-align:center;font-size:30px;color:var(--gold2)}
+#list .row.sel b{color:var(--gold2)}
+.svc-pick{grid-column:1/-1}
+#styles{display:grid;grid-template-columns:1fr 1fr;border:1px solid #12110f}
+#styles button,#formulas button{font-family:inherit;color:#12110f;background:transparent;cursor:pointer}
+#styles button{min-height:52px;border:0;font-size:15px}
+#styles button[aria-pressed="true"]{background:#12110f;color:#e6d2a4}
+#formulas{display:grid;gap:8px}
+#formulas button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:62px;padding:10px 14px;border:1px solid #ddd3bd;text-align:left;font-size:16px}
+#formulas button[aria-pressed="true"]{border-color:#8c6d34;background:#f4ead3;box-shadow:inset 0 0 0 1px #8c6d34}
+#formulas small{display:block;font-size:12px;color:#625c50}
+#formulas b{font:600 24px 'Cormorant Garamond',serif;white-space:nowrap}
+/* Grille compacte */
+#list .cat{padding:18px 0 2px}
+#list .row{padding:14px 0;gap:2px 14px;min-height:68px}
+#list .row b{font-size:21px}
+#list .row small{display:none}
+#list .price{grid-row:1/span 2;font-size:34px;white-space:nowrap}
+#list .row.sel{background:rgba(200,169,106,.12)}
+#list .row:focus-visible{outline:2px solid var(--gold2)}
+/* Bandeau des fêtes discret */
+body #ofx,html.noel:not(#_) #ofx{margin:0;padding:0 12px;background:#141310;border:0;border-bottom:1px solid rgba(200,169,106,.3);border-radius:0;font-size:12px}
+#ofx summary{min-height:44px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;cursor:pointer;list-style:none;color:#e6d2a4}
+#ofx summary::-webkit-details-marker{display:none}
+html.noel:not(#_) body #ofx{padding-top:18px}
+#ofx details[open]{padding-bottom:12px}
+#ofx details>a{display:inline-block;margin-top:8px;color:#e6d2a4;font-size:13px}
+body #ofx .p b{font-size:13px}
+body #ofx .p span{font-size:12px;padding:3px 10px}
+</style>
+
+<!-- ===== DESIGNS DU SITE : choisis dans l'admin (Gérer le site > Designs du site) ===== -->
+<style id="themes-css">
+html.th-barber{--bg:#0c1630;--bg2:#101d3c;--card:#15264d;--gold:#e0293a;--gold2:#ff7683;--line:rgba(255,255,255,.12);--mut:#a9b8d6;--accd:#a8141f;--btx:#ffffff}
+html.th-emeraude{--bg:#0b2a22;--bg2:#0f3329;--card:#143d31;--gold:#d6b46a;--gold2:#f0d9a0;--mut:#a8c4b8;--accd:#2f6f58;--btx:#0b2a22}
+html.th-bordeaux{--bg:#1c0a10;--bg2:#2a0f18;--card:#35131f;--gold:#d9a35f;--gold2:#f2cf96;--mut:#c9a6ad;--accd:#8c4a1e;--btx:#1c0a10}
+html.th-minuit{--bg:#120a24;--bg2:#1b0f35;--card:#25154a;--gold:#b58cff;--gold2:#dcc6ff;--mut:#b9a9d9;--accd:#6b3fc0;--btx:#120a24}
+html.th-argent{--bg:#101113;--bg2:#17191c;--card:#202328;--gold:#aeb6c4;--gold2:#e6eaf0;--mut:#9aa0ab;--accd:#5b6472;--btx:#101113}
+html.th-orange{--bg:#1b0f08;--bg2:#271509;--card:#33190b;--gold:#ff8a2b;--gold2:#ffc27a;--mut:#d1b39c;--accd:#b55200;--btx:#1b0f08}
+html.th-anniv{--bg:#1a0b24;--bg2:#24102f;--card:#2e1640;--gold:#ff7eb6;--gold2:#ffc2dc;--line:rgba(255,200,230,.16);--mut:#d6b3cf;--accd:#c2306f;--btx:#1a0b24}
+
+/* Les designs ci-dessus remplacent les couleurs fixes du style luxe */
+html[class*="th-"]:not(#_) body{background:var(--bg)}
+html[class*="th-"]:not(#_) header{background:color-mix(in srgb,var(--bg) 88%,transparent)}
+html[class*="th-"]:not(#_) .hero{background:radial-gradient(500px 420px at 50% 18%,color-mix(in srgb,var(--gold) 18%,transparent),transparent 70%),var(--bg)}
+html[class*="th-"]:not(#_) body .btn:not(.o):not(.o2):not(.rm){background:linear-gradient(120deg,var(--gold),var(--gold2) 50%,var(--gold));color:var(--btx)}
+html[class*="th-"]:not(#_) .emblem .ring{background:linear-gradient(180deg,var(--card),var(--bg));box-shadow:0 0 0 8px var(--bg),0 0 0 9px color-mix(in srgb,var(--gold) 35%,transparent),0 40px 90px -30px color-mix(in srgb,var(--gold) 35%,transparent)}
+html[class*="th-"]:not(#_) .emblem .ring::before{border-color:color-mix(in srgb,var(--gold) 30%,transparent)}
+html[class*="th-"]:not(#_) .hero h1 em{background:linear-gradient(120deg,var(--gold),var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text}
+html[class*="th-"]:not(#_) .promo .box{background:linear-gradient(160deg,var(--card),var(--bg))}
+html[class*="th-"]:not(#_) body .form{border-color:var(--gold)}
+html[class*="th-"]:not(#_) #avis .form{box-shadow:0 0 0 7px var(--bg),0 0 0 8px var(--line)}
+html[class*="th-"]:not(#_) body .form .btn:not(.o2):not(.rm){background:var(--bg);color:var(--gold2)}
+html[class*="th-"]:not(#_) #reserver h2 em,html[class*="th-"]:not(#_) #reserver .eyebrow,html[class*="th-"]:not(#_) #reserver .msg b{color:var(--accd)}
+html[class*="th-"]:not(#_) #reserver .eyebrow::after{background:var(--accd)}
+html[class*="th-"]:not(#_) body #ofx{background:var(--bg2);border-bottom-color:var(--gold)}
+html[class*="th-"]:not(#_) #styles button[aria-pressed="true"]{background:var(--bg);color:var(--gold2)}
+html[class*="th-"]:not(#_) #formulas button[aria-pressed="true"]{border-color:var(--accd);box-shadow:inset 0 0 0 1px var(--accd)}
+html[class*="th-"]:not(#_) #list .row.sel{background:color-mix(in srgb,var(--gold) 12%,transparent)}
+html[class*="th-"]:not(#_) footer{background:color-mix(in srgb,var(--bg) 65%,#000)}
+html[class*="th-"]:not(#_) svg [fill="#e8cd8f"]{fill:var(--gold2)}
+html[class*="th-"]:not(#_) svg [fill="#c9a45c"]{fill:var(--gold)}
+html[class*="th-"]:not(#_) svg [fill="#0f1b30"]{fill:var(--bg2)}
+html[class*="th-"]:not(#_) svg [stroke="#e8cd8f"]{stroke:var(--gold2)}
+html[class*="th-"]:not(#_) svg [stroke="#c9a45c"]{stroke:var(--gold)}
+html[class*="th-"]:not(#_) #flashBan{background:var(--gold)!important;color:var(--btx)!important}
+.th-el{display:none}
+html.th-anniv .th-el{display:block}
+.th-wish{margin:0 0 18px;font-family:'Playfair Display',serif;font-style:italic;font-size:21px;color:#ffc2dc}
+.th-confetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:55}
+.th-confetti i{position:absolute;top:-24px;width:8px;height:14px;border-radius:2px;animation:th-fall linear infinite}
+@keyframes th-fall{to{transform:translate3d(40px,112vh,0) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){.th-confetti{display:none!important}}
+</style>
+<script id="themes-js">
+(function(){
+  const root=document.documentElement,KEYS=["barber","emeraude","bordeaux","minuit","argent","orange","anniv"];
+  let cfg={key:"auto",from:"",to:"",msg:""};
+  try{const c=JSON.parse(localStorage.getItem("ab-theme")||"null");if(c&&c.key)cfg=c}catch(e){}
+  window.SITE_THEME=cfg;
+  const today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Indian/Reunion"}).format(new Date());
+  /* Design affiché : "auto" (Noël en décembre, Nouvel An le 31/12-1/01), "classic", "noel", "nye" ou l'un des KEYS */
+  window.themeKey=()=>{const c=window.SITE_THEME||{},t=today();let k=c.key||"auto";if((c.from&&t<c.from)||(c.to&&t>c.to))k="auto";return k};
+  const hero=document.querySelector(".hero .wrap > div");
+  if(hero)hero.insertAdjacentHTML("afterbegin",'<p class="th-el th-wish"></p>');
+  const cols=["#ff7eb6","#ffd35c","#5cb8ff","#3ddc84","#ffffff","#c79bff"];let cf="";
+  for(let i=0;i<22;i++)cf+=`<i style="left:${Math.random()*100}%;background:${cols[i%cols.length]};animation-duration:${6+Math.random()*7}s;animation-delay:-${Math.random()*12}s;opacity:${.55+Math.random()*.4}"></i>`;
+  document.body.insertAdjacentHTML("beforeend",'<div class="th-el th-confetti" aria-hidden="true">'+cf+'</div>');
+  const apply=()=>{
+    const k=window.themeKey();KEYS.forEach(x=>root.classList.toggle("th-"+x,k===x));
+    const w=document.querySelector(".th-wish");if(w)w.textContent=(window.SITE_THEME.msg||"🎂 Joyeux anniversaire à L’Apprenti Barber !");
+  };
+  window.themeSet=(c,save)=>{
+    window.SITE_THEME=Object.assign({key:"auto",from:"",to:"",msg:""},c);
+    if(save)try{localStorage.setItem("ab-theme",JSON.stringify(window.SITE_THEME))}catch(e){}
+    apply();window.dispatchEvent(new Event("themechange"));
+  };
+  apply();setInterval(apply,60000);
+  if(window._pendingTheme){window.themeSet(window._pendingTheme,true);window._pendingTheme=null;if(window.renderThemes)window.renderThemes()}
+})();
+</script>
+<style id="nye-css">
+html.nye{--bg:#05061a;--bg2:#090b26;--card:#10123a;--gold:#e9c46a;--gold2:#ffe9ad;--line:rgba(255,224,150,.22);--mut:#b9b8d6}
+html.nye:not(#_) body{background:#05061a}
+html.nye:not(#_) header{background:rgba(5,6,26,.86);border-bottom:1px solid rgba(255,224,150,.35)}
+/* Accueil : ciel de minuit */
+html.nye:not(#_) .hero{position:relative;overflow:hidden;padding:34px 0 64px;background:radial-gradient(520px 520px at 50% 34%,rgba(120,70,220,.38),transparent 70%),radial-gradient(600px 380px at 100% 100%,rgba(233,196,106,.2),transparent 70%),linear-gradient(180deg,#03031100,#0b0d33 70%,#05061a),#03030f}
+html.nye:not(#_) .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 120px,#ffe9ad,transparent),radial-gradient(1px 1px at 150px 60px,#fff,transparent),radial-gradient(2px 2px at 210px 170px,#cdd6ff,transparent);background-size:240px 210px;animation:nye-twinkle 3.5s ease-in-out infinite}
+html.nye:not(#_) .hero::after{display:none}
+html.nye:not(#_) .hero .wrap{position:relative;z-index:1;gap:24px}
+/* Logo transformé en horloge de minuit */
+html.nye:not(#_) .emblem .ring{position:relative;width:min(250px,64vw);aspect-ratio:1;border-radius:50%;margin:20px auto;background:radial-gradient(circle at 50% 35%,#1d1f55,#07081f 70%);border:2px solid #ffe9ad;box-shadow:0 0 0 7px #07081f,0 0 0 8px rgba(255,233,173,.45),0 0 60px 8px rgba(233,196,106,.4),0 0 150px 30px rgba(130,80,230,.35)}
+html.nye:not(#_) .emblem .ring::before{inset:-22px;border-radius:50%;border:0;background:repeating-conic-gradient(from -.6deg,#ffe9ad 0 1.2deg,transparent 1.2deg 30deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 10px),#000 calc(100% - 9px));mask:radial-gradient(farthest-side,transparent calc(100% - 10px),#000 calc(100% - 9px));animation:nye-spin 60s linear infinite}
+.nye-el{display:none}
+html.nye:not(#_) .nye-el{display:block}
+/* Bloc central */
+.nye-top{text-align:center;margin:0 auto}
+.nye-kicker{margin:0;font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:#ffe9ad}
+.nye-year{font-family:'Cinzel Decorative',serif;font-weight:900;font-size:clamp(76px,23vw,150px);line-height:1.1;margin:0;white-space:nowrap;background:linear-gradient(110deg,#9c7424 0%,#e9c46a 25%,#fffbe8 42%,#e9c46a 58%,#9c7424 78%,#ffe9ad 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(233,196,106,.55));animation:nye-shine 4s linear infinite}
+.nye-msg{margin:0 0 14px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:23px;line-height:1.35;color:#fff}
+.nye-count{display:flex;justify-content:center;gap:12px;margin:0 0 6px}
+.nye-count[hidden]{display:none}
+.nye-count div{width:88px;padding:12px 0 8px;border:1px solid rgba(255,233,173,.55);border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.02));box-shadow:0 12px 30px -12px #000,inset 0 1px 0 rgba(255,255,255,.2)}
+.nye-count b{display:block;font-family:'Cinzel Decorative',serif;font-size:34px;line-height:1.1;color:#ffe9ad;font-variant-numeric:tabular-nums}
+.nye-count small{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#b9b8d6}
+.nye-fire{margin:12px auto 0;padding:10px 22px;border:1px solid #ffe9ad;border-radius:999px;background:rgba(255,233,173,.08);color:#ffe9ad;font:500 13px Jost,sans-serif;letter-spacing:.12em;cursor:pointer}
+html.nye:not(#_) .hero h1{font-size:clamp(46px,12vw,84px)}
+html.nye:not(#_) .btn:not(.o):not(.o2):not(.rm){border-radius:999px;background:linear-gradient(110deg,#c99a3c,#fff0bd 50%,#c99a3c);background-size:200% 100%;color:#12102c;box-shadow:0 0 26px -4px rgba(233,196,106,.75);animation:nye-shine 3s linear infinite}
+html.nye:not(#_) .btn.o{border-radius:999px}
+/* Reste de la page */
+html.nye:not(#_) .strip{background:linear-gradient(90deg,#0b0d33,#1a1150,#0b0d33);border-block:1px solid rgba(255,224,150,.3)}
+html.nye:not(#_) .zone,html.nye:not(#_) #avis{background:#090b26}
+html.nye:not(#_) #prestations{background:radial-gradient(600px 400px at 50% 0,rgba(120,70,220,.22),transparent 70%),#05061a}
+html.nye:not(#_) #list{border-color:#ffe9ad;border-radius:24px;outline:0;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01));box-shadow:0 0 50px -12px rgba(233,196,106,.45)}
+html.nye:not(#_) #list .price{color:#ffe9ad;text-shadow:0 0 18px rgba(233,196,106,.7)}
+html.nye:not(#_) .hours{border-radius:20px;outline:0;box-shadow:0 0 40px -14px rgba(233,196,106,.55)}
+html.nye:not(#_) .promo .box{border-radius:24px;background:radial-gradient(circle at 50% 0,#2c1b72,#0b0b2b 75%)}
+html.nye:not(#_) #reserver{background:radial-gradient(circle at 50% 0,#33207f,#0b0c2d 70%);color:#fff}
+html.nye:not(#_) #reserver .lead{color:#dcd8ff}
+html.nye:not(#_) #reserver .eyebrow,html.nye:not(#_) #reserver h2 em{color:#ffe9ad}
+html.nye:not(#_) #reserver .form{color:#12110f;border-radius:24px}
+html.nye:not(#_) #avis .form{border-radius:24px}
+html.nye:not(#_) footer{background:#02020c}
+html.nye:not(#_) #ofx{background:#0d0f35;border-bottom:1px solid #e9c46a}
+html.nye:not(#_) footer::before{content:"✦  ✧  ✦  ✧  ✦";display:block;white-space:pre;color:#ffe9ad;font-size:22px;margin-bottom:18px}
+/* Feux d'artifice, bulles de champagne */
+.nye-sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:54}
+.nye-bubbles{opacity:.5;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:53}
+.nye-bubbles i{position:absolute;bottom:-20px;border-radius:50%;border:1px solid rgba(255,233,173,.75);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.85),rgba(255,233,173,.08) 55%);animation:nye-rise linear infinite}
+@keyframes nye-rise{to{transform:translate3d(18px,-108vh,0)}}
+@keyframes nye-shine{to{background-position:-250% 0}}
+@keyframes nye-spin{to{transform:rotate(360deg)}}
+@keyframes nye-twinkle{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.nye-sky,.nye-bubbles{display:none!important}html.nye *,html.nye *::before{animation:none!important}}
+</style>
+<script id="nye-js">
+(function(){
+  const root=document.documentElement;
+  /* Pour tester : ?an=1 (compte à rebours) · ?an=minuit (minuit dans 10 s) · ?an=bonne (1er janvier) · ?an=0 (coupé) */
+  const test=new URLSearchParams(location.search).get("an");
+  const fakeEnd=Date.now()+10000;
+  const now=()=>{
+    const p={};new Intl.DateTimeFormat("en-CA",{timeZone:"Indian/Reunion",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
+    return {y:+p.year,md:p.month+"-"+p.day};
+  };
+  /* État : null = normal, sinon année fêtée + millisecondes avant minuit */
+  const state=()=>{
+    if(test==="0")return null;
+    const tk=window.themeKey?window.themeKey():"auto";
+    if(tk==="nye"){const n0=now();return {year:n0.md>"06-30"?n0.y+1:n0.y,left:0}}
+    if(tk!=="auto")return null;
+    const n=now(),next=n.md>"06-30"?n.y+1:n.y;
+    if(test==="1")return {year:next,left:Math.max(0,fakeEnd+12335000-Date.now())};
+    if(test==="minuit")return {year:next,left:Math.max(0,fakeEnd-Date.now())};
+    if(test==="bonne")return {year:next,left:0};
+    if(n.md==="12-31")return {year:n.y+1,left:Math.max(0,Date.UTC(n.y,11,31,20)-Date.now())}; /* 20h UTC = minuit à La Réunion */
+    if(n.md==="01-01")return {year:n.y,left:0};
+    return null;
+  };
+  window.nyeOn=()=>!!state();
+
+  const hero=document.querySelector(".hero .wrap");
+  if(hero)hero.insertAdjacentHTML("afterbegin",'<div class="nye-el nye-top"><p class="nye-kicker"></p><p class="nye-year"></p><p class="nye-msg"></p><div class="nye-count"><div><b>00</b><small>Heures</small></div><div><b>00</b><small>Min</small></div><div><b>00</b><small>Sec</small></div></div><button type="button" class="nye-fire">✨ Lancer un feu d’artifice</button></div>');
+  let bub="";
+  for(let i=0;i<22;i++){const s=3+Math.random()*6;bub+=`<i style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${9+Math.random()*12}s;animation-delay:-${Math.random()*20}s"></i>`}
+  document.body.insertAdjacentHTML("beforeend",'<div class="nye-el nye-bubbles" aria-hidden="true">'+bub+'</div><canvas class="nye-el nye-sky" aria-hidden="true"></canvas>');
+
+  /* --- Feux d'artifice --- */
+  const cv=document.querySelector(".nye-sky"),cx=cv.getContext("2d");
+  const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const COL=["#ffe9ad","#e9c46a","#ff6fae","#7ee8ff","#b794ff","#ffffff","#ff9d5c"];
+  let parts=[],raf=0,W=0,H=0;
+  const size=()=>{const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)};
+  size();addEventListener("resize",size);
+  function boom(x,y,n){
+    if(calm||document.hidden||parts.length>700)return;
+    x=x??W*(.12+Math.random()*.76);y=y??H*(.1+Math.random()*.35);n=n||70;
+    const c=COL[Math.random()*COL.length|0],c2=COL[Math.random()*COL.length|0];
+    for(let i=0;i<n;i++){const a=i/n*Math.PI*2,v=(i%2?1.6:3.4)+Math.random()*1.2;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:.011+Math.random()*.012,c:i%2?c2:c})}
+    if(!raf)raf=requestAnimationFrame(draw);
+  }
+  function draw(){
+    cx.globalCompositeOperation="destination-out";cx.fillStyle="rgba(0,0,0,.22)";cx.fillRect(0,0,W,H);
+    cx.globalCompositeOperation="lighter";
+    parts=parts.filter(p=>p.l>0);
+    for(const p of parts){p.vx*=.972;p.vy=p.vy*.972+.035;p.x+=p.vx;p.y+=p.vy;p.l-=p.d;cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,2,0,7);cx.fill()}
+    cx.globalAlpha=1;
+    if(parts.length)raf=requestAnimationFrame(draw);else{raf=0;cx.clearRect(0,0,W,H)}
+  }
+  const finale=()=>{for(let i=0;i<14;i++)setTimeout(()=>boom(null,null,90),i*330)};
+  const btn=document.querySelector(".nye-fire");
+  if(btn)btn.onclick=()=>{for(let i=0;i<4;i++)setTimeout(boom,i*220)};
+
+  /* --- Affichage --- */
+  const $q=s=>document.querySelector(s);
+  const set=(s,t)=>{const e=$q(s);if(e&&e.textContent!==t)e.textContent=t};
+  let wasOn=false,before=null,tick=0;
+  function update(){
+    const s=state(),on=!!s;
+    root.classList.toggle("nye",on);
+    const m=$q('meta[name="theme-color"]');
+    if(on){root.classList.remove("noel");if(m)m.content="#05061a"}
+    else{if(wasOn&&m)m.content="#0a1322";wasOn=false;return}
+    const counting=s.left>0;
+    set(".nye-year",String(s.year));
+    set(".nye-kicker",counting?"Réveillon du 31 décembre":"✦ Bonne année ✦");
+    set(".nye-msg",counting?"Le compte à rebours est lancé…":"L’Apprenti Barber vous souhaite santé, bonheur et style !");
+    const box=$q(".nye-count");if(box)box.hidden=!counting;
+    if(counting){
+      const t=Math.ceil(s.left/1000),v=[t/3600|0,(t/60|0)%60,t%60];
+      document.querySelectorAll(".nye-count b").forEach((e,i)=>e.textContent=String(v[i]).padStart(2,"0"));
+    }
+    if(!wasOn){boom();setTimeout(boom,500)}
+    else if(before===true&&!counting)finale(); /* minuit pile : grand bouquet */
+    tick++;
+    if(tick%(counting?7:4)===0)boom();
+    before=counting;wasOn=true;
+  }
+  update();setInterval(update,1000);window.addEventListener("themechange",update);
+})();
+</script>
+<!-- ===== FIN DU THÈME NOUVEL AN ===== -->
+<!-- ===== THÈME DE NOËL : actif du 1er au 31 décembre (heure de La Réunion), retiré tout seul le 1er janvier ===== -->
+<style id="noel-css">
+html.noel{--bg:#0b1d17;--bg2:#10281f;--card:#163428;--gold:#d9b45f;--gold2:#f3d999}
+html.noel:not(#_) header{background:rgba(11,29,23,.9)}
+html.noel:not(#_) .hero{background:radial-gradient(700px 400px at 85% -10%,rgba(200,16,46,.35),transparent 60%),radial-gradient(600px 400px at -10% 110%,rgba(217,180,95,.18),transparent 60%),var(--bg)}
+html.noel:not(#_) footer{background:#06120e}
+html.noel:not(#_) .btn:not(.o):not(.o2):not(.rm){background:linear-gradient(135deg,#e0213f,#a80d26);color:#fff;box-shadow:0 10px 30px -10px rgba(224,33,63,.7)}
+
+.noel-el{display:none}
+html.noel:not(#_) .noel-el{display:block}
+/* Guirlande sous l'en-tête */
+.noel-lights{position:absolute;left:0;right:0;top:100%;height:20px;overflow:hidden;pointer-events:none;border-top:1px solid #3c6b52}
+html.noel:not(#_) .noel-lights{display:flex;justify-content:space-around}
+.noel-lights i{width:8px;height:12px;margin-top:2px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:noel-blink 1.8s ease-in-out infinite}
+.noel-lights i:nth-child(4n+1){--c:#ff3b4e}
+.noel-lights i:nth-child(4n+2){--c:#ffd35c;animation-delay:.45s}
+.noel-lights i:nth-child(4n+3){--c:#3ddc84;animation-delay:.9s}
+.noel-lights i:nth-child(4n){--c:#5cb8ff;animation-delay:1.35s}
+@keyframes noel-blink{50%{opacity:.35}}
+/* Bonnet sur le logo */
+html.noel:not(#_) .brand,html.noel:not(#_) .emblem .ring{position:relative}
+.noel-hat{position:absolute;pointer-events:none;z-index:2}
+.brand .noel-hat{width:28px;left:-8px;top:-10px;transform:rotate(-22deg)}
+.brand svg.noel-hat{height:auto}
+.emblem .ring svg.noel-hat{width:36%;height:auto;left:0;top:-5%;transform:rotate(-24deg)}
+/* Message de fêtes */
+.noel-wish{margin:0 0 18px;font-family:'Playfair Display',serif;font-style:italic;font-size:20px;color:#f3d999}
+/* Flocons */
+.noel-snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:55}
+.noel-snow i{position:absolute;top:-20px;font-style:normal;color:#fff;animation:noel-fall linear infinite}
+@keyframes noel-fall{to{transform:translate3d(30px,110vh,0) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.noel-snow{display:none!important}.noel-lights i{animation:none}}
+</style>
+<script id="noel-js">
+(function(){
+  const root=document.documentElement;
+  const test=new URLSearchParams(location.search).get("noel"); /* ?noel=1 pour tester, ?noel=0 pour couper */
+  const month=()=>new Intl.DateTimeFormat("en-US",{timeZone:"Indian/Reunion",month:"numeric"}).format(new Date());
+  const active=()=>{const k=window.themeKey?window.themeKey():"auto";if(k==="noel")return true;if(k!=="auto")return false;return !(window.nyeOn&&window.nyeOn())&&(test==="1"||(test!=="0"&&month()==="12"))}; /* le thème Nouvel An est prioritaire */
+  const add=(parent,html,first)=>{if(parent)parent.insertAdjacentHTML(first?"afterbegin":"beforeend",html)};
+  add(document.querySelector("header"),'<div class="noel-el noel-lights" aria-hidden="true">'+"<i></i>".repeat(14)+'</div>');
+  add(document.querySelector(".hero .wrap > div"),'<p class="noel-el noel-wish">🎄 Joyeuses fêtes !</p>',true);
+  let flakes="";
+  for(let i=0;i<10;i++)flakes+=`<i style="left:${Math.random()*100}%;font-size:${8+Math.random()*10}px;opacity:${.3+Math.random()*.5};animation-duration:${8+Math.random()*10}s;animation-delay:-${Math.random()*18}s">❄</i>`;
+  add(document.body,'<div class="noel-el noel-snow" aria-hidden="true">'+flakes+'</div>');
+  const apply=()=>{
+    const on=active();root.classList.toggle("noel",on);
+    const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=on?"#0b1d17":"#0a1322";
+  };
+  apply();setInterval(apply,60000);window.addEventListener("themechange",apply);
+})();
+</script>
+<!-- ===== FIN DU THÈME DE NOËL ===== -->
+  <script>
+(function(){
+  const SUB="Au rasoir · Taper · Espagnole · Coupe technique",KEY="Dégradé à blanc";
+  const s=document.createElement("style");
+  s.textContent="#styles button small{display:block;font-size:11px;letter-spacing:.04em;opacity:.7;margin-top:3px}#list .cat small{display:block;font-family:Jost,system-ui,sans-serif;font-size:13px;font-weight:300;letter-spacing:.1em;color:var(--mut);margin-top:4px}";
+  document.head.appendChild(s);
+  function tag(){
+    document.querySelectorAll("#styles button").forEach(b=>{
+      if(b.textContent.trim().startsWith(KEY)&&!b.querySelector("small"))b.insertAdjacentHTML("beforeend","<small>"+SUB+"</small>");
+    });
+    document.querySelectorAll("#list .cat").forEach(h=>{
+      if(h.textContent.trim().startsWith(KEY)&&!h.querySelector("small"))h.insertAdjacentHTML("beforeend","<small>"+SUB+"</small>");
+    });
+    document.querySelectorAll("optgroup").forEach(o=>{
+      if((o.getAttribute("label")||"")===KEY)o.setAttribute("label",KEY+" · "+SUB);
+    });
+  }
+  tag();
+  const mo=new MutationObserver(tag);
+  ["styles","list","svc","more"].forEach(id=>{const e=document.getElementById(id);if(e)mo.observe(e,{childList:true,subtree:true})});
+})();
 </script>
 </body>
 </html>
