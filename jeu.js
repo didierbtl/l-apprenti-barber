@@ -44,7 +44,7 @@ const box=()=>{let e=g("jeu");if(!e){e=document.createElement("div");e.id="jeu";
 const fin=(h,l,fn)=>{const e=box();e.innerHTML="<p>"+h+"</p>"+(l?'<button class="jb" id="jx">'+l+"</button>":"");if(l)g("jx").onclick=fn};
 new MutationObserver(()=>{if(B&&!B.shown&&/confirmé/.test(msg.textContent)){B.shown=1;offer(B)}}).observe(msg,{childList:true,characterData:true,subtree:true});
 async function offer(b){
-  const r=await call("game_start",A(b,{p_dry:true}));if(!r.ok)return;
+    const r=await call("game_start",A(b,{p_dry:true}));if(!r.ok){console.warn("game_start refusé",r);return}
   const e=box();
   e.innerHTML="<h3>Gagnez "+eur(r.discount)+" de réduction</h3><p>Votre rendez-vous est confirmé. Jouez pour réduire votre total.</p><ul><li>Franchissez <b>"+TARGET+" tuyaux</b> en touchant l’écran</li><li><b>2 essais</b> maximum</li><li>Gagné : <b>−"+eur(r.discount)+"</b> sur votre total</li><li>Perdu : le prix reste le même</li><li>Jouable <b>10 minutes</b> après la réservation</li><li>Quitter la page en pleine partie : essai perdu</li></ul><button class=\"jb\" id=\"jgo\">Jouer</button>";
   g("jgo").onclick=()=>start(b);
