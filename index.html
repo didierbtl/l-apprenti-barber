@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head><script src="jeu.js?v=2" defer></script>
+<head>
 <meta charset="utf-8">
-<script src="jeu.js?v=1" defer></script>
+<script src="jeu.js?v=2" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a1322">
 <link rel="apple-touch-icon" sizes="1024x1024" href="IMG_5370.png?v=2">
@@ -274,7 +274,7 @@ footer #adm{color:#5d6c85;font-size:12px;text-decoration:none}
 </style>
 <div id="ofx">
   <details>
-  <summary><span>🎄 Offre fêtes du 15 déc. au 1<sup>er</sup> janv. · <u>Voir les prix</u></span></summary>
+  <summary><span>🎄 Offre fêtes du 15 au 20 déc. · <u>Voir les prix</u></span></summary>
   <div class="p">
     <span>1 coupe classique <b>7 €</b><s>8 €</s></span>
     <span>2 coupes classiques <b>13 €</b><s>16 €</s></span>
@@ -285,7 +285,7 @@ footer #adm{color:#5d6c85;font-size:12px;text-decoration:none}
   <a href="#reserver">Réserver</a>
   </details>
 </div>
-<script>if(new Date()>=new Date("2027-01-02T00:00:00")){var o=document.getElementById("ofx");if(o)o.remove()}</script>
+<script>if(new Date()>=new Date("2026-12-21T00:00:00")){var o=document.getElementById("ofx");if(o)o.remove()}</script>
 
 <a id="flashBan" href="#reserver" style="display:none;text-align:center;padding:8px 12px;background:#c9a45c;color:#101011;font-weight:700;font-size:13px;text-decoration:none;line-height:1.3"></a>
 
@@ -431,6 +431,13 @@ footer #adm{color:#5d6c85;font-size:12px;text-decoration:none}
       <p style="margin:0 0 20px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn o sm" id="lo">Déconnexion</button> <button class="btn o sm" id="rf">Actualiser</button></p>
 
       <details class="set" id="manage"><summary><span>⚙️ Gérer le site</span></summary>
+      <details class="set"><summary><span>🎨 Design du site</span></summary>
+        <p class="hint">Touche un style pour l’essayer, puis « Enregistrer le design » pour l’appliquer à tous les visiteurs.</p>
+        <div class="off" id="d-grid"></div>
+        <p><button class="btn sm" id="d-save" type="button">Enregistrer le design</button></p>
+        <div class="msg hide" id="d-msg"></div>
+      </details>
+
       <details class="set"><summary><span>⚙️ Planning &amp; offres</span></summary>
         <label>Prestations (une par ligne)</label>
         <textarea id="s-svc" rows="5"></textarea>
@@ -522,11 +529,11 @@ const val=x=>x._n%11===0?feeOf(x.commune):(Number(x.price)||0); /* montant réel
 
 /* ===== OFFRE DES FÊTES : modifie uniquement ce bloc l'année prochaine ===== */
 const PROMO={
-  from:"2026-12-15",to:"2027-01-01",       /* période du tarif spécial (selon la date du rendez-vous) */
+  from:"2026-12-15",to:"2026-12-20",       /* période du tarif spécial (selon la date du rendez-vous) */
   bundle:[7,13,19],extra:7,                 /* 1, 2, 3 coupes classiques ; au-delà : 7 € la coupe */
   pack:11,                                  /* Coupe classique + barbe + sourcils */
-  wide:["2026-12-18","2027-01-01"],         /* jours en 8h–17h */
-  short:["2026-12-19","2026-12-31"]         /* du … au … en 8h–14h */
+  wide:["2026-12-18","2026-12-18"],         /* jours en 8h–17h */
+  short:["2026-12-19","2026-12-20"]         /* du … au … en 8h–14h */
 };
 /* ===== OFFRES PROMOTIONNELLES : modifiables dans l'admin (Gérer le site > Offres promotionnelles) ===== */
 let OFFRES=[{id:"flash21",nom:"Offre flash",date:"2026-12-21",prix:5,prixDeg:10,sb:true,chez:true,max:8,debut:"08:00",fin:"17:00",actif:true}];
@@ -729,9 +736,10 @@ async function loadSettings(){
       if(Array.isArray(s.closed))CONFIG.closed=s.closed;
       if(s.texts&&typeof s.texts==='object')TEXTS=s.texts;
       if(Array.isArray(s.offres))OFFRES=s.offres;
+      if(typeof s.theme==="string")THEME=s.theme;
     }
   }catch(e){}
-  applyTexts();renderPublic();renderBan();fillCom();fillEditor();upd();
+  applyTheme(THEME,1);applyTexts();renderPublic();renderBan();fillCom();fillEditor();upd();
 }
 function fillEditor(){
   $("s-svc").value=SERVICES.map(s=>s.join(" | ")).join("\n");
@@ -774,7 +782,7 @@ async function saveSettings(m){
   const communes=$("s-com").value.split("\n").map(x=>x.trim()).filter(Boolean);
   const texts={};
   $("s-texts").querySelectorAll("textarea").forEach(a=>{const v=a.value.trim(),k=a.dataset.k;if(v&&v!==TXDEF[k])texts[k]=v});
-  const data={catalogue:CATALOGUE,services,communes,mon:toList($("s-mon").value),other:toList($("s-other").value),closed:DRAFT.slice().sort(),texts,offres:readOffres()};
+  const data={catalogue:CATALOGUE,services,communes,mon:toList($("s-mon").value),other:toList($("s-other").value),closed:DRAFT.slice().sort(),texts,offres:readOffres(),theme:THEME};
   m.classList.remove("hide");
   if(!services.length||!communes.length||!data.mon.length||!data.other.length){m.textContent="Vérifiez : prestations, communes et créneaux ne doivent pas être vides.";return}
   const r=await sb.from("settings").update({data}).eq("id",1).select();
@@ -985,6 +993,55 @@ function startLive(){
   setInterval(autoRefresh,60000);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)autoRefresh()});
 }
+
+/* ===== DESIGN DU SITE : se choisit dans l'admin (Gérer le site > Design du site) ===== */
+let THEME="or";
+const THEMES={
+ or:{n:"Noir & Or",bg:"#0b0b0c",bg2:"#111113",card:"#161618",deep:"#060607",gold:"#c8a96a",gold2:"#e6d2a4",g1:"#b8955a",g2:"#ead7a9",rgb:"200,169,106",acc:"#8c6d34"},
+ emeraude:{n:"Émeraude & Or",bg:"#07130f",bg2:"#0b1b15",card:"#10241c",deep:"#040c09",gold:"#d4b46a",gold2:"#f0dba2",g1:"#b8955a",g2:"#ead7a9",rgb:"212,180,106",acc:"#8c6d34"},
+ bordeaux:{n:"Bordeaux & Or",bg:"#14080b",bg2:"#1b0c10",card:"#26121a",deep:"#0c0305",gold:"#d2ae6d",gold2:"#efd9a8",g1:"#b8955a",g2:"#ead7a9",rgb:"210,174,109",acc:"#8c6d34"},
+ marine:{n:"Marine & Or",bg:"#0a1322",bg2:"#0f1b30",card:"#14233d",deep:"#070e1a",gold:"#c9a45c",gold2:"#e8cd8f",g1:"#b8955a",g2:"#ead7a9",rgb:"201,164,92",acc:"#8c6d34"},
+ argent:{n:"Anthracite & Argent",bg:"#0c0d10",bg2:"#121317",card:"#181a1f",deep:"#07080a",gold:"#b9bec9",gold2:"#e4e7ee",g1:"#9aa0ad",g2:"#eef0f5",rgb:"185,190,201",acc:"#5d6370"},
+ prune:{n:"Prune & Or rose",bg:"#120a1a",bg2:"#181022",card:"#21152d",deep:"#0a0510",gold:"#d9a89b",gold2:"#f2cfc3",g1:"#b9786b",g2:"#f3d3c7",rgb:"217,168,155",acc:"#9a5f52"},
+ cuivre:{n:"Noir & Cuivre",bg:"#0e0a08",bg2:"#15100d",card:"#1c1511",deep:"#080504",gold:"#c98a5a",gold2:"#ebc09b",g1:"#a8663a",g2:"#efc9a6",rgb:"201,138,90",acc:"#8a4f27"},
+ petrole:{n:"Pétrole & Menthe",bg:"#061416",bg2:"#0a1c1f",card:"#0f2629",deep:"#030b0c",gold:"#7fc8c0",gold2:"#bfe8e2",g1:"#5aa8a0",g2:"#c9efe9",rgb:"127,200,192",acc:"#3d7f78"},
+ rubis:{n:"Noir & Rubis",bg:"#0b0809",bg2:"#120c0e",card:"#1a1013",deep:"#060304",gold:"#d4505e",gold2:"#f0a0a8",g1:"#a8283a",g2:"#f2a7ae",rgb:"212,80,94",acc:"#a8283a"},
+ amethyste:{n:"Nuit & Améthyste",bg:"#0c0a1a",bg2:"#121026",card:"#191635",deep:"#060510",gold:"#b79df0",gold2:"#ddd0fb",g1:"#8b6fd6",g2:"#e2d8fc",rgb:"183,157,240",acc:"#6d4fc2"},
+ chocolat:{n:"Chocolat & Crème",bg:"#130d0a",bg2:"#1a120e",card:"#231a14",deep:"#0a0604",gold:"#d8c3a0",gold2:"#f1e5d0",g1:"#b39a72",g2:"#f3e8d5",rgb:"216,195,160",acc:"#7d6641"}
+};
+function themeCss(k){
+ const t=THEMES[k],P="html[data-theme][data-theme][data-theme]:not(#_)",I="!important",r=t.rgb;
+ return P+`{--bg:${t.bg}${I};--bg2:${t.bg2}${I};--card:${t.card}${I};--gold:${t.gold}${I};--gold2:${t.gold2}${I};--line:rgba(${r},.2)${I}}`
+ +P+` header{background:${t.bg}e6${I}}`
+ +P+` .hero{background:radial-gradient(500px 420px at 50% 18%,rgba(${r},.16),transparent 70%),${t.bg}${I}}`
+ +P+` footer{background:${t.deep}${I}}`
+ +P+` #ofx{background:${t.deep}${I}}`
+ +P+` #jeu{background:${t.deep}${I}}`
+ +P+` .btn:not(.o):not(.o2):not(.rm){background-image:linear-gradient(120deg,${t.g1},${t.g2} 50%,${t.g1})${I};color:#12110f${I};box-shadow:none${I}}`
+ +P+` .form .btn:not(.o):not(.o2):not(.rm){background-image:none${I};background-color:#12110f${I};color:${t.gold2}${I}}`
+ +P+` .hero h1 em{background-image:linear-gradient(120deg,${t.g1},${t.g2},${t.g1})${I}}`
+ +P+` .emblem .ring{background:linear-gradient(180deg,${t.card},${t.deep})${I};box-shadow:0 0 0 8px ${t.bg},0 0 0 9px rgba(${r},.35),0 40px 90px -30px rgba(${r},.35)${I}}`
+ +P+` .promo .box{background:linear-gradient(160deg,${t.card},${t.deep})${I}}`
+ +P+` #avis .form{box-shadow:0 0 0 7px ${t.bg},0 0 0 8px rgba(${r},.2)${I}}`
+ +P+` #reserver h2 em,`+P+` #reserver .eyebrow{color:${t.acc}${I}}`;
+}
+function applyTheme(k,store){
+ if(!THEMES[k])k="or";THEME=k;
+ const h=document.documentElement;let st=document.getElementById("theme-css");
+ if(k==="or"){h.removeAttribute("data-theme");if(st)st.remove()}
+ else{h.setAttribute("data-theme",k);if(!st){st=document.createElement("style");st.id="theme-css";document.head.appendChild(st)}st.textContent=themeCss(k);const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=THEMES[k].bg}
+ if(store){try{localStorage.setItem("th",k)}catch(e){}}
+ paintThemes();
+}
+function paintThemes(){
+ const g=$("d-grid");if(!g)return;
+ g.innerHTML=Object.keys(THEMES).map(k=>{const t=THEMES[k],on=k===THEME;return `<button type="button" data-th="${k}" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid ${on?"var(--gold)":"var(--line)"};background:var(--card);color:var(--tx);border-radius:999px;cursor:pointer;font-family:inherit;font-size:14px"><i style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,${t.bg} 50%,${t.gold} 50%);border:1px solid ${t.gold}"></i>${esc(t.n)}${on?" ✓":""}</button>`}).join("");
+}
+$("d-grid").onclick=e=>{const b=e.target.closest("[data-th]");if(b)applyTheme(b.dataset.th)};
+$("d-save").onclick=()=>saveSettings($("d-msg"));
+try{const k=localStorage.getItem("th");if(k)applyTheme(k)}catch(e){}
+paintThemes();
+/* ===== FIN DU DESIGN DU SITE ===== */
 
 loadSettings();loadTaken();loadReviews();refreshPromo();
 </script>
@@ -1316,6 +1373,5 @@ html.noel:not(#_) .brand,html.noel:not(#_) .emblem .ring{position:relative}
   ["styles","list","svc","more"].forEach(id=>{const e=document.getElementById(id);if(e)mo.observe(e,{childList:true,subtree:true})});
 })();
 </script>
-  <script src="jeu.js" defer></script>
 </body>
 </html>
