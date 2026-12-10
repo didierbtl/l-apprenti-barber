@@ -504,10 +504,11 @@ footer #adm{color:#5d6c85;font-size:12px;text-decoration:none}
 <script>
 const CONFIG={whatsapp:"262693946880",mon:["08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00"],other:["08:00","09:00","10:00","11:00","12:00","13:00","14:00"],closed:[]};
 const sb=supabase.createClient("https://qhnekdidxanugehrcvim.supabase.co","sb_publishable_0KbtD8bo-k15AZ50LcduCQ_8QFHyLXX");
-const SERVICES=[["Coupe classique","Coupe propre et finitions nettes",8,30],["Coupe classique + barbe","Coupe et taille de barbe",12,45],["Coupe classique + barbe + sourcils","Le combo complet",13,50],["Dégradé à blanc","Dégradé à blanc et finitions nettes",10,40],["Dégradé à blanc + barbe","Dégradé et taille de barbe",14,55],["Dégradé à blanc + barbe + sourcils","Le combo complet dégradé",15,60]];
-const CATALOGUE=2; /* version de la grille : les anciennes prestations enregistrées dans l'admin sont ignorées */
+const SERVICES=[["Coupe classique","Coupe propre et finitions nettes",8,30],["Coupe classique + sourcils","Supplément sourcils",9,35],["Coupe classique + barbe","Coupe et taille de barbe",12,45],["Coupe classique + barbe + sourcils","Le combo complet",13,50],["Dégradé à blanc","Dégradé à blanc et finitions nettes",10,40],["Dégradé à blanc + sourcils","Supplément sourcils",11,45],["Dégradé à blanc + barbe","Dégradé et taille de barbe",14,55],["Dégradé à blanc + barbe + sourcils","Le combo complet dégradé",15,60],["Barbe uniquement","Taille de barbe seule",5,20],["Barbe uniquement + sourcils","Supplément sourcils",6,25]];
+const CATALOGUE=3; /* version de la grille : les anciennes prestations enregistrées dans l'admin sont ignorées */
 const isDeg=s=>s[0].startsWith("Dégradé");
-const GROUPES=()=>[["Coupe classique",false],["Dégradé à blanc",true]].map(([n,d])=>[n,SERVICES.map((s,i)=>[s,i]).filter(([s])=>isDeg(s)===d)]).filter(g=>g[1].length);
+const isBarbe=s=>s[0].startsWith("Barbe");
+const GROUPES=()=>[["Coupe classique",s=>!isDeg(s)&&!isBarbe(s)],["Dégradé à blanc",isDeg],["Barbe uniquement",isBarbe]].map(([n,f])=>[n,SERVICES.map((s,i)=>[s,i]).filter(([s])=>f(s))]).filter(g=>g[1].length);
 const COMMUNES=["Saint-Benoît (sans frais)","Bras-Panon (7 €)","Sainte-Anne (7 €)","Saint-André (8 €)","Sainte-Suzanne (10 €)"];
 
 /* ===== FRAIS DE DÉPLACEMENT : modifie ici les tarifs par commune ===== */
@@ -539,7 +540,7 @@ const PROMO={
 let OFFRES=[{id:"flash21",nom:"Offre flash",date:"2026-12-21",prix:5,prixDeg:10,sb:true,chez:true,max:8,debut:"08:00",fin:"17:00",actif:true}];
 const CHEZ="Venir chez le barber";
 const pd=o=>o.prixDeg==null||o.prixDeg===""?o.prix:Number(o.prixDeg);
-const pf=(o,s)=>isDeg(s)?pd(o):o.prix; /* prix de l'offre selon coupe classique ou dégradé */
+const pf=(o,s)=>isBarbe(s)?s[2]:isDeg(s)?pd(o):o.prix; /* prix de l'offre selon coupe classique ou dégradé */
 const ofTxt=o=>pd(o)!==o.prix?"classique "+o.prix+" € · dégradé à blanc "+pd(o)+" €":"tout à "+o.prix+" €";
 const offerOf=ds=>OFFRES.find(o=>o.actif&&o.date===ds);
 const isFlash=ds=>!!offerOf(ds);
@@ -576,7 +577,7 @@ function totalFor(L,ds){
   {const o=offerOf(ds);if(o)return L.reduce((t,s)=>t+pf(o,s),0)}
   if(!isPromo(ds))return L.reduce((t,s)=>t+s[2],0);
   let solo=0,t=0;
-  L.forEach(s=>{if(s[0]==="Coupe classique")solo++;else if(s[0]==="Coupe classique + barbe + sourcils")t+=PROMO.pack;else t+=s[2]});
+  L.forEach(s=>{if(s[0]==="Coupe classique")solo++;else if(s[0]==="Coupe classique + sourcils"){solo++;t+=1}else if(s[0]==="Coupe classique + barbe + sourcils")t+=PROMO.pack;else t+=s[2]});
   return t+(solo?(solo<=3?PROMO.bundle[solo-1]:PROMO.bundle[2]+PROMO.extra*(solo-3)):0);
 }
 function refreshPromo(){
@@ -1132,7 +1133,7 @@ body #ofx .p span{background:transparent;border:1px solid rgba(200,169,106,.4);b
 #list .cat{margin:0;padding:22px 0 4px;text-align:center;font-size:30px;color:var(--gold2)}
 #list .row.sel b{color:var(--gold2)}
 .svc-pick{grid-column:1/-1}
-#styles{display:grid;grid-template-columns:1fr 1fr;border:1px solid #12110f}
+#styles{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid #12110f}
 #styles button,#formulas button{font-family:inherit;color:#12110f;background:transparent;cursor:pointer}
 #styles button{min-height:52px;border:0;font-size:15px}
 #styles button[aria-pressed="true"]{background:#12110f;color:#e6d2a4}
