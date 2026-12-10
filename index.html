@@ -1373,5 +1373,9 @@ html.noel:not(#_) .brand,html.noel:not(#_) .emblem .ring{position:relative}
   ["styles","list","svc","more"].forEach(id=>{const e=document.getElementById(id);if(e)mo.observe(e,{childList:true,subtree:true})});
 })();
 </script>
+  <script>
+document.getElementById("go").parentNode.insertAdjacentHTML("beforebegin",
+'<div class="msg">⚠️ <b>Important :</b> sans confirmation de votre part 24 h avant le rendez-vous, celui-ci sera annulé automatiquement.</div>');
+</script>
 </body>
 </html>
