@@ -227,6 +227,13 @@ footer #adm{color:#5d6c85;font-size:12px;text-decoration:none}
 @media(min-width:760px){.fab{display:none}}
 #manage .set{margin:10px 0 0;padding:10px 12px}
 </style>
+<style id="macarte-css">
+#macarte .form .msg{background:#fbf6e8;border-color:#e6d6a6;color:var(--ink)}
+#macarte .msg b{color:#7a5c25}
+#macarte .dots,#msg .dots{justify-content:center;gap:8px;margin:12px 0}
+#macarte .dot,#msg .dot{width:20px;height:20px}
+#macarte .msg{text-align:center}
+</style>
 </head>
 <body>
 
@@ -257,6 +264,7 @@ footer #adm{color:#5d6c85;font-size:12px;text-decoration:none}
       <li><a href="#prestations">Prestations</a></li>
       <li><a href="#zone">Zone &amp; horaires</a></li>
       <li><a href="#fidelite">Fidélité</a></li>
+      <li><a href="#macarte">Ma carte</a></li>
       <li><a href="#avis">Avis</a></li>
     </ul>
     <a class="btn sm" href="#reserver">Réserver</a>
@@ -364,11 +372,28 @@ footer #adm{color:#5d6c85;font-size:12px;text-decoration:none}
         <span class="eyebrow">Carte fidélité</span>
         <h2>10 coupes, la <em>11<sup style="font-size:.5em">e</sup> offerte</em></h2>
         <p class="lead" data-t="loy_lead">Votre fidélité est récompensée. Après dix coupes payées, la suivante est offerte, puis le compteur repart.</p>
+        <p style="margin:18px 0 0"><a class="btn o sm" href="#macarte">Voir ma carte</a></p>
       </div>
       <div class="dots" style="position:relative;gap:10px;justify-content:center">
         <span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span>
         <span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="macarte">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Ma carte</span>
+      <h2>Mes <em>points fidélité</em></h2>
+      <p class="lead">Entrez le numéro utilisé pour réserver et voyez où vous en êtes.</p>
+    </div>
+    <div class="form">
+      <label for="mc-tel" style="margin-top:0">Votre téléphone</label>
+      <input id="mc-tel" type="tel" autocomplete="tel" placeholder="0692 00 00 00">
+      <p style="margin:18px 0 0"><button class="btn" id="mc-go" type="button">Voir ma carte</button></p>
+      <div class="msg hide" id="mc-out"></div>
     </div>
   </div>
 </section>
@@ -677,11 +702,31 @@ $("go").onclick=async()=>{
     else{
       for(let i=1;i<need;i++)await sb.rpc("book",{p_date:d.value,p_time:addH(chosen,i),p_name:name,p_tel:tel,p_commune:commune,p_addr:addr,p_service:"↳ suite du rendez-vous",p_price:0});
       {const f=new Date(d.value+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}),town=townOf(commune),fee=feeOf(commune),e=$("msg");
-      e.innerHTML="<b>✓ Rendez-vous confirmé !</b><br>📅 "+esc(f)+" à "+chosen+"<br>✂️ "+esc(label)+"<br>💶 Total : <b>"+price+" €</b>"+(fee?" (dont déplacement "+fee+" €)":" (déplacement offert)")+"<br>📍 "+esc(addr)+", "+esc(town)+"<br>⏱ Durée environ "+mins(L)+" min<br>À bientôt "+esc(name)+" !";e.classList.remove("hide")}
+      e.innerHTML="<b>✓ Rendez-vous confirmé !</b><br>📅 "+esc(f)+" à "+chosen+"<br>✂️ "+esc(label)+"<br>💶 Total : <b>"+price+" €</b>"+(fee?" (dont déplacement "+fee+" €)":" (déplacement offert)")+"<br>📍 "+esc(addr)+", "+esc(town)+"<br>⏱ Durée environ "+mins(L)+" min<br>À bientôt "+esc(name)+" !";e.classList.remove("hide");lookupCard(tel).then(r=>{if(r)e.insertAdjacentHTML("beforeend","<br><br>⭐ <b>Votre carte fidélité</b>"+cardHtml(r.points,true))})}
       chosen=null;loadTaken();
     }
   }catch(e){say("Réservation impossible pour le moment. Écrivez-nous sur WhatsApp.")}
   $("go").disabled=false;
+};
+
+/* Carte fidélité côté client : les points sont calculés par Supabase (fonction loyalty_points) */
+async function lookupCard(tel){
+  try{const r=await sb.rpc("loyalty_points",{p_tel:tel});return r.data&&r.data.ok?r.data:null}catch(e){return null}
+}
+function cardHtml(n,confirm){
+  const c=n%11,filled=c===10?10:c,rest=10-c;
+  const dots='<div class="dots">'+Array.from({length:10},(_,i)=>`<span class="dot ${i<filled?"on":""}"></span>`).join("")+"</div>";
+  const txt=c===10?(confirm?"🎁 <b>Cette coupe est offerte !</b> (déplacement à payer)":"🎁 <b>Votre prochaine coupe est offerte !</b> (déplacement à payer)"):"<b>"+c+"/10</b> · encore "+rest+" coupe"+(rest>1?"s":"")+" avant la coupe offerte";
+  return dots+txt;
+}
+$("mc-go").onclick=async()=>{
+  const tel=$("mc-tel").value.trim(),o=$("mc-out");o.classList.remove("hide");
+  if(tel.replace(/\D/g,"").length<9){o.textContent="Entrez un numéro de téléphone valide.";return}
+  $("mc-go").disabled=true;o.textContent="Recherche…";
+  const r=await lookupCard(tel);
+  $("mc-go").disabled=false;
+  if(!r){o.textContent="Service indisponible pour le moment. Écrivez-moi sur WhatsApp.";return}
+  o.innerHTML=r.points>0?"⭐ <b>Votre carte fidélité</b>"+cardHtml(r.points,false)+'<br><small>Les points s’ajoutent quand votre rendez-vous est terminé.</small>':"Aucune coupe enregistrée pour ce numéro pour l’instant.<br><small>Les points s’ajoutent quand votre rendez-vous est terminé. Numéro changé ? Écrivez-moi sur WhatsApp.</small>";
 };
 
 /* Avis clients (anonymes, publiés après validation) */
