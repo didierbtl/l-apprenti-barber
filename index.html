@@ -666,6 +666,7 @@ $("more").onclick=e=>{const b=e.target.closest(".rm");if(b){b.closest("#more > d
 $("go").onclick=async()=>{
   const name=$("name").value.trim(),tel=$("tel").value.trim(),commune=$("com").value,addr=chezOn()?"Chez le barber (adresse envoyée à la confirmation)":$("addr").value.trim();
   if(!chosen||!name||!tel||!addr)return say("Choisissez une heure et remplissez nom, téléphone et adresse.");
+  if(tel.replace(/\D/g,"").length<9)return say("Entrez un numéro de téléphone valide (ex. 0692 00 00 00).");
   const L=picks(),price=totalFor(L,d.value)+feeOf(commune),need=L.length;
   const label=L.length>1?"👥 "+L.length+" pers. : "+L.map(s=>s[0]).join(" & "):L[0][0];
   $("go").disabled=true;
@@ -801,11 +802,11 @@ function loyalty(x){
   const dots=Array.from({length:10},(_,i)=>`<span class="dot ${i<filled?"on":""}"></span>`).join("");
   let h=`<div class="loy"><b>Carte fidélité · coupe n°${x._n}</b><div class="dots">${dots}</div>`;
   h+=free?`<span class="gift">🎁 Coupe OFFERTE · déplacement à payer : ${feeOf(x.commune)} €</span>`:`${p}/10 · ${p===10?"la prochaine est offerte 🎁":(10-p)+" avant la coupe offerte"}`;
-  if(p===10){
+  if(p===10&&!x._bad){
     const txt=encodeURIComponent(`Bonjour ${x.name}, merci pour votre fidélité chez L’APPRENTI BARBER ! Vous avez fait 10 coupes : votre 11ème coupe est OFFERTE 🎁 (déplacement non compris). Réservez quand vous voulez, je me déplace chez vous.`);
     h+=`<div class="send"><a href="sms:+${x._k}?body=${txt}">📱 Envoyer le SMS</a><a href="https://wa.me/${x._k}?text=${txt}" target="_blank" rel="noopener">💬 WhatsApp</a></div>`;
   }
-  return h+"</div>";
+  return h+(x._bad?`<div style="margin-top:8px;font-size:13px">⚠️ Numéro manquant ou invalide : touche « Modifier » pour le corriger.</div>`:"")+"</div>";
 }
 
 /* Modification d'un rendez-vous (admin) : date, heure, prestation, commune, adresse, nom, téléphone */
@@ -880,7 +881,16 @@ async function showBookings(){
   const r=await sb.from("bookings").select("*").order("slot_date").order("slot_time");
   const all=r.data||[],rows=all.filter(x=>!String(x.service).startsWith("↳")),cnt={};
   BLK=all.filter(x=>String(x.service).startsWith("↳"));
-  rows.forEach(x=>{x._k=normTel(x.tel);cnt[x._k]=(cnt[x._k]||0)+1;x._n=cnt[x._k]});
+  /* Fidélité : un point par rendez-vous « Terminé ». Un client = même téléphone, OU même adresse avec un nom en commun (il change de numéro mais pas d'adresse) */
+  const nAd=x=>/^chez le barber/i.test(x.addr)?"":String(x.addr).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"")+"|"+feeKey(x.commune);
+  const wds=n=>new Set(String(n).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().split(/[^a-z]+/).filter(w=>w.length>=3));
+  const par=rows.map((_,i)=>i),fnd=i=>{while(par[i]!==i){par[i]=par[par[i]];i=par[i]}return i};
+  rows.forEach(x=>{x._k=normTel(x.tel);x._bad=x._k.replace(/\D/g,"").length<9;x._ad=nAd(x);x._w=wds(x.name)});
+  rows.forEach((x,i)=>{for(let j=0;j<i;j++){const y=rows[j];
+    if((!x._bad&&!y._bad&&x._k===y._k)||(x._ad.split("|")[0].length>=6&&x._ad===y._ad&&[...x._w].some(w=>y._w.has(w))))par[fnd(i)]=fnd(j)}});
+  rows.forEach((x,i)=>{x._g=fnd(i)});
+  rows.forEach(x=>{if(x.done){cnt[x._g]=(cnt[x._g]||0)+1;x._n=cnt[x._g]}});
+  rows.forEach(x=>{if(!x.done){cnt[x._g]=(cnt[x._g]||0)+1;x._n=cnt[x._g]}});
   ROWS=rows;
   if(!window._tabSet){window._tabSet=1;if(!rows.some(x=>x.slot_date===iso(new Date())))TAB="up"}
   renderBookings(rows);renderStats();
@@ -899,7 +909,7 @@ function renderStats(){
   const top=f=>{const c={};ROWS.forEach(x=>{const k=f(x);c[k]=(c[k]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1])[0]};
   const days=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
   const dj=top(x=>new Date(x.slot_date+"T12:00").getDay()),sv=top(x=>x.service),cm2=top(x=>townOf(x.commune));
-  const cl={};ROWS.forEach(x=>{const c=cl[x._k]||(cl[x._k]={name:x.name,n:0});c.n++;c.name=x.name});
+  const cl={};ROWS.forEach(x=>{const kk=x._g,c=cl[kk]||(cl[kk]={name:x.name,n:0});c.n++;c.name=x.name});
   const best=Object.values(cl).sort((a,b)=>b.n-a.n).slice(0,3);
   const card=(l,b,sub)=>`<div class="stc"><small>${l}</small><b>${b}</b><span>${sub}</span></div>`;
   box.innerHTML=`<div class="stg">`
